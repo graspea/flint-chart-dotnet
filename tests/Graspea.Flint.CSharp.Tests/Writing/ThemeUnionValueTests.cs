@@ -17,6 +17,7 @@ public sealed class ThemeUnionValueTests
     private const string Length = "Graspea.Flint.Theming.ThemeLength";
     private const string Overflow = "Graspea.Flint.Theming.LabelOverflow";
     private const string Rule = "Graspea.Flint.Theming.RuleSpec";
+    private const string Swatch = "Graspea.Flint.Theming.LegendSwatchSpec";
     private const string Minor = "Graspea.Flint.Theming.MinorGridSpec";
 
     private static string? Write(string type, string json) => new ValueWriter(new SortedSet<string>()).Typed(JsonReader.Parse(json), type);
@@ -34,6 +35,9 @@ public sealed class ThemeUnionValueTests
     [TestCase(Rule, "\"quiet\"", "\"quiet\"")]
     [TestCase(Rule, "{\"presence\":\"full\",\"dash\":[4,2],\"weight\":1.5}", "new RuleSpec { Presence = \"full\", Dash = [4, 2], Weight = 1.5 }")]
     [TestCase(Rule, "{\"future\":1}", "new RuleSpec { Extensions = new() { [\"future\"] = Json(\"1\") } }")]
+    [TestCase(Swatch, "\"circle\"", "\"circle\"")]
+    [TestCase(Swatch, "{\"line\":\"square\",\"bar\":\"auto\"}", "new LegendSwatchSpec { Line = \"square\", Bar = \"auto\" }")]
+    [TestCase(Swatch, "{\"future\":1}", "new LegendSwatchSpec { Extensions = new() { [\"future\"] = Json(\"1\") } }")]
     [TestCase(Minor, "\"hairline\"", "\"hairline\"")]
     [TestCase(Minor, "{\"divisions\":4,\"on\":[\"measure\"]}", "new MinorGridSpec { Divisions = 4, On = [\"measure\"] }")]
     public void Typed_WritesTheForm(string type, string json, string expected)
@@ -47,6 +51,7 @@ public sealed class ThemeUnionValueTests
     [TestCase(Length, "{}")]
     [TestCase(Overflow, "[1]")]
     [TestCase(Rule, "2")]
+    [TestCase(Swatch, "2")]
     [TestCase(Minor, "[]")]
     public void Typed_OtherShapes_AreNotWritten(string type, string json)
     {
@@ -126,6 +131,8 @@ public sealed class ThemeUnionValueTests
         (typeof(LabelOverflow), Overflow, "3"),
         (typeof(RuleSpec), Rule, "\"full\""), (typeof(RuleSpec), Rule, "{\"weight\":1,\"x\":[]}"), (typeof(RuleSpec), Rule, "{\"dash\":[null]}"),
         (typeof(RuleSpec), Rule, "{\"weight\":\"1\"}"), (typeof(RuleSpec), Rule, "1"),
+        (typeof(LegendSwatchSpec), Swatch, "\"circle\""), (typeof(LegendSwatchSpec), Swatch, "{\"bar\":\"auto\",\"x\":[]}"),
+        (typeof(LegendSwatchSpec), Swatch, "{\"bar\":1}"), (typeof(LegendSwatchSpec), Swatch, "1"),
         (typeof(MinorGridSpec), Minor, "\"quiet\""), (typeof(MinorGridSpec), Minor, "{\"on\":[\"measure\"],\"divisions\":2}"),
         (typeof(MinorGridSpec), Minor, "{\"on\":\"measure\"}"), (typeof(MinorGridSpec), Minor, "[]"),
     }.Concat(NameTables.StringUnions.SelectMany(u => new[] { "\"series\"", "\"#333\"", "\"\"", "1", "[]", "{}" }

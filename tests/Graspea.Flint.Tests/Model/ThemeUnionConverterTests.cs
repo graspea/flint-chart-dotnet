@@ -105,6 +105,40 @@ public sealed class ThemeUnionConverterTests
         Assert.That((read.Divisions, read.Weight), Is.EqualTo(((double?)5, (double?)0.5)));
     }
 
+    // source: flint-chart 1.2.0 src/core/theme/types.ts (swatch?: 'auto' | LegendSwatch | Partial<Record<SwatchFamily, 'auto' | LegendSwatch>>, lines 651-653 and 689)
+    [Test]
+    public void LegendSwatchSpec_SymbolAndObject_RoundTrip()
+    {
+        LegendSwatchSpec bare = "circle";
+        Assert.That(JsonSerializer.Serialize(bare), Is.EqualTo("\"circle\""));
+        Assert.That(bare.Symbol, Is.EqualTo("circle"));
+        var swatch = new LegendSwatchSpec { Arc = "circle", Area = "square", Bar = "roundedSquare", Line = "line", Point = "auto" };
+        JsonAssert.Equal("""{"arc":"circle","area":"square","bar":"roundedSquare","line":"line","point":"auto"}""", JsonSerializer.Serialize(swatch));
+        var read = JsonSerializer.Deserialize<LegendSwatchSpec>("""{"line":"square"}""")!;
+        Assert.That((read.Symbol, read.Line, read.Bar), Is.EqualTo(((string?)null, (string?)"square", (string?)null)));
+        Assert.That(JsonSerializer.Serialize(read), Is.EqualTo("""{"line":"square"}"""));
+        Assert.That(JsonSerializer.Deserialize<LegendSwatchSpec>("\"auto\"")!.Symbol, Is.EqualTo("auto"));
+    }
+
+    // source: flint-chart 1.1.1 ThemeLegend.swatch, a string literal union shipped as string? (PublicAPI.Shipped.txt);
+    // a string or a null string still assigns
+    [Test]
+    public void LegendSwatchSpec_FromNullString_IsNull()
+    {
+        string? none = null;
+        LegendSwatchSpec? swatch = none;
+        Assert.That(swatch, Is.Null);
+    }
+
+    // source: design §5.2 (unknown keys round-trip through Extensions and are written last)
+    [Test]
+    public void LegendSwatchSpec_UnknownKeys_RoundTripAfterKnownMembers()
+    {
+        var read = JsonSerializer.Deserialize<LegendSwatchSpec>("""{"future":true,"bar":"circle"}""")!;
+        Assert.That(read.Extensions, Is.Not.Null);
+        Assert.That(JsonSerializer.Serialize(read), Is.EqualTo("""{"bar":"circle","future":true}"""));
+    }
+
     // source: design §5.2 (unknown keys round-trip through Extensions and are written last)
     [Test]
     public void RuleSpec_UnknownKeys_RoundTripAfterKnownMembers()
@@ -123,7 +157,7 @@ public sealed class ThemeUnionConverterTests
         object[] values =
         [
             (TypeWeight)"bold", (TypeWeight)700, (TickDensity)"dense", (TickDensity)40, (ThemeLength)12, (ThemeLength)"40%", (LabelOverflow)new[] { "wrap" },
-            new RuleSpec { Presence = "full", Weight = 2 }, new MinorGridSpec { Divisions = 2, On = ["category"] },
+            new RuleSpec { Presence = "full", Weight = 2 }, (LegendSwatchSpec)"circle", new LegendSwatchSpec { Bar = "square" }, new MinorGridSpec { Divisions = 2, On = ["category"] },
         ];
         foreach (var value in values)
         {
@@ -140,6 +174,8 @@ public sealed class ThemeUnionConverterTests
     [TestCase(typeof(LabelOverflow), "1")]
     [TestCase(typeof(LabelOverflow), "[1]")]
     [TestCase(typeof(RuleSpec), "1")]
+    [TestCase(typeof(LegendSwatchSpec), "1")]
+    [TestCase(typeof(LegendSwatchSpec), "[]")]
     [TestCase(typeof(MinorGridSpec), "[]")]
     public void Deserialize_OtherShapes_ThrowJsonException(Type type, string json)
     {

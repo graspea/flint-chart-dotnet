@@ -150,6 +150,46 @@ public sealed class RuleSpecConverter : JsonConverter<RuleSpec>
     }
 }
 
+/// <summary>Wire form <c>symbol | {arc?, area?, bar?, line?, point?}</c> of <see cref="LegendSwatchSpec"/>.
+/// Infrastructure: public only so that a host source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
+public sealed class LegendSwatchSpecConverter : JsonConverter<LegendSwatchSpec>
+{
+    /// <inheritdoc/>
+    public override LegendSwatchSpec Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        switch (reader.TokenType)
+        {
+            case JsonTokenType.String:
+                return reader.GetString()!;
+            case JsonTokenType.StartObject:
+                var dto = JsonSerializer.Deserialize(ref reader, FlintJsonContext.Default.LegendSwatchSpecDto)!;
+                return new LegendSwatchSpec
+                {
+                    Arc = dto.Arc, Area = dto.Area, Bar = dto.Bar, Line = dto.Line, Point = dto.Point, Extensions = dto.Extensions,
+                };
+            default:
+                throw new JsonException("A legend swatch must be a symbol string or an object.");
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Write(Utf8JsonWriter writer, LegendSwatchSpec value, JsonSerializerOptions options)
+    {
+        if (value.Symbol is { } symbol)
+        {
+            writer.WriteStringValue(symbol);
+            return;
+        }
+
+        var dto = new LegendSwatchSpecDto
+        {
+            Arc = value.Arc, Area = value.Area, Bar = value.Bar, Line = value.Line, Point = value.Point, Extensions = value.Extensions,
+        };
+        JsonSerializer.Serialize(writer, dto, FlintJsonContext.Default.LegendSwatchSpecDto);
+    }
+}
+
 /// <summary>Wire form <c>presence | {…rule, divisions?, on?}</c> of <see cref="MinorGridSpec"/>. Infrastructure: public
 /// only so that a host source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]
@@ -228,6 +268,29 @@ internal sealed class RuleSpecDto
 
     [JsonPropertyName("weight")]
     public double? Weight { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? Extensions { get; set; }
+}
+
+/// <summary>The object form of <see cref="LegendSwatchSpec"/>; owns the wire names.</summary>
+[JsonNumberHandling(JsonNumberHandling.Strict)]
+internal sealed class LegendSwatchSpecDto
+{
+    [JsonPropertyName("arc")]
+    public string? Arc { get; set; }
+
+    [JsonPropertyName("area")]
+    public string? Area { get; set; }
+
+    [JsonPropertyName("bar")]
+    public string? Bar { get; set; }
+
+    [JsonPropertyName("line")]
+    public string? Line { get; set; }
+
+    [JsonPropertyName("point")]
+    public string? Point { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extensions { get; set; }

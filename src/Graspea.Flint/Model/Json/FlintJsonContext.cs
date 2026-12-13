@@ -19,6 +19,7 @@ namespace Graspea.Flint.Serialization;
 [JsonSerializable(typeof(ContinuousMarkCrossSectionDto))]
 [JsonSerializable(typeof(FilterValueDto))]
 [JsonSerializable(typeof(InteractionDefaultsDto))]
+[JsonSerializable(typeof(LegendSwatchSpecDto))]
 [JsonSerializable(typeof(MinorGridSpecDto))]
 [JsonSerializable(typeof(RuleSpecDto))]
 [JsonSerializable(typeof(SemanticAnnotation))]

@@ -130,7 +130,7 @@ internal sealed class ValueWriter
                 return item.IsString ? CSharpText.StringLiteral(item.Value!) : Lengths(item);
             case "Graspea.Flint.DivergingNeutral":
                 return item.Kind == JsonItemKind.False ? $"{Flint("DivergingNeutral")}.Break" : Number(item);
-            case "Graspea.Flint.Theming.RuleSpec" or "Graspea.Flint.Theming.MinorGridSpec" or "Graspea.Flint.ChartSource" when item.IsString:
+            case "Graspea.Flint.Theming.RuleSpec" or "Graspea.Flint.Theming.MinorGridSpec" or "Graspea.Flint.Theming.LegendSwatchSpec" or "Graspea.Flint.ChartSource" when item.IsString:
                 return CSharpText.StringLiteral(item.Value!); // the string form; the object form is written as a class below
             case "Graspea.Flint.ChartSource" when item.Get("text") is not { IsString: true }:
                 return null; // the object form needs its text, which a null or absent text cannot set
