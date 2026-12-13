@@ -291,7 +291,8 @@
   "imageChartsSource": {
     "src/image-charts/assemble.ts": [
       "703abf7b05f7a4917bcc5689f00da35c8e6d684997da46b340a92b93c8920c24",
-      "191dafb0cda1684b0cd9120ce7dabc6f9036b15377dec251f09e5018b10bef19"
+      "191dafb0cda1684b0cd9120ce7dabc6f9036b15377dec251f09e5018b10bef19",
+      "658eaa8ba7ee10b8445a376ccc5a0b31ea742ceda281d34250d7f0cd96268a11"
     ],
     "src/image-charts/chart-types.ts": "455d017af24a1b1830051255e878eae24e9b28df47e7a406d2fe814afa65fef8"
   },
