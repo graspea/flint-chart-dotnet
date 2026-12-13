@@ -7,7 +7,7 @@ Flint.NET is an unofficial, community-maintained .NET SDK for Flint (`flint-char
 | Item | Decision |
 |---|---|
 | Package / root namespace | `Graspea.Flint` (later `Graspea.Flint.AspNetCore`) |
-| Target | `net8.0`, zero runtime dependencies (`System.Text.Json` from the BCL) |
+| Target | `net8.0` and `net10.0`, zero runtime dependencies (`System.Text.Json` from the BCL) |
 | First release | `0.5.1.1-preview.1`, generated from and tested against `flint-chart@0.5.1` (npm `latest`) |
 | Architecture (decided 2026-10-17) | hybrid: hand-written core model and converters; generated `AssembleOptions`, `Theming.*`, constants, catalog tables and fluent facades; the committed IR (`generator/ir/flint-ir.json`) is the single source; generation fails on unmapped constructs, fixed through `overrides.json` |
 | API levels | (1) typed model of the whole `ChartAssemblyInput`, primary, ships in M1; (2) fluent builder with generated per-template builders, sugar over (1), never the only way, ships in M2 |
@@ -77,7 +77,7 @@ Facts below are from the npm tarball of `flint-chart@0.5.1` (which ships `src/`)
 **One assembly, four layers.** Dependencies point downward only.
 
 ```
-Graspea.Flint.dll (net8.0)
+Graspea.Flint.dll (net8.0, net10.0)
 
 Fluent        Chart (partial), ChartBuilder<TSelf,TRow>, GenericChartBuilder<TRow>   [hand-written]
               48 facades, per-template enums, Chart.<Name>() entries                [generated]
@@ -135,8 +135,8 @@ No type is named after a namespace segment (CA1724). Per-template enums (46 on t
 
 | File | Content |
 |---|---|
-| `global.json` | `{"sdk": {"version": "10.0.100", "rollForward": "latestFeature"}}`; the library targets `net8.0`, the test projects target `net10.0;net8.0` |
-| `Directory.Build.props` | build half: `TargetFramework=net8.0`, `Nullable=enable`, `ImplicitUsings=enable`, `TreatWarningsAsErrors=true`, `Deterministic=true`, `ContinuousIntegrationBuild` when `CI` is set, `GenerateDocumentationFile=true`, `EnablePackageValidation=true`, `EnforceExtendedAnalyzerRules=true`, `PublishRepositoryUrl=true`, `EmbedUntrackedSources=true` (SourceLink comes with the .NET SDK); `IsAotCompatible=true` is set in `src/Graspea.Flint/Graspea.Flint.csproj` only, because the trim analyzers would fail the reflection-based test and sample code; a target that strips the generated-section markers from `README.md` into `$(IntermediateOutputPath)README.pack.md` before pack, so packing needs no Node (it uses `File.ReadAllText` and `Regex.Replace` property functions, not `ReadLinesFromFile`, which drops blank lines and leading whitespace). Package metadata: see the companion, Discoverability → "NuGet package metadata" (owner); `PackageId`, `Title` and `Description` are set per `.csproj` |
+| `global.json` | `{"sdk": {"version": "10.0.100", "rollForward": "latestFeature"}}`; the library targets `net8.0;net10.0`, the test projects target `net10.0;net8.0` |
+| `Directory.Build.props` | build half: `TargetFramework=net8.0` (the default; the library and the test projects override it with `TargetFrameworks`), `Nullable=enable`, `ImplicitUsings=enable`, `TreatWarningsAsErrors=true`, `Deterministic=true`, `ContinuousIntegrationBuild` when `CI` is set, `GenerateDocumentationFile=true`, `EnablePackageValidation=true`, `EnforceExtendedAnalyzerRules=true`, `PublishRepositoryUrl=true`, `EmbedUntrackedSources=true` (SourceLink comes with the .NET SDK); `IsAotCompatible=true` is set in `src/Graspea.Flint/Graspea.Flint.csproj` only, because the trim analyzers would fail the reflection-based test and sample code; a target that strips the generated-section markers from `README.md` into `$(IntermediateOutputPath)README.pack.md` before pack, so packing needs no Node (it uses `File.ReadAllText` and `Regex.Replace` property functions, not `ReadLinesFromFile`, which drops blank lines and leading whitespace). Package metadata: see the companion, Discoverability → "NuGet package metadata" (owner); `PackageId`, `Title` and `Description` are set per `.csproj` |
 | `Directory.Packages.props` | `ManagePackageVersionsCentrally=true`; pins for NUnit 4, NUnit3TestAdapter, Microsoft.NET.Test.Sdk, Microsoft.CodeAnalysis.PublicApiAnalyzers (test/analyzer only; the shipped package references nothing) |
 | `nuget.config` | `<clear/>` then nuget.org only |
 | `.gitattributes` | `*.g.cs text eol=lf`, `*.json text eol=lf`, `*.jsonl text eol=lf`, `tests/fixtures/** linguist-generated=true`, `generator/ir/*.json linguist-generated=true` (generated `.cs` files stay in language statistics; reason in the companion, Discoverability) |

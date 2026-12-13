@@ -17,7 +17,7 @@ Flint.NET is an unofficial, community-maintained .NET SDK for Flint (`flint-char
 | MCP | No own MCP server; document upstream `flint-chart-mcp` (`npx -y flint-chart-mcp` and the hosted endpoint) and tell agents to validate the SDK's JSON with `validate_chart`; no `mcp` topics or tags |
 | Microsoft naming | Nominative use only, with "unofficial" and "not affiliated with or endorsed by Microsoft"; never a `microsoft` topic, tag or logo; a legal sanity check of the wording is advisable |
 | Topics and tags | The recommended 20 GitHub topics (including the backends) and the recommended 23 NuGet tags |
-| Fixed earlier | Package and namespace `Graspea.Flint`; repository `graspea/flint-chart-dotnet`; MIT, Copyright (c) 2026 GRASPEA s.r.o., Authors GRASPEA; `net8.0` only, zero runtime dependencies; four-part version mirroring `flint-chart` with the fourth part starting at 1; first release `0.5.1.1-preview.1` from `flint-chart@0.5.1` (npm only); every upstream release gets an SDK release; NUnit and `node:test`, TDD; English only; neutral public audience; no AI attribution anywhere |
+| Fixed earlier | Package and namespace `Graspea.Flint`; repository `graspea/flint-chart-dotnet`; MIT, Copyright (c) 2026 GRASPEA s.r.o., Authors GRASPEA; `net8.0` and `net10.0` (owner decision, 2026-12-13; `net8.0` only until then), zero runtime dependencies; four-part version mirroring `flint-chart` with the fourth part starting at 1; first release `0.5.1.1-preview.1` from `flint-chart@0.5.1` (npm only); every upstream release gets an SDK release; NUnit and `node:test`, TDD; English only; neutral public audience; no AI attribution anywhere |
 
 ### Owner decisions (2026-10-18)
 

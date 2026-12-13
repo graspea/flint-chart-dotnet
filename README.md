@@ -40,7 +40,7 @@ It is not:
 dotnet add package Graspea.Flint --prerelease
 ```
 
-Only preview versions exist so far, so the `--prerelease` flag is needed. Versions and release notes: [releases](https://github.com/graspea/flint-chart-dotnet/releases). The package targets `net8.0` and runs on .NET 8 and later.
+Only preview versions exist so far, so the `--prerelease` flag is needed. Versions and release notes: [releases](https://github.com/graspea/flint-chart-dotnet/releases). The package targets `net8.0` and `net10.0` and runs on .NET 8 and later.
 
 ## Quick start
 

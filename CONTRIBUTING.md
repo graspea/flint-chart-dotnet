@@ -6,7 +6,7 @@ Coding agents also read [AGENTS.md](AGENTS.md), which lists the same rules in sh
 
 ## Setup
 
-- .NET SDK 10 (pinned in `global.json`); the library targets `net8.0`, the tests `net10.0` and `net8.0`.
+- .NET SDK 10 (pinned in `global.json`); the library targets `net8.0` and `net10.0`, the tests `net10.0` and `net8.0`.
 - Node.js 24 (`.nvmrc`), for the generator and the contract tests.
 
 ```
