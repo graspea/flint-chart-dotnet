@@ -20,7 +20,7 @@ section, which the generator also writes to `docs/package/AGENTS.md` and packs a
 - AOT: `dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -p:PublishAot=true`, then run the binary from
   `bin/Release/net8.0/<rid>/publish/`; a trimming or AOT warning fails the publish.
 - Pack: `dotnet pack src/Graspea.Flint -c Release -o artifacts/pack`, then `scripts/check-nupkg.sh artifacts/pack/*.nupkg`
-  (fails unless the package has `README.md`, `icon.png`, `AGENTS.md`, `catalog/catalog.json` and `THIRD-PARTY-NOTICES.md`).
+  (fails unless the package has `README.md`, `icon.png`, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md` and both `lib/net8.0/Graspea.Flint.dll` and `lib/net10.0/Graspea.Flint.dll`).
 - Tool: `dotnet run --project src/Graspea.Flint.Tool -- to-csharp <file.json>`; pack with
   `dotnet pack src/Graspea.Flint.Tool -c Release -o artifacts/pack-tool`, then `scripts/check-nupkg.sh --tool artifacts/pack-tool/*.nupkg`.
   The conversion core in `src/Graspea.Flint.CSharp/` is shared source, compiled into the tool, the source generator and

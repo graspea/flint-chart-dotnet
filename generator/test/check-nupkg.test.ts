@@ -52,6 +52,7 @@ function library(overrides: Record<string, string | undefined> = {}): Record<str
       'AGENTS.md': '# agents\n',
       'catalog/catalog.json': '{}\n',
       'lib/net8.0/Graspea.Flint.dll': 'dll\n',
+      'lib/net10.0/Graspea.Flint.dll': 'dll\n',
     },
     overrides,
   );
@@ -108,6 +109,12 @@ describe('check-nupkg: library', () => {
   it('refuses a library package without AGENTS.md or the catalog', () => {
     assert.match(check(nupkg('Graspea.Flint', library({ 'AGENTS.md': undefined }))).out, /missing AGENTS\.md/);
     assert.match(check(nupkg('Graspea.Flint', library({ 'catalog/catalog.json': undefined }))).out, /missing catalog\/catalog\.json/);
+  });
+
+  // source: owner decision 2026-12-13 (docs/design/00-index.md): the library targets net8.0 and net10.0
+  it('refuses a library package without the net8.0 or the net10.0 build', () => {
+    assert.match(check(nupkg('Graspea.Flint', library({ 'lib/net8.0/Graspea.Flint.dll': undefined }))).out, /missing lib\/net8\.0\/Graspea\.Flint\.dll/);
+    assert.match(check(nupkg('Graspea.Flint', library({ 'lib/net10.0/Graspea.Flint.dll': undefined }))).out, /missing lib\/net10\.0\/Graspea\.Flint\.dll/);
   });
 
   it('refuses a library package with a dependency', () => {

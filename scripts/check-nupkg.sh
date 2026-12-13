@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 # Fails unless every given .nupkg carries the files agents and nuget.org read: README.md, icon.png, AGENTS.md and
 # catalog/catalog.json (design part 3 §9.6, companion part 2 §2), plus THIRD-PARTY-NOTICES.md (the flint-chart MIT
-# notice for the material derived from it), and declares no package dependencies (the package references only the BCL).
+# notice for the material derived from it), the net8.0 and net10.0 builds (lib/net8.0/ and lib/net10.0/Graspea.Flint.dll),
+# and declares no package dependencies (the package references only the BCL).
 # With --tool, checks the flint-cs tool package instead (design §12.9 step 1): the DotnetTool package type, the
 # flint-cs command, rollForward Major, Graspea.Flint.dll of the package's own version and no other assembly but
 # flint-cs.dll, README.md, icon.png, the license and THIRD-PARTY-NOTICES.md, and no package dependencies.
@@ -22,7 +23,7 @@ for pkg in "$@"; do
   entries=$(unzip -Z1 "$pkg")
   nuspec=$(unzip -p "$pkg" '*.nuspec')
   case "$kind" in
-    library) required="README.md icon.png AGENTS.md catalog/catalog.json THIRD-PARTY-NOTICES.md" ;;
+    library) required="README.md icon.png AGENTS.md catalog/catalog.json THIRD-PARTY-NOTICES.md lib/net8.0/Graspea.Flint.dll lib/net10.0/Graspea.Flint.dll" ;;
     tool) required="README.md icon.png THIRD-PARTY-NOTICES.md tools/net8.0/any/DotnetToolSettings.xml tools/net8.0/any/flint-cs.dll tools/net8.0/any/flint-cs.runtimeconfig.json tools/net8.0/any/Graspea.Flint.dll" ;;
     *) required="README.md icon.png THIRD-PARTY-NOTICES.md analyzers/dotnet/roslyn4.14/cs/Graspea.Flint.Generators.dll build/Graspea.Flint.Generators.targets lib/net8.0/_._" ;;
   esac
@@ -58,7 +59,7 @@ for pkg in "$@"; do
     exit 1
   fi
   if [ "$kind" = library ]; then
-    echo "$pkg: README.md, icon.png, AGENTS.md, catalog/catalog.json and THIRD-PARTY-NOTICES.md present; no dependencies"
+    echo "$pkg: README.md, icon.png, AGENTS.md, catalog/catalog.json and THIRD-PARTY-NOTICES.md present; lib/net8.0 and lib/net10.0 builds present; no dependencies"
     continue
   fi
   printf '%s\n' "$nuspec" | grep -q '<packageType name="DotnetTool" />' || { echo "$pkg: the package type is not DotnetTool" >&2; exit 1; }

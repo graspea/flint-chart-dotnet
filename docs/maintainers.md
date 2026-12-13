@@ -304,7 +304,7 @@ Release tags are annotated and signed with the maintainer's SSH key; `release.ym
 
    | Package | Checked |
    |---|---|
-   | `Graspea.Flint` | README, icon, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md`; no dependencies |
+   | `Graspea.Flint` | README, icon, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md`, `lib/net8.0/Graspea.Flint.dll` and `lib/net10.0/Graspea.Flint.dll`; no dependencies |
    | `Graspea.Flint.Tool` (`--tool`) | package type `DotnetTool`, command `flint-cs`, `rollForward` `Major`, the packed `Graspea.Flint.dll` of the tag's version and no other assembly; README, icon, license, notices; no dependencies (a tool carries its own) |
    | `Graspea.Flint.Generators` (`--generators`) | the analyzer under `analyzers/dotnet/roslyn4.14/cs/` and nothing else there, no compiler or System.Text.Json file, `build/` targets and no `buildTransitive/`, `lib/net8.0/_._` and nothing else under `lib/`, exactly one dependency `Graspea.Flint [<version>]`, not a development dependency; README, icon, license, notices |
 
