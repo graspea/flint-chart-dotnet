@@ -110,6 +110,10 @@ const boxplot = (dates: unknown[], semanticType?: string): Doc => ({
   ...(semanticType ? { semantic_types: { day: semanticType } } : {}),
 });
 
+/** A scatter plot of cost against a date; `x` says whether the date is typed, `extra` binds more channels (a connected scatter needs an order). */
+const datedScatter = (chartType: string, x: unknown, extra: Record<string, unknown> = {}): Doc =>
+  table(chartType, [{ day: '2025-01-01', cost: 10 }, { day: '2025-02-01', cost: 20 }, { day: '2025-03-01', cost: 15 }], { x, y: { field: 'cost' }, ...extra });
+
 const cases: Array<[string, Doc, true?]> = [
   ['static series on x and y', line((i) => (i.chart_spec.encodings = { x: series({ field: 'city' }, { field: 'cost' }), y: series({ field: 'revenue' }, { field: 'cost' }) }))],
   ['static series on color', line((i) => (i.chart_spec.encodings.color = series({ field: 'revenue' }, { field: 'cost' })))],
@@ -260,6 +264,25 @@ const cases: Array<[string, Doc, true?]> = [
   ['scatter with a null enclosure', scatter((i) => (i.options = { enclosures: [null] }))],
   ['scatter with an enclosure whose targets are a string', scatter((i) => (i.options = { enclosures: [{ targets: 'Seattle' }] }))],
   ['bar with a null update', bar((i) => (i.updates = [null]))],
+  // The facts flint-chart 1.2 changes, each recorded with the outcome of the folder's version: a projection centre of any
+  // longitude and latitude, the locale option, the labels of reference lines, a temporal x on an Excel scatter, the Excel
+  // channels that its layout reads, and the one that it now reads from a Line Chart.
+  ['map with a projection centre of its own', points({ projectionCenter: [15, 0] })],
+  ['map with a projection centre out of range', points({ projectionCenter: [181, 0] })],
+  ['map with a projection centre of a string', points({ projectionCenter: [0, '1'] })],
+  ['choropleth with a projection centre of its own', choropleth({ projectionCenter: [15, 0] })],
+  ['choropleth with a projection centre out of range', choropleth({ projectionCenter: [0, 91] })],
+  ['bar with an empty locale', bar((i) => (i.options = { locale: '' }))],
+  ['bar with an invalid locale', bar((i) => (i.options = { locale: 'xx-invalid' }))],
+  ['bar with a German locale', bar((i) => (i.options = { locale: 'de' }))],
+  ['bar with a null reference label', bar((i) => (i.options = { referenceLabels: [null] }))],
+  ['bar with reference labels that are not an array', bar((i) => (i.options = { referenceLabels: 'Target' }))],
+  ['scatter with a typed temporal x', datedScatter('Scatter Plot', { field: 'day', type: 'temporal' })],
+  ['scatter with ISO dates as x', datedScatter('Scatter Plot', { field: 'day' })],
+  ['connected scatter with a typed temporal x', datedScatter('Connected Scatter Plot', { field: 'day', type: 'temporal' }, { order: { field: 'day' } })],
+  ['connected scatter with ISO dates as x', datedScatter('Connected Scatter Plot', { field: 'day' }, { order: { field: 'day' } })],
+  ['pie with color, size, x and y bound', chart('Pie Chart', (i) => (i.chart_spec.encodings = { color: { field: 'city' }, size: { field: 'revenue' }, x: { field: 'city' }, y: { field: 'cost' } }))],
+  ['line with a detail channel', line((i) => (i.chart_spec.encodings.detail = { field: 'city' }))],
 ];
 
 export function probeCases(): ProbeCase[] {

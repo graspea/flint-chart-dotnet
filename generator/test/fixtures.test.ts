@@ -92,7 +92,7 @@ describe('extract/fixtures', () => {
   });
 
   // source: design §10.3 fixture formats (manifest: case counts, integrity, seed 42, UTC, the upstream version),
-  // package.json (the pin), package-lock.json, src/extract/probe-cases.ts (128 crafted cases) and the committed
+  // package.json (the pin), package-lock.json, src/extract/probe-cases.ts (144 crafted cases) and the committed
   // tests/fixtures/flint-chart@<version>/manifest.json (the TestCases of the installed version; 934 on 0.5.1, part 01 §2)
   it('records the manifest', () => {
     const manifest = JSON.parse(readFileSync(join(folder, 'manifest.json'), 'utf8'));
@@ -102,7 +102,7 @@ describe('extract/fixtures', () => {
       cases: committedManifest.cases,
       excludedNondeterministic: [],
       integrity: lock.packages['node_modules/flint-chart'].integrity,
-      probeCases: 128,
+      probeCases: 144,
       seed: 42,
       tz: 'UTC',
       upstream: version,
@@ -158,7 +158,7 @@ describe('extract/fixtures', () => {
   it('records the crafted cases on every backend that has the template', () => {
     const cases = lines('probe-cases.jsonl');
     const expectations = lines('probe-expectations.jsonl');
-    assert.equal(cases.length, 128);
+    assert.equal(cases.length, 144);
     assert.deepEqual(expectations.map((e) => e.id), cases.map((c) => c.id));
     assert.equal(new Set(cases.map((c) => c.title)).size, cases.length);
     assert.ok(cases.every((c, i) => c.id === `Probe|#${i}`));
@@ -168,6 +168,18 @@ describe('extract/fixtures', () => {
     assert.deepEqual(Object.keys(outcome('chart type unknown')), all);
     assert.deepEqual(throwing('static series with one entry'), all);
     assert.deepEqual(outcome('option array value').vegalite, { throws: false, warnings: [] });
+    // source: flint-chart 1.2.0 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts any [longitude, latitude]
+    // pair in range, so 1.2 keeps [15, 0]; the 1.1.1 options are presets only, so the pinned folder records the drop as
+    // invalid-option-value on Vega-Lite) and src/core/types.ts AssembleOptions.locale (1.1.1 reads no locale: an empty, an
+    // invalid and a valid tag all record the outcome of the same bar chart on every backend)
+    assert.deepEqual(outcome('map with a projection centre of its own').vegalite, { throws: false, warnings: ['invalid-option-value'] });
+    assert.deepEqual(outcome('choropleth with a projection centre out of range').vegalite, { throws: false, warnings: ['invalid-option-value'] });
+    for (const title of ['bar with an empty locale', 'bar with an invalid locale', 'bar with a German locale']) {
+      for (const backend of ['vegalite', 'echarts', 'chartjs', 'plotly']) assert.deepEqual(outcome(title)[backend], { throws: false, warnings: [] }, `${title} on ${backend}`);
+    }
+    // source: flint-chart 1.2.0 src/excel/templates/types.ts:24-28 (a temporal x is taken by Scatter and Connected Scatter)
+    // and src/excel/templates/scatter.ts:11, :21; the pinned 1.1.1 Excel requires quantitative x and y and throws
+    assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, true);
     // source: src/image-charts/assemble.ts (faceting and the category/measure throw on every chart type; the slice and
     // value fall through color, else x, and size, else theta, else y; no radar metric count)
     assert.deepEqual(throwing('sparkline faceted on column'), ['image-charts']);

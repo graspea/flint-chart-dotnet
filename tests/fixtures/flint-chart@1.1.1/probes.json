@@ -184,9 +184,6 @@
       "Image-Charts: Core Templates|#3": {
         "case": "Image-Charts: Core Templates|#3"
       },
-      "Image-Charts: Core Templates|#5": {
-        "case": "Image-Charts: Core Templates|#5"
-      },
       "KPI Card|#1": {
         "case": "KPI Card|#1"
       },
@@ -252,6 +249,18 @@
       },
       "Probe|#125": {
         "case": "Probe|#125"
+      },
+      "Probe|#139": {
+        "case": "Probe|#139"
+      },
+      "Probe|#141": {
+        "case": "Probe|#141"
+      },
+      "Probe|#142": {
+        "case": "Probe|#142"
+      },
+      "Probe|#143": {
+        "case": "Probe|#143"
       },
       "Probe|#15": {
         "case": "Probe|#15"
@@ -607,10 +616,10 @@
         },
         "Connected Scatter Plot": {
           "Connected Scatter Plot|#4": [],
-          "Connected Scatter Plot|#5": [
+          "Connected Scatter Plot|#7": [
             "group"
           ],
-          "Connected Scatter Plot|#7": [
+          "Probe|#141": [
             "group"
           ],
           "slice and value": [],
@@ -719,6 +728,9 @@
           "Plotly: Facets|#1": [
             "group"
           ],
+          "Probe|#143": [
+            "group"
+          ],
           "Probe|#29": [
             "group"
           ],
@@ -756,6 +768,7 @@
         },
         "Pie Chart": {
           "Gallery: Pie|#0": [],
+          "Probe|#142": [],
           "Probe|#62": [],
           "Probe|#63": [],
           "Probe|#65": [
@@ -841,7 +854,7 @@
           "Plotly: Facets|#2": [
             "group"
           ],
-          "Probe|#125": [
+          "Probe|#139": [
             "group"
           ],
           "Probe|#75": [],
@@ -1134,13 +1147,13 @@
           "Connected Scatter Plot|#4": [
             "x2"
           ],
-          "Connected Scatter Plot|#5": [
-            "group",
-            "x2"
-          ],
           "Connected Scatter Plot|#7": [
             "group",
             "x2"
+          ],
+          "Probe|#141": [
+            "group",
+            "y2"
           ],
           "slice and value": [],
           "x and y measures": [
@@ -1382,6 +1395,10 @@
           "Plotly: Facets|#1": [
             "group"
           ],
+          "Probe|#143": [
+            "group",
+            "y2"
+          ],
           "Probe|#29": [
             "group",
             "y2"
@@ -1499,6 +1516,7 @@
         },
         "Pie Chart": {
           "Gallery: Pie|#0": [],
+          "Probe|#142": [],
           "Probe|#62": [
             "group"
           ],
@@ -1752,9 +1770,8 @@
             "group",
             "y2"
           ],
-          "Probe|#125": [
+          "Probe|#139": [
             "group",
-            "x2",
             "y2"
           ],
           "Probe|#75": [
@@ -2146,10 +2163,10 @@
         },
         "Connected Scatter Plot": {
           "Connected Scatter Plot|#4": [],
-          "Connected Scatter Plot|#5": [
+          "Connected Scatter Plot|#7": [
             "group"
           ],
-          "Connected Scatter Plot|#7": [
+          "Probe|#141": [
             "group"
           ],
           "slice and value": [],
@@ -2465,6 +2482,9 @@
             "group",
             "shape"
           ],
+          "Probe|#143": [
+            "group"
+          ],
           "Probe|#29": [
             "group"
           ],
@@ -2548,6 +2568,11 @@
         },
         "Pie Chart": {
           "Gallery: Pie|#0": [
+            "column",
+            "row",
+            "x"
+          ],
+          "Probe|#142": [
             "column",
             "row",
             "x"
@@ -2791,7 +2816,7 @@
             "group",
             "strokeDash"
           ],
-          "Probe|#125": [
+          "Probe|#139": [
             "group"
           ],
           "Probe|#75": [],
@@ -3202,10 +3227,10 @@
         },
         "Connected Scatter Plot": {
           "Connected Scatter Plot|#4": [],
-          "Connected Scatter Plot|#5": [
+          "Connected Scatter Plot|#7": [
             "group"
           ],
-          "Connected Scatter Plot|#7": [
+          "Probe|#141": [
             "group"
           ],
           "slice and value": [],
@@ -3462,6 +3487,9 @@
           "Plotly: Facets|#1": [
             "group"
           ],
+          "Probe|#143": [
+            "group"
+          ],
           "Probe|#29": [
             "group"
           ],
@@ -3602,6 +3630,9 @@
           "Gallery: Pie|#0": [
             "x",
             "y"
+          ],
+          "Probe|#142": [
+            "x"
           ],
           "Probe|#62": [
             "x"
@@ -3825,10 +3856,10 @@
           "Facet: Rows|#0": [
             "group"
           ],
-          "Image-Charts: Core Templates|#5": [
+          "Plotly: Facets|#2": [
             "group"
           ],
-          "Plotly: Facets|#2": [
+          "Probe|#139": [
             "group"
           ],
           "Probe|#75": [
@@ -4378,6 +4409,15 @@
             "x",
             "y"
           ],
+          "Probe|#143": [
+            "color",
+            "column",
+            "group",
+            "row",
+            "strokeDash",
+            "x",
+            "y"
+          ],
           "Probe|#29": [
             "color",
             "column",
@@ -4411,6 +4451,12 @@
         "Pie Chart": {
           "Gallery: Pie|#0": [
             "color",
+            "column",
+            "row",
+            "size",
+            "strokeDash"
+          ],
+          "Probe|#142": [
             "column",
             "row",
             "size",
@@ -4886,6 +4932,14 @@
             "x",
             "y"
           ],
+          "Probe|#143": [
+            "color",
+            "column",
+            "group",
+            "row",
+            "x",
+            "y"
+          ],
           "Probe|#29": [
             "color",
             "column",
@@ -4922,6 +4976,11 @@
         "Pie Chart": {
           "Gallery: Pie|#0": [
             "color",
+            "column",
+            "row",
+            "size"
+          ],
+          "Probe|#142": [
             "column",
             "row",
             "size"
