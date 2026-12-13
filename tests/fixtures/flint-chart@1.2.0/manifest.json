@@ -1,0 +1,9 @@
+{
+  "cases": 960,
+  "excludedNondeterministic": [],
+  "integrity": "sha512-F0PpJjBYG/BPtUf6KKzapRYHy8h6JGqMdlKmbUVQ8C2dAB9g0IxBJ3HHmtygv8oXestI7xEQZJt9sfeimmevEA==",
+  "probeCases": 128,
+  "seed": 42,
+  "tz": "UTC",
+  "upstream": "1.2.0"
+}
