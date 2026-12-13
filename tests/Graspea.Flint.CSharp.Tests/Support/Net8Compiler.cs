@@ -7,17 +7,22 @@ namespace Graspea.Flint.CSharp.Tests.Support;
 
 /// <summary>
 /// Compiles emitted C# as a consumer on the floor would (design §12.10): C# 12 against the net8.0 reference pack
-/// (Microsoft.NETCore.App.Ref 8) and Graspea.Flint, and loads the result into a collectible load context.
+/// (Microsoft.NETCore.App.Ref 8) and the net8.0 build of Graspea.Flint, and loads the result into a collectible load context.
 /// </summary>
 public static class Net8Compiler
 {
     private static readonly Lazy<MetadataReference[]> LazyReferences = new(() =>
         Directory.GetFiles(ReferencePack(), "*.dll")
-            .Append(typeof(Chart).Assembly.Location)
+            .Append(Net8Build())
             .Select(p => (MetadataReference)MetadataReference.CreateFromFile(p))
             .ToArray());
 
-    /// <summary>The net8.0 reference pack and Graspea.Flint.</summary>
+    /// <summary>The library's net8.0 build, which a consumer on the floor references; the test project builds it beside
+    /// its own target (a net10.0 run would otherwise reference the net10.0 build, which needs System.Runtime 10).</summary>
+    private static string Net8Build() =>
+        typeof(Net8Compiler).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "FlintNet8Build").Value!;
+
+    /// <summary>The net8.0 reference pack and the net8.0 build of Graspea.Flint.</summary>
     public static MetadataReference[] References => LazyReferences.Value;
 
     /// <summary>The compilation options of every compile: a library, nullable enabled.</summary>

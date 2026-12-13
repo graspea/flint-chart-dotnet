@@ -28,11 +28,20 @@
   </ItemGroup>
 
   <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>FlintNet8Build</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../src/Graspea.Flint/bin/$(Configuration)/net8.0/Graspea.Flint.dll'))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../../src/Graspea.Flint/Graspea.Flint.csproj" />
+    <!-- The consumer-floor compile references the library's net8.0 build (Net8Compiler), also when the tests run on net10.0. -->
+    <ProjectReference Include="../../src/Graspea.Flint/Graspea.Flint.csproj" Condition="'$(TargetFramework)' == 'net10.0'" SetTargetFramework="TargetFramework=net8.0" ReferenceOutputAssembly="false" />
     <!-- The source generator, run in process through GeneratorDriver. -->
     <ProjectReference Include="../../src/Graspea.Flint.Generators/Graspea.Flint.Generators.csproj" />
     <!-- Built for the process-level tests, which run flint-cs.dll. -->
