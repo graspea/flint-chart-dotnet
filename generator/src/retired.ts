@@ -34,13 +34,16 @@ const CONSTANT = /^catalog\.(channels|semanticTypes|themePresets)\[([^\]]+)\]$/;
 /** The id an IR option has in an IR path (`=<JSON value>`, or `omitted`), as `diffIr` writes it. */
 export const optionId = (o: IrOption) => (o.omitted ? 'omitted' : `=${JSON.stringify(o.value)}`);
 
+/** The ledger entries of catalog members: the only ones the facades, the validator tables and the catalog checks read. */
+export const catalogEntries = (ir: Ir): RetiredEntry[] => (ir.retired ?? []).filter((e) => e.path.startsWith('catalog.'));
+
 /**
  * The catalog the facades are built from: the IR catalog with every obsolete ledger entry of `ir.retired` put back at its
  * path, and the obsolete paths with the version that retired them. Without `ir.retired` it is the IR catalog.
  */
 export function facadeCatalog(ir: Ir): { catalog: IrCatalog; obsolete: Map<string, string> } {
   const obsolete = new Map<string, string>();
-  const entries = (ir.retired ?? []).filter((e) => retirementStatus(e, ir.upstream.version) === 'obsolete');
+  const entries = catalogEntries(ir).filter((e) => retirementStatus(e, ir.upstream.version) === 'obsolete');
   if (entries.length === 0) return { catalog: ir.catalog, obsolete };
   const catalog = structuredClone(ir.catalog);
   // Outer nodes first, so a channel or property goes into a template that is itself put back.

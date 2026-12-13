@@ -5,6 +5,7 @@
 // dictionaries from them on first use.
 import type { Ir, IrProperty } from '../ir.ts';
 import type { Overrides } from '../overrides.ts';
+import { catalogEntries } from '../retired.ts';
 import { csNumber, csString, header, type EmittedFile } from './common.ts';
 import { constantNames } from './constants.ts';
 import { wireValue } from './enums.ts';
@@ -71,7 +72,7 @@ function emitCatalog(ir: Ir): EmittedFile {
       `    internal static readonly string[] BackendsApplyingTheme = ${strings(c.backendsApplyingTheme)};\n`,
       `    internal static readonly string[] HostStateKeys = ${strings(c.hostStateKeys)};\n`,
       list('ChartTypes', 'ChartTypeRow', chartTypes),
-      list('Retired', 'RetiredRow', (ir.retired ?? []).map((e) => `new(${csString(e.path)}, ${csString(e.retiredIn)})`)),
+      list('Retired', 'RetiredRow', catalogEntries(ir).map((e) => `new(${csString(e.path)}, ${csString(e.retiredIn)})`)),
     ].join('\n') +
     '}\n';
   return { path: 'Catalog.g.cs', content };

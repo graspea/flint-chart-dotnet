@@ -284,6 +284,18 @@ internal static partial class Catalog
     assert.ok(!names.content.includes('"smooth"'));
   });
 
+  // source: docs/generator.md "Retired members" (the catalog checks look up catalog paths only: CatalogCheck reads Catalog.Retired for catalog members)
+  it('lists only catalog entries in Catalog.Retired', () => {
+    const ir = irWithTypes();
+    ir.retired = [
+      { path: 'catalog.chartTypes[Line Chart].backends.vegalite.properties[smooth]', lastSeenIn: '0.5.0', retiredIn: '0.5.1', was: { key: 'smooth', label: 'Smooth', type: 'binary' } },
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[scale]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: { name: 'scale', optional: false, type: { kind: 'number' } } },
+    ];
+    const catalog = emitCSharpNames(ir, emptyOverrides())[1];
+    assert.ok(catalog.content.includes('catalog.chartTypes[Line Chart].backends.vegalite.properties[smooth]'));
+    assert.ok(!catalog.content.includes('types.AssembleOptions'));
+  });
+
   // source: design §12.7 (renames from overrides.json are applied, because the fluent model applies them) and
   // docs/generator.md "renames"
   it('applies the overrides.json renames to constants and enum members', () => {

@@ -22,6 +22,19 @@ describe('retired', () => {
     assert.equal(retirementStatus(entry('1.0.0', { deletedIn: '1.0.0' }), '1.0.0'), 'removed');
   });
 
+  // source: docs/generator.md "Retired members" (the facades put back catalog nodes only; an option-member entry has no catalog path)
+  it('leaves option-member entries out of the facade catalog', () => {
+    const ir = syntheticIr();
+    ir.upstream.version = '1.2.1';
+    ir.retired = [
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[scale]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: { name: 'scale', optional: false, type: { kind: 'number' } } },
+    ];
+    assert.doesNotThrow(() => facadeCatalog(ir));
+    const { catalog, obsolete } = facadeCatalog(ir);
+    assert.equal(obsolete.size, 0);
+    assert.equal(catalog, ir.catalog);
+  });
+
   // source: design §7.8 (emitters keep emitting retired members; the ledger keys them by template and backend)
   it('puts obsolete members back into the facade catalog and records where', () => {
     const ir = syntheticIr();

@@ -20,4 +20,19 @@ public sealed class CommittedIrTests
         Assert.That(chartTypes, Has.Count.EqualTo(count));
         Assert.That(() => CommittedIr.PutBack(catalog, "catalog.chartTypes[Sparkline].backends.Image_Charts.channels[x]", JsonValue.Create("x")!), Throws.InvalidOperationException);
     }
+
+    // source: docs/generator.md "Retired members" (the facades put back catalog nodes only; an option-member entry of
+    // generator/retired.json has a types.* path and is left to the options emitter)
+    [Test]
+    public void BuildFacade_OptionMemberEntry_IsLeftOut()
+    {
+        var entry = JsonNode.Parse("""
+            { "path": "types.AssembleOptions.props[rowNamesAbove].type.props[scale]", "lastSeenIn": "1.1.1", "retiredIn": "1.2.0",
+              "was": { "name": "scale", "optional": false, "type": { "kind": "number" } } }
+            """)!;
+
+        (JsonNode Catalog, Dictionary<string, string> Obsolete) facade = default;
+        Assert.That(() => facade = CommittedIr.BuildFacade(CommittedIr.Catalog, "1.2.1", [entry]), Throws.Nothing);
+        Assert.That(facade.Obsolete, Is.Empty);
+    }
 }

@@ -41,7 +41,7 @@ public static class CommittedIr
 
     private static readonly Lazy<JsonArray> Ledger = new(() => JsonNode.Parse(File.ReadAllText(Path.Combine(RepositoryRoot(), "generator", "retired.json")))!.AsArray());
 
-    private static readonly Lazy<(JsonNode Catalog, Dictionary<string, string> Obsolete)> Facade = new(BuildFacade);
+    private static readonly Lazy<(JsonNode Catalog, Dictionary<string, string> Obsolete)> Facade = new(() => BuildFacade(Catalog, Root["upstream"]!["version"]!.GetValue<string>(), Ledger.Value.Select(e => e!)));
 
     /// <summary>
     /// The catalog the facades are generated from (docs/generator.md, "Retired members"): the IR catalog with every
@@ -179,12 +179,13 @@ public static class CommittedIr
         return parts[0] == "0" ? $"0.{parts[1]}" : parts[0];
     }
 
-    private static (JsonNode, Dictionary<string, string>) BuildFacade()
+    internal static (JsonNode Catalog, Dictionary<string, string> Obsolete) BuildFacade(JsonNode source, string pinVersion, IEnumerable<JsonNode> ledger)
     {
-        var catalog = Catalog.DeepClone();
+        var catalog = source.DeepClone();
         var obsolete = new Dictionary<string, string>(StringComparer.Ordinal);
-        var line = BreakingLine(Root["upstream"]!["version"]!.GetValue<string>());
-        var entries = Ledger.Value.Select(e => e!)
+        var line = BreakingLine(pinVersion);
+        var entries = ledger
+            .Where(e => e["path"]!.GetValue<string>().StartsWith("catalog.", StringComparison.Ordinal))
             .Where(e => e["deletedIn"] is null && BreakingLine(e["retiredIn"]!.GetValue<string>()) == line)
             .OrderBy(e => e["path"]!.GetValue<string>().Length);
         foreach (var e in entries)

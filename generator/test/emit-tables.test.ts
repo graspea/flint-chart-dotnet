@@ -93,6 +93,18 @@ internal static partial class CatalogTables
     );
   });
 
+  // source: docs/generator.md "Retired members" (the validator looks up catalog paths only: ValidationRun reads CatalogTables.Retired for catalog members)
+  it('lists only catalog entries in the retired table', () => {
+    const ir = syntheticIr();
+    ir.retired = [
+      { path: 'catalog.semanticTypes[Week]', lastSeenIn: '0.5.0', retiredIn: '0.5.1', was: { name: 'Week' } },
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[scale]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: { name: 'scale', optional: false, type: { kind: 'number' } } },
+    ];
+    const content = emitTables(ir).files[0].content;
+    assert.ok(content.includes('catalog.semanticTypes[Week]'));
+    assert.ok(!content.includes('types.AssembleOptions'));
+  });
+
   // source: design §7.4 (no timestamps; output depends only on the IR)
   it('is deterministic', () => {
     assert.equal(emitTables(syntheticIr()).files[0].content, emitTables(syntheticIr()).files[0].content);

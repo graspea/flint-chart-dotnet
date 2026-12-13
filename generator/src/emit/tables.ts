@@ -2,6 +2,7 @@
 // SemanticType.IsRegistered. Semantic types map to their candidate encodings; discrete properties carry their option
 // labels, which upstream accepts in place of a value (normalize-properties.ts). The row types and the set/map helpers are hand-written (Model/CatalogTables.cs).
 import type { Ir, IrBackendTemplate, IrProperty } from '../ir.ts';
+import { catalogEntries } from '../retired.ts';
 import { backendMember, csNumber, csString, emptyResult, header, type EmitResult } from './common.ts';
 
 const KIND: Readonly<Record<IrProperty['type'], string>> = {
@@ -83,7 +84,7 @@ export function emitTables(ir: Ir): EmitResult {
     )};`,
     // IR path -> the version that retired it, for retired_member (design §7.8).
     `    ${member} FrozenDictionary<string, string> Retired = ${byName(
-      (ir.retired ?? []).map((e) => [e.path, csString(e.retiredIn)]),
+      catalogEntries(ir).map((e) => [e.path, csString(e.retiredIn)]),
       'string',
       '    ',
     )};`,
