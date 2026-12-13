@@ -28,6 +28,18 @@ export function retirementStatus(entry: RetiredEntry, pin: string): 'obsolete' |
   return entry.deletedIn === undefined && breakingLine(entry.retiredIn) === breakingLine(pin) ? 'obsolete' : 'removed';
 }
 
+/**
+ * The ledger after `extract` recorded `retired`, the removals between the committed IR and the new one. A new path is
+ * appended. A path the ledger already has is a member upstream restored and now removed again: its entry is replaced by
+ * the new one, so `was`, `lastSeenIn` and `retiredIn` are those of this removal and an earlier `deletedIn` goes. A rerun
+ * diffs identical IRs and records nothing, so an entry corrected by hand stays as it is.
+ */
+export function mergeLedger(ledger: RetiredEntry[], retired: RetiredEntry[]): RetiredEntry[] {
+  const fresh = new Map(retired.map((e) => [e.path, e]));
+  const known = new Set(ledger.map((e) => e.path));
+  return [...ledger.map((e) => fresh.get(e.path) ?? e), ...retired.filter((e) => !known.has(e.path))];
+}
+
 const TEMPLATE = /^catalog\.chartTypes\[([^\]]+)\](?:\.backends\.([a-z][a-z-]*)(?:\.channels\[([^\]]+)\]|\.properties\[([^\]]+)\](?:\.options\[(.+)\])?)?)?$/;
 const CONSTANT = /^catalog\.(channels|semanticTypes|themePresets)\[([^\]]+)\]$/;
 

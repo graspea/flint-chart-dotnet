@@ -24,6 +24,7 @@ import { flintPackageDir, lockedIntegrity, packageManifest, PACKAGE_NAME } from 
 import { extractCatalog } from './extract/registry.ts';
 import { canonicalJson, type Ir } from './ir.ts';
 import { loadOverrides } from './overrides.ts';
+import { mergeLedger } from './retired.ts';
 import { PROBES_FILE, runProbes } from './probes.ts';
 
 const generatorDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -81,8 +82,7 @@ async function extract(): Promise<Ir> {
     const retired = retiredEntries(rows, previous.upstream.version, ir.upstream.version, previous);
     if (retired.length > 0) {
       const ledger = existsSync(RETIRED_FILE) ? readJson<RetiredEntry[]>(RETIRED_FILE) : [];
-      const known = new Set(ledger.map((e) => e.path));
-      writeText(RETIRED_FILE, canonicalJson([...ledger, ...retired.filter((e) => !known.has(e.path))]));
+      writeText(RETIRED_FILE, canonicalJson(mergeLedger(ledger, retired)));
     }
     console.log(`extract: ${rows.length} IR change(s), ${retired.length} retirement(s)`);
   }

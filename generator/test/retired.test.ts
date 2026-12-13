@@ -1,9 +1,19 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { breakingLine, facadeCatalog, obsoleteIn, retirementStatus, type RetiredEntry } from '../src/retired.ts';
+import { diffIr, retiredEntries } from '../src/diff.ts';
+import type { Ir } from '../src/ir.ts';
+import { breakingLine, facadeCatalog, mergeLedger, obsoleteIn, retirementStatus, type RetiredEntry } from '../src/retired.ts';
 import { syntheticIr } from './support/synthetic-ir.ts';
 
 const entry = (retiredIn: string, extra: Partial<RetiredEntry> = {}): RetiredEntry => ({ path: 'catalog.channels[angle]', lastSeenIn: '0.0.1', retiredIn, was: 'angle', ...extra });
+
+const at = (version: string, channels: string[]) => {
+  const ir = syntheticIr();
+  ir.upstream.version = version;
+  ir.catalog.channels = channels;
+  return ir;
+};
+const removal = (from: Ir, to: Ir) => retiredEntries(diffIr(from, to), from.upstream.version, to.upstream.version, from);
 
 describe('retired', () => {
   // source: part 3 §8.4 (breaking windows: pre-1.0 upstream minors, post-1.0 upstream majors)
@@ -73,5 +83,35 @@ describe('retired', () => {
     const ir = syntheticIr();
     ir.retired = [{ path: 'catalog.channels[angle]', lastSeenIn: '0.5.0', retiredIn: '0.5.1' }];
     assert.throws(() => facadeCatalog(ir), /catalog\.channels\[angle\] is within its lifetime but has no "was" snapshot/);
+  });
+
+  // source: generator/src/cli.ts `extract` (the ledger records the removals between the committed IR and the new one);
+  // part 3 §8.4 (a retired member is kept until the next breaking window); docs/generator.md "Retired members"
+  it('replaces the entry of a member upstream removes again, also across a major', () => {
+    const with1 = at('1.1.1', ['angle', 'x', 'y']);
+    const without1 = at('1.2.0', ['x', 'y']);
+    const with2 = at('1.3.0', ['angle', 'x', 'y']);
+    const without2 = at('1.4.0', ['x', 'y']);
+    let ledger = mergeLedger([], removal(with1, without1));
+    assert.deepEqual(mergeLedger(ledger, removal(without1, with2)), ledger);
+    ledger = mergeLedger(ledger, removal(with2, without2));
+    assert.deepEqual(ledger, [{ path: 'catalog.channels[angle]', lastSeenIn: '1.3.0', retiredIn: '1.4.0', was: 'angle' }]);
+
+    const stale: RetiredEntry = { path: 'catalog.channels[angle]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: 'angle', deletedIn: '2.0.0' };
+    const v200 = at('2.0.0', ['angle', 'x', 'y']);
+    const v210 = at('2.1.0', ['x', 'y']);
+    assert.equal(retirementStatus(stale, '2.1.0'), 'removed');
+    const merged = mergeLedger([stale], removal(v200, v210));
+    assert.deepEqual(merged, [{ path: 'catalog.channels[angle]', lastSeenIn: '2.0.0', retiredIn: '2.1.0', was: 'angle' }]);
+    assert.equal(retirementStatus(merged[0], '2.1.0'), 'obsolete');
+  });
+
+  // source: generator/src/cli.ts `extract` (the ledger is written only when something was removed); docs/generator.md
+  // "Retired members" (a maintainer corrects retiredIn or sets deletedIn by hand)
+  it('keeps the ledger as it is when nothing was removed', () => {
+    const corrected = [entry('1.2.1', { retiredIn: '1.2.0' })];
+    assert.deepEqual(mergeLedger(corrected, []), corrected);
+    const other = entry('1.2.1', { path: 'catalog.channels[size]' });
+    assert.deepEqual(mergeLedger(corrected, [other]), [...corrected, other]);
   });
 });

@@ -248,12 +248,21 @@ describe('upstream-report: retired members', () => {
       { path: 'b', lastSeenIn: '0.5.1', retiredIn: '0.6.0' },
       { path: 'c', lastSeenIn: '0.4.0', retiredIn: '0.5.0', deletedIn: '0.5.0' },
     ];
-    assert.deepEqual(retirementRows(ledger, new Set(['a', 'c']), '0.5.1', '0.6.0'), [
+    assert.deepEqual(retirementRows(ledger, new Map([['a', '0.5.0'], ['c', '0.4.0']]), '0.5.1', '0.6.0'), [
       { path: 'a', lastSeenIn: '0.5.0', retiredIn: '0.5.1', sdk: 'ended' },
       { path: 'b', lastSeenIn: '0.5.1', retiredIn: '0.6.0', sdk: 'obsolete' },
     ]);
     const patch = [ledger[0], { path: 'd', lastSeenIn: '0.5.1', retiredIn: '0.5.2' }];
-    assert.deepEqual(retirementRows(patch, new Set(['a']), '0.5.1', '0.5.2'), [{ path: 'd', lastSeenIn: '0.5.1', retiredIn: '0.5.2', sdk: 'obsolete' }]);
+    assert.deepEqual(retirementRows(patch, new Map([['a', '0.5.0']]), '0.5.1', '0.5.2'), [{ path: 'd', lastSeenIn: '0.5.1', retiredIn: '0.5.2', sdk: 'obsolete' }]);
+  });
+
+  // source: generator/scripts/upstream-report.mjs `retirementRows` (a new ledger entry is listed with what the SDK does with
+  // it); docs/generator.md "Sync report" (an entry whose lastSeenIn changed was removed again)
+  it('lists an entry upstream removed again as new', () => {
+    const ledger = [{ path: 'a', lastSeenIn: '2.0.0', retiredIn: '2.1.0' }];
+    assert.deepEqual(retirementRows(ledger, new Map([['a', '1.1.1']]), '2.0.0', '2.1.0'), [
+      { path: 'a', lastSeenIn: '2.0.0', retiredIn: '2.1.0', sdk: 'obsolete' },
+    ]);
   });
 });
 

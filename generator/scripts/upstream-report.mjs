@@ -106,7 +106,7 @@ export function assess({ rows, removedApi, window }) {
  * `[Obsolete]` (`obsolete`) or removed (`removed`); a known entry that was obsolete under the pin and is removed under the
  * new version has reached the end of its lifetime (`ended`).
  * @typedef {{ path: string, lastSeenIn: string, retiredIn: string, deletedIn?: string }} LedgerEntry
- * @param {LedgerEntry[]} ledger the regenerated generator/retired.json @param {Set<string>} known the paths of the pin's ledger
+ * @param {LedgerEntry[]} ledger the regenerated generator/retired.json @param {Map<string, string>} known the path and `lastSeenIn` of each entry of the pin's ledger
  * @param {string} pin @param {string} version
  * @returns {Array<{ path: string, lastSeenIn: string, retiredIn: string, sdk: 'obsolete' | 'removed' | 'ended' }>}
  */
@@ -115,7 +115,7 @@ export function retirementRows(ledger, known, pin, version) {
   for (const e of ledger) {
     const { path, lastSeenIn, retiredIn } = e;
     const now = retirementStatus(e, version);
-    if (!known.has(path)) rows.push({ path, lastSeenIn, retiredIn, sdk: now });
+    if (known.get(path) !== lastSeenIn) rows.push({ path, lastSeenIn, retiredIn, sdk: now });
     else if (retirementStatus(e, pin) === 'obsolete' && now === 'removed') rows.push({ path, lastSeenIn, retiredIn, sdk: /** @type {const} */ ('ended') });
   }
   return rows;
@@ -338,7 +338,7 @@ async function main() {
   const unshipped = 'src/Graspea.Flint/PublicAPI.Unshipped.txt';
   const removedApi = removedApiLines(run('git', ['show', `HEAD:${unshipped}`], { cwd: root }), read(unshipped));
   const breakingWindow = isBreakingWindow(pin, version);
-  const known = new Set(JSON.parse(readFileSync(arg('--old-retired'), 'utf8')).map((/** @type {{ path: string }} */ e) => e.path));
+  const known = new Map(JSON.parse(readFileSync(arg('--old-retired'), 'utf8')).map((/** @type {{ path: string, lastSeenIn: string }} */ e) => [e.path, e.lastSeenIn]));
   const retired = retirementRows(JSON.parse(read('generator/retired.json')), known, pin, version);
   const mcpPin = JSON.parse(read('generator/mcp-pin.json'));
 
