@@ -126,8 +126,8 @@ export function defaultBackend(group: string, backendsWithTemplate: readonly str
 
 /**
  * Runs one assembler on a copy of the input: a throw with its message, or the sorted distinct warning codes
- * (`_warnings` on the four layout backends, the top-level `warnings` array of the Excel artifact; the Image-Charts
- * artifact, `{ type, url }`, has none).
+ * (`_warnings` on the four layout backends and, from flint-chart 1.2, on the Image-Charts artifact `{ type, url }`; the
+ * top-level `warnings` array of the Excel artifact).
  */
 export function recordOutcome(assemble: (input: Input) => unknown, input: Input): Outcome {
   let result: unknown;

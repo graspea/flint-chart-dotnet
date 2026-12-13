@@ -40,8 +40,15 @@ export function assembleWarnings(backend, input) {
   if (backend === 'image-charts' && !(result.type === 'image-charts' && result.url?.startsWith('https://image-charts.com/chart?'))) {
     throw new Error(`image-charts returned no Image-Charts URL: ${JSON.stringify(result).slice(0, 200)}`);
   }
-  // The four layout backends report on _warnings, the Excel artifact on its top-level warnings array. The Image-Charts
-  // artifact ({ type, url }) has none; a top-level array a later flint-chart adds is read as Excel's is.
-  const warnings = (backend === 'excel' || backend === 'image-charts' ? result.warnings : result._warnings) ?? [];
+  return warningLines(backend, result);
+}
+
+/**
+ * The warnings of an assembled artifact as `code: message` lines. The four layout backends report on `_warnings`, the
+ * Excel artifact on its top-level `warnings` array. The Image-Charts artifact ({ type, url }) reports on `_warnings`
+ * from flint-chart 1.2 (locale warnings) and has none before.
+ */
+export function warningLines(backend, result) {
+  const warnings = (backend === 'excel' ? result.warnings : result._warnings) ?? [];
   return warnings.map((w) => `${w.code}: ${w.message}`);
 }
