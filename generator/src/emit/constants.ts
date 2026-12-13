@@ -89,7 +89,7 @@ export function catalogConstantNames(ir: Ir, overrides: Overrides): Map<string, 
 /**
  * Struct name -> its constants in emission order (wire value and C# member, overrides.json renames applied), for every
  * string-backed struct: the catalog structs and the literal structs (EncodingType, Aggregate, SortOrder, Polarity,
- * PercentScale, SeriesCountAxis).
+ * PercentScale, UnitPlacement, SeriesCountAxis).
  */
 export function constantNames(ir: Ir, overrides: Overrides): Map<string, Array<{ value: string; member: string }>> {
   return new Map(structs(ir).map(([struct, constants]) => [struct, constants.map((c) => ({ value: c.value, member: overrides.renames[c.path] ?? c.member }))]));
@@ -104,6 +104,8 @@ function structs(ir: Ir): Array<[string, Constant[]]> {
     ['Polarity', literal(ir, 'SemanticAnnotation.polarity', (t) => member(t, 'polarity'))],
     // flint-chart 1.1.0+; the hand-written struct exists on every version, without constants before.
     ['PercentScale', optionalLiteral(ir, 'SemanticAnnotation.percentScale')],
+    // flint-chart 1.2.0+; as PercentScale.
+    ['UnitPlacement', optionalLiteral(ir, 'SemanticAnnotation.unitPlacement')],
     [
       'SeriesCountAxis',
       literal(ir, 'ContinuousMarkCrossSection.seriesCountAxis', (t) =>

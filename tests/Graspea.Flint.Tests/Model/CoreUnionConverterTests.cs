@@ -174,6 +174,17 @@ public sealed class CoreUnionConverterTests
         Assert.That((band.ToString(), DivergingNeutral.Break.ToString()), Is.EqualTo(("0.1", "false")));
     }
 
+    // source: flint-chart 1.2.0 src/core/field-semantics.ts UnitPlacement ('title' | 'ticks' | 'none'), string-backed like
+    // PercentScale (design §4.1: unknown values written verbatim); the pinned 1.1.1 has no constants, so the values are built by name
+    [Test]
+    public void UnitPlacement_IsWrittenAsItsWireString()
+    {
+        Assert.That(JsonSerializer.Serialize(new UnitPlacement("ticks")), Is.EqualTo("\"ticks\""));
+        Assert.That(JsonSerializer.Deserialize<UnitPlacement>("\"none\""), Is.EqualTo(new UnitPlacement("none")));
+        Assert.That(JsonSerializer.Deserialize<UnitPlacement>("\"axis\"").Name, Is.EqualTo("axis"));
+        Assert.That(JsonSerializer.Deserialize<UnitPlacement?>("null"), Is.Null);
+    }
+
     // source: design §5.2 (unknown keys round-trip through Extensions and are written last)
     [Test]
     public void ObjectForms_UnknownKeys_RoundTripAfterKnownMembers()
@@ -192,7 +203,7 @@ public sealed class CoreUnionConverterTests
         [
             ChartChrome.None, new ChartChrome { Footer = false }, (ChartSource)"s", new ChartSource { Text = "t", Href = "h" },
             (ChannelTitle)"Revenue", ChannelTitle.None, (AssistedTargeting)true, new AssistedTargeting { MaxDistance = 8, Details = false },
-            new TargetDetails { Fields = ["a"], MaxRows = 1 }, Polarity.HigherIsBetter, new PercentScale("fraction"),
+            new TargetDetails { Fields = ["a"], MaxRows = 1 }, Polarity.HigherIsBetter, new PercentScale("fraction"), new UnitPlacement("title"),
             (ColorScheme)"viridis", (ColorScheme)new[] { "#000", "#fff" }, (DivergingNeutral)0.25, DivergingNeutral.Break,
         ];
         foreach (var value in values)

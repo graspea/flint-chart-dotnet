@@ -105,6 +105,10 @@ internal static partial class NameTables
     [
     ];
 
+    internal static readonly ConstantName[] UnitPlacements =
+    [
+    ];
+
     internal static readonly ConstantName[] SeriesCountAxes =
     [
         new("auto", "Auto"),
@@ -144,6 +148,19 @@ internal static partial class NameTables
     assert.ok(
       emitCSharpNames(ir, emptyOverrides())[0].content.includes(
         '    internal static readonly ConstantName[] PercentScales =\n    [\n        new("fraction", "Fraction"),\n        new("percent", "Percent"),\n    ];\n',
+      ),
+    );
+  });
+
+  // source: flint-chart 1.2.0 src/core/field-semantics.ts UnitPlacement ('title' | 'ticks' | 'none') and the constants emitter
+  // (one UnitPlacement constant per literal; none when the IR has no such member, as on 1.1.1 and in irWithTypes())
+  it('lists the UnitPlacement literals of SemanticAnnotation.unitPlacement', () => {
+    const ir = irWithTypes();
+    const annotation = ir.types.SemanticAnnotation;
+    if (annotation.kind === 'object') annotation.props.push({ name: 'unitPlacement', optional: true, type: { kind: 'literalUnion', values: ['title', 'ticks', 'none'] } });
+    assert.ok(
+      emitCSharpNames(ir, emptyOverrides())[0].content.includes(
+        '    internal static readonly ConstantName[] UnitPlacements =\n    [\n        new("title", "Title"),\n        new("ticks", "Ticks"),\n        new("none", "None"),\n    ];\n',
       ),
     );
   });

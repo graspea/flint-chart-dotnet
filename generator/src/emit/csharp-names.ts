@@ -122,6 +122,7 @@ export function emitCSharpNames(ledgerIr: Ir, overrides: Overrides): EmittedFile
       list('SortOrders', 'ConstantName', struct('SortOrder')),
       list('Polarities', 'ConstantName', struct('Polarity')),
       list('PercentScales', 'ConstantName', struct('PercentScale')),
+      list('UnitPlacements', 'ConstantName', struct('UnitPlacement')),
       list('SeriesCountAxes', 'ConstantName', struct('SeriesCountAxis')),
       list('Classes', 'ClassNames', classes),
       list('StringUnions', 'StringUnionNames', unions),

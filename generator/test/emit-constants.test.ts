@@ -127,6 +127,45 @@ public readonly partial record struct ChartType
     assert.throws(() => emitConstants(withPercentScale({ kind: 'string' })), /IR path SemanticAnnotation\.percentScale is not a string-literal union/);
   });
 
+  /** irWithLiterals() with SemanticAnnotation.unitPlacement typed as given (flint-chart 1.2 adds the member). */
+  const withUnitPlacement = (type: IrType): Ir => {
+    const ir = irWithLiterals();
+    const annotation = ir.types.SemanticAnnotation;
+    assert.equal(annotation.kind, 'object');
+    if (annotation.kind === 'object') annotation.props.push({ name: 'unitPlacement', optional: true, type });
+    return ir;
+  };
+
+  // source: flint-chart 1.2.0 src/core/field-semantics.ts UnitPlacement ('title' | 'ticks' | 'none') and
+  // SemanticAnnotation.unitPlacement, emitted as SemanticAnnotation.percentScale is
+  it('emits the UnitPlacement literals of SemanticAnnotation.unitPlacement when the IR has it', () => {
+    const result = emitConstants(withUnitPlacement({ kind: 'literalUnion', values: ['title', 'ticks', 'none'] }));
+    const text = result.files.find((f) => f.path === 'Constants/UnitPlacement.g.cs')!.content;
+    assert.match(text, /public readonly partial record struct UnitPlacement\n/);
+    assert.match(text, /public static readonly UnitPlacement Title = new\("title"\);/);
+    assert.match(text, /public static readonly UnitPlacement Ticks = new\("ticks"\);/);
+    assert.match(text, /public static readonly UnitPlacement None = new\("none"\);/);
+    assert.match(text, /Literals = .*\["title", "ticks", "none"\]/);
+    assert.deepEqual(
+      result.apiLines.filter((l) => l.includes('UnitPlacement')),
+      [
+        'static readonly Graspea.Flint.UnitPlacement.Title -> Graspea.Flint.UnitPlacement',
+        'static readonly Graspea.Flint.UnitPlacement.Ticks -> Graspea.Flint.UnitPlacement',
+        'static readonly Graspea.Flint.UnitPlacement.None -> Graspea.Flint.UnitPlacement',
+      ],
+    );
+  });
+
+  // source: flint-chart 1.1.1 d.ts SemanticAnnotation (no unitPlacement member): the hand-written struct has no generated
+  // constants there; the generator still owns its constant lines, as for PercentScale
+  it('emits no UnitPlacement constants when the IR has no SemanticAnnotation.unitPlacement', () => {
+    const result = emitConstants(irWithLiterals());
+    assert.ok(!result.files.some((f) => f.path === 'Constants/UnitPlacement.g.cs'));
+    assert.ok(!result.apiLines.some((l) => l.includes('UnitPlacement')));
+    assert.ok(result.ownedConstantStructs.includes('Graspea.Flint.UnitPlacement'));
+    assert.throws(() => emitConstants(withUnitPlacement({ kind: 'string' })), /IR path SemanticAnnotation\.unitPlacement is not a string-literal union/);
+  });
+
   // source: design §6 (invalid_literal: a value outside the IR literal set); the set is internal, for the validator
   it('lists the IR literals of each literal-union struct for the validator', () => {
     const result = emitConstants(irWithLiterals());

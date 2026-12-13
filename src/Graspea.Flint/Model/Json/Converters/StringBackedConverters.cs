@@ -154,6 +154,20 @@ public sealed class PercentScaleConverter : JsonConverter<PercentScale>
         StringBacked.Write<PercentScale>(writer, value.Name);
 }
 
+/// <summary>Writes <see cref="UnitPlacement"/> as its string, verbatim. Infrastructure: public only so that a host
+/// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
+public sealed class UnitPlacementConverter : JsonConverter<UnitPlacement>
+{
+    /// <inheritdoc/>
+    public override UnitPlacement Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        StringBacked.Read(ref reader, static name => new UnitPlacement(name));
+
+    /// <inheritdoc/>
+    public override void Write(Utf8JsonWriter writer, UnitPlacement value, JsonSerializerOptions options) =>
+        StringBacked.Write<UnitPlacement>(writer, value.Name);
+}
+
 /// <summary>Writes <see cref="SeriesCountAxis"/> as its string, verbatim. Infrastructure: public only so that a host
 /// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]

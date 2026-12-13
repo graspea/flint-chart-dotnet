@@ -21,6 +21,7 @@ public sealed class StringBackedStructTests
         yield return Case(n => new SortOrder(n), v => ((SortOrder)v).Name);
         yield return Case(n => new SeriesCountAxis(n), v => ((SeriesCountAxis)v).Name);
         yield return Case(n => new PercentScale(n), v => ((PercentScale)v).Name);
+        yield return Case(n => new UnitPlacement(n), v => ((UnitPlacement)v).Name);
     }
 
     private static TestCaseData Case<T>(Func<string, T> create, Func<object, string?> name) where T : struct =>

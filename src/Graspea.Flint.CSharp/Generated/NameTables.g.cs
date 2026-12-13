@@ -585,6 +585,10 @@ internal static partial class NameTables
         new("percent", "Percent"),
     ];
 
+    internal static readonly ConstantName[] UnitPlacements =
+    [
+    ];
+
     internal static readonly ConstantName[] SeriesCountAxes =
     [
         new("x", "X"),
