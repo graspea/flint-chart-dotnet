@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Added
 
 - `Theming.TickDensity`, the `tickDensity` of an axis role from flint-chart 1.2: `sparse`, `normal`, `dense` or a gap in px, assigned as a string or a number, with its converter `Serialization.TickDensityConverter`.
+- `ColorBins`, the `bins` of a colour encoding from flint-chart 1.2: a count of classes or `auto`, assigned as a number or a string, with its converter `Serialization.ColorBinsConverter`.
 
 ### Changed
 

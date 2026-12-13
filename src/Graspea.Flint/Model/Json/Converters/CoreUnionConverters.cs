@@ -141,6 +141,25 @@ public sealed class DivergingNeutralConverter : JsonConverter<DivergingNeutral>
     }
 }
 
+/// <summary>Wire form <c>number | 'auto'</c> of <see cref="ColorBins"/>. Infrastructure: public only so that a host
+/// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
+public sealed class ColorBinsConverter : JsonConverter<ColorBins>
+{
+    /// <inheritdoc/>
+    public override ColorBins Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        reader.TokenType switch
+        {
+            JsonTokenType.String => new ColorBins(reader.GetString(), null),
+            JsonTokenType.Number => new ColorBins(null, reader.GetDouble()),
+            _ => throw new JsonException("Encoding bins must be a number or a string."),
+        };
+
+    /// <inheritdoc/>
+    public override void Write(Utf8JsonWriter writer, ColorBins value, JsonSerializerOptions options) =>
+        ThemeUnions.WriteStringOrNumber(writer, value.Keyword, value.Count);
+}
+
 /// <summary>Wire form <c>string | string[]</c> of <see cref="ColorScheme"/>. Infrastructure: public only so that a host
 /// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]

@@ -45,6 +45,24 @@ public sealed class CoreUnionConverterTests
         Assert.That(none!.Text, Is.Null);
     }
 
+    // source: flint-chart 1.2.0 src/core/types.ts (bins?: number | 'auto')
+    [Test]
+    public void ColorBins_CountAndAuto_RoundTrip()
+    {
+        Assert.That(JsonSerializer.Serialize((ColorBins)"auto"), Is.EqualTo("\"auto\""));
+        Assert.That(JsonSerializer.Serialize((ColorBins)5), Is.EqualTo("5"));
+        var count = JsonSerializer.Deserialize<ColorBins>("5")!;
+        Assert.That((count.Keyword, count.Count), Is.EqualTo(((string?)null, (double?)5)));
+        var auto = JsonSerializer.Deserialize<ColorBins>("\"auto\"")!;
+        Assert.That((auto.Keyword, auto.Count), Is.EqualTo(("auto", (double?)null)));
+    }
+
+    // source: design §5.1 (a value of another shape is malformed input: JsonException)
+    [TestCase("true")]
+    [TestCase("{}")]
+    public void ColorBins_OtherShapes_ThrowJsonException(string json) =>
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<ColorBins>(json));
+
     // source: flint-chart 1.0.1 src/core/types.ts:58-62 (scheme?: string | string[])
     [Test]
     public void ColorScheme_NameAndStops_RoundTrip()

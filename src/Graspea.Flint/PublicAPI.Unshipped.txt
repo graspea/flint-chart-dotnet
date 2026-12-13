@@ -1,4 +1,9 @@
 #nullable enable
+Graspea.Flint.ColorBins
+Graspea.Flint.ColorBins.Count.get -> double?
+Graspea.Flint.ColorBins.Keyword.get -> string?
+Graspea.Flint.Serialization.ColorBinsConverter
+Graspea.Flint.Serialization.ColorBinsConverter.ColorBinsConverter() -> void
 Graspea.Flint.Serialization.TickDensityConverter
 Graspea.Flint.Serialization.TickDensityConverter.TickDensityConverter() -> void
 Graspea.Flint.Serialization.UnitPlacementConverter
@@ -11,12 +16,16 @@ Graspea.Flint.UnitPlacement.Equals(Graspea.Flint.UnitPlacement other) -> bool
 Graspea.Flint.UnitPlacement.Name.get -> string!
 Graspea.Flint.UnitPlacement.UnitPlacement() -> void
 Graspea.Flint.UnitPlacement.UnitPlacement(string! name) -> void
+override Graspea.Flint.Serialization.ColorBinsConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.ColorBins!
+override Graspea.Flint.Serialization.ColorBinsConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.ColorBins! value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.Serialization.TickDensityConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.Theming.TickDensity!
 override Graspea.Flint.Serialization.TickDensityConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.Theming.TickDensity! value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.Serialization.UnitPlacementConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.UnitPlacement
 override Graspea.Flint.Serialization.UnitPlacementConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.UnitPlacement value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.UnitPlacement.GetHashCode() -> int
 override Graspea.Flint.UnitPlacement.ToString() -> string!
+static Graspea.Flint.ColorBins.implicit operator Graspea.Flint.ColorBins!(double count) -> Graspea.Flint.ColorBins!
+static Graspea.Flint.ColorBins.implicit operator Graspea.Flint.ColorBins?(string? keyword) -> Graspea.Flint.ColorBins?
 static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming.TickDensity!(double number) -> Graspea.Flint.Theming.TickDensity!
 static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming.TickDensity?(string? keyword) -> Graspea.Flint.Theming.TickDensity?
 static Graspea.Flint.UnitPlacement.operator !=(Graspea.Flint.UnitPlacement left, Graspea.Flint.UnitPlacement right) -> bool
