@@ -5,7 +5,7 @@
 // dictionaries from them on first use.
 import type { Ir, IrProperty } from '../ir.ts';
 import type { Overrides } from '../overrides.ts';
-import { catalogEntries } from '../retired.ts';
+import { catalogEntries, TYPE_MEMBER } from '../retired.ts';
 import { csNumber, csString, header, type EmittedFile } from './common.ts';
 import { constantNames } from './constants.ts';
 import { wireValue } from './enums.ts';
@@ -81,8 +81,10 @@ function emitCatalog(ir: Ir): EmittedFile {
 const pair = (wire: string, member: string) => `new(${csString(wire)}, ${csString(member)})`;
 
 export function emitCSharpNames(ledgerIr: Ir, overrides: Overrides): EmittedFile[] {
-  // The conversion writes a retired member through the generic setter, so the name tables leave the obsolete ones out.
-  const ir: Ir = { ...ledgerIr, retired: undefined };
+  // The conversion writes a retired catalog member through the generic setter, so the name tables leave the obsolete ones
+  // out. Kept option members stay: the options emitter takes their overrides entries and lists their backing property,
+  // never the obsolete member.
+  const ir: Ir = { ...ledgerIr, retired: (ledgerIr.retired ?? []).filter((e) => TYPE_MEMBER.test(e.path)) };
   const constants = constantNames(ir, overrides);
   const struct = (name: string) => (constants.get(name) ?? []).map((c) => pair(c.value, c.member));
   const chartTypes = new Map((constants.get('ChartType') ?? []).map((c) => [c.value, c.member]));

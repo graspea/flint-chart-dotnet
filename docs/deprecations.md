@@ -12,7 +12,7 @@ Both diagnostics are warnings, never errors. To silence one for a member you sti
 
 ## FLINT0001
 
-**The upstream flint-chart release removed the member.** flint-chart ignores the key, channel or value from that release on, and the validator warns about it ([validation-codes.md](validation-codes.md)); a removed template or theme preset makes the assembler throw, which the validator reports as an Error. The member stays until the next breaking window (an upstream minor before 1.0, an upstream major after it) and never less than one upstream minor line. The message names the version that removed it and, where upstream renamed it, the replacement.
+**The upstream flint-chart release removed the member.** flint-chart ignores the key, channel or value from that release on. The validator warns about a removed template property, channel, option value or semantic type ([validation-codes.md](validation-codes.md)); a removed option key that a generated options or theming class keeps is not reported. A removed template or theme preset makes the assembler throw, which the validator reports as an Error. The member stays until the next breaking window (an upstream minor before 1.0, an upstream major after it) and never less than one upstream minor line. The message names the version that removed it and, where upstream renamed it, the replacement.
 
 | Member | IR path | Removed in flint-chart | Replacement | Deleted in |
 |---|---|---|---|---|

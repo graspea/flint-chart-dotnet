@@ -36,6 +36,9 @@
     <!-- Where the accepts predicates apply (ChartValidatorTests.Accepts.cs): no catalog row of a pin lacks the label for a
          key that has a predicate, so a row without one is built in the test. -->
     <Compile Include="../../src/Graspea.Flint/Validation/Rules/Accepts.cs" LinkBase="Linked" />
+    <!-- The golden class of the generator's kept-member emitter (generator/test/emit-options.test.ts), compiled under
+         -warnaserror in a source-generated context, and compared with its flint-chart 1.1.1 shape (Model/CompatProbeTests.cs). -->
+    <Compile Include="../../generator/test/golden/AssembleOptionsCompatProbe.g.cs" Link="Golden/AssembleOptionsCompatProbe.g.cs" />
   </ItemGroup>
 
 </Project>

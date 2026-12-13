@@ -11,6 +11,7 @@
 import { ordinal, type Ir, type IrProp, type IrType } from '../ir.ts';
 import { pascal } from '../naming.ts';
 import { OverrideUse, type Overrides } from '../overrides.ts';
+import { obsoleteAttribute, retainedMembers, type KeptMember } from '../retired.ts';
 import { csString, docComment, emptyResult, header, type EmitResult } from './common.ts';
 
 /** Emission roots: every class reachable from one root only is emitted into that root's namespace and folder. */
@@ -33,6 +34,10 @@ const PRESETS = 'InteractionPresetOptions';
 /** On a get-only discriminator override, so that a derived class serialized as its own type under host options with
  * `IgnoreReadOnlyProperties = true` still writes it (docs/generator.md "Discriminated unions"). */
 const NEVER = '    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]\n';
+
+/** On the backing property of a kept option member: public only so that source-generated contexts and the name tables
+ * reach its key without an obsolete member. Fully qualified, because the class header has no System.ComponentModel using. */
+const EDITOR_HIDDEN = '[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]';
 
 /** A named type reached from more than one root: shared, like the hand-written ContinuousMarkCrossSection. */
 const SHARED = { namespace: 'Graspea.Flint', folder: 'Options' } as const;
@@ -201,6 +206,11 @@ export function optionClasses(ir: Ir, overrides: Overrides): OptionClass[] {
   return buildOptions(ir, overrides).classes;
 }
 
+/** The generator/retired.json paths of the removed option members the emitter put back (docs/generator.md "Retired members"). */
+export function retainedPaths(ir: Ir, overrides: Overrides): string[] {
+  return buildOptions(ir, overrides).kept;
+}
+
 /** The interaction presets with their `InteractionEntry` factory and namespace-qualified options class, in emission order. */
 export function interactionPresets(ir: Ir, overrides: Overrides): Array<{ type: string; method: string; options: string }> {
   return buildOptions(ir, overrides).presets.map((p) => ({ type: p.type, method: pascal(p.type), options: `Graspea.Flint.${p.cls}` }));
@@ -233,6 +243,7 @@ type Built = {
   structs: OpenStruct[];
   unions: DiscriminatedUnion[];
   presets: Array<{ type: string; cls: string; required: boolean }>;
+  kept: string[];
 };
 
 function buildOptions(ir: Ir, overrides: Overrides): Built {
@@ -266,6 +277,10 @@ function buildPass(
   const placed = placeNamedTypes(ir);
 
   const unions = new Map<string, UnionPlan>();
+  /** Kept option members (generator/retired.json) by the overrides path of their class (docs/generator.md "Retired members"). */
+  const retained = retainedMembers(ir);
+  /** The ledger paths of the kept members put back, for retainedPaths. */
+  const kept: string[] = [];
 
   const plan = (p: ClassPlan) => {
     const existing = classes.get(p.name);
@@ -461,18 +476,32 @@ function buildPass(
       );
       api.push(`override ${full}.${base.discName}.get -> string!`);
     }
-    for (const p of c.props) {
+    const claim = (n: string, path: string) => {
+      const clash = names.get(n);
+      if (clash !== undefined) {
+        errors.push(`member name collision "${n}": ${clash} and ${path}`);
+        return false;
+      }
+      names.set(n, path);
+      return true;
+    };
+    // A kept member goes in at its ordinal place, unless upstream restored the member: then the IR's member wins.
+    const props: Array<IrProp & { mapped?: CsType; retained?: KeptMember }> = [...c.props];
+    for (const r of retained.get(c.path) ?? []) {
+      if (props.some((p) => p.name === r.prop.name)) continue;
+      const at = props.findIndex((p) => ordinal(p.name, r.prop.name) > 0);
+      props.splice(at < 0 ? props.length : at, 0, { ...r.prop, retained: r });
+    }
+    for (const p of props) {
       if (base && p.name === base.disc) continue;
       const path = `${c.path}.${p.name}`;
       const name = use.rename(path) ?? pascal(p.name);
-      const clash = names.get(name);
-      if (clash !== undefined) {
-        errors.push(`member name collision "${name}": ${clash} and ${path}`);
-        continue;
-      }
-      names.set(name, path);
       const t = p.mapped ?? mapType(p.type, path, c, p.name);
-      shape.members.push({ wire: p.name, name, type: t.cs });
+      // The property that owns the JSON key: the member itself, or a kept member's backing property.
+      const prop = p.retained ? `Retained${name}` : name;
+      if (!claim(prop, path) || (p.retained && !claim(name, path))) continue;
+      if (p.retained) kept.push(p.retained.path);
+      shape.members.push({ wire: p.name, name: prop, type: t.cs });
       const ignoredBy = OPTION_CLASSES.has(c.name) ? ir.catalog.ignoredOptions[p.name] : undefined;
       // A required member that takes null: unset is written as null (upstream reads `value: null` on an update op as
       // "clear"), not left out.
@@ -481,17 +510,28 @@ function buildPass(
         t.remark,
         writesNull && 'Required upstream, where `null` is a value: an unset member is written as `null`.',
         ignoredBy && `Overwritten by the ${andList(ignoredBy)} ${ignoredBy.length === 1 ? 'backend' : 'backends'}.`,
-        use.docs(path),
+        p.retained &&
+          `Backs the obsolete \`${name}\` (FLINT0001): flint-chart ${p.retained.retiredIn} removed the key and ignores it. Public, and not obsolete, so that source-generated contexts and \`flint-cs to-csharp\` reach the key without a warning; deleted with \`${name}\` in the next breaking window.`,
+        p.retained ? undefined : use.docs(path),
       ].filter((r): r is string => !!r);
       const attrs = [`[JsonPropertyName("${p.name}")]`, `[JsonIgnore(Condition = JsonIgnoreCondition.${writesNull ? 'Never' : 'WhenWritingNull'})]`];
+      if (p.retained) attrs.unshift(EDITOR_HIDDEN);
       if (t.converterArg) attrs.push(`[JsonConverter(typeof(${t.converter}<${t.converterArg}>))]`);
       if (t.node) attrs.push('[JsonConverter(typeof(JsonNodePassThroughConverter))]');
       members.push(
         docComment('    ', p.doc ?? `The \`${p.name}\` member.`, remarks.join('\n\n') || undefined) +
           attrs.map((a) => `    ${a}\n`).join('') +
-          `    public ${t.cs}? ${name} { get; set; }\n`,
+          `    public ${t.cs}? ${prop} { get; set; }\n`,
       );
-      api.push(`${full}.${name}.get -> ${t.api}?`, `${full}.${name}.set -> void`);
+      api.push(`${full}.${prop}.get -> ${t.api}?`, `${full}.${prop}.set -> void`);
+      if (p.retained) {
+        const keptRemarks = [
+          `Removed in flint-chart ${p.retained.retiredIn}, which ignores the key; kept until the next breaking window. Reads and writes \`${prop}\`, which owns the key; never written as a member of its own.`,
+          use.docs(path),
+        ].filter((r): r is string => !!r);
+        members.push(facadeMember(p.doc ?? `The \`${p.name}\` member.`, keptRemarks.join('\n\n'), p.name, name, t.cs, obsoleteAttribute('    ', p.retained.retiredIn), prop, `${prop} = value`));
+        api.push(`${full}.${name}.get -> ${t.api}?`, `${full}.${name}.set -> void`);
+      }
     }
     members.push(
       docComment('    ', 'Members this version does not model, kept for round-trips; written after the known members.') +
@@ -613,7 +653,29 @@ function buildPass(
     structs: structShapes.sort((a, b) => ordinal(a.name, b.name)),
     unions: unionShapes.sort((a, b) => ordinal(a.name, b.name)),
     presets,
+    kept,
   };
+}
+
+/**
+ * An [Obsolete] member that keeps a shipped name and type beside the property that owns its JSON key, and forwards to it.
+ * [JsonIgnore]: System.Text.Json's source generator suppresses only CS0612 and CS0618, so a serialised FLINT000x member
+ * would fail every source-generated context over its class. The key's own [JsonPropertyName]: an ignored member still
+ * claims a name (its CLR name, or the host naming policy's form of it), and an unknown key of that name would be dropped
+ * instead of reaching Extensions; the property that owns the key wins the shared name.
+ */
+function facadeMember(doc: string, remarks: string | undefined, wire: string, name: string, type: string, obsolete: string, get: string, set: string): string {
+  return (
+    docComment('    ', doc, remarks) +
+    `    [JsonPropertyName("${wire}")]\n` +
+    '    [JsonIgnore]\n' +
+    obsolete +
+    `    public ${type}? ${name}\n` +
+    '    {\n' +
+    `        get => ${get};\n` +
+    `        set => ${set};\n` +
+    '    }\n'
+  );
 }
 
 /**

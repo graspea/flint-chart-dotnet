@@ -264,6 +264,18 @@ describe('upstream-report: retired members', () => {
       { path: 'a', lastSeenIn: '2.0.0', retiredIn: '2.1.0', sdk: 'obsolete' },
     ]);
   });
+
+  // source: generator/scripts/upstream-report.mjs `retirementRows`; docs/generator.md "Sync report" (a kept option member the
+  // options emitter did not put back is "retention eligible; owner absent/not generated")
+  it('says retention eligible for a kept member the emitter did not put back', () => {
+    const a = 'types.AssembleOptions.props[x].type.props[a]';
+    const b = 'types.AssembleOptions.props[x].type.props[b]';
+    const c = 'catalog.channels[c]';
+    const ledger = [a, b, c].map((path) => ({ path, lastSeenIn: '1.1.1', retiredIn: '1.2.0' }));
+    const sdk = (retained?: Set<string>) => retirementRows(ledger, new Map(), '1.1.1', '1.2.1', retained).map((r: { sdk: string }) => r.sdk);
+    assert.deepEqual(sdk(new Set([a])), ['obsolete', 'unowned', 'obsolete']);
+    assert.deepEqual(sdk(undefined), ['obsolete', 'obsolete', 'obsolete']);
+  });
 });
 
 describe('upstream-report: body', () => {
@@ -292,6 +304,8 @@ describe('upstream-report: body', () => {
     retired: [
       { path: 'catalog.chartTypes[Line Chart].backends.vegalite.channels[color]', lastSeenIn: '0.5.1', retiredIn: '0.6.0', sdk: 'obsolete' as const },
       { path: 'catalog.semanticTypes[Week]', lastSeenIn: '0.4.0', retiredIn: '0.5.0', sdk: 'ended' as const },
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[scale]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', sdk: 'obsolete' as const },
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[other]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', sdk: 'unowned' as const },
     ],
     stats: 'tests/fixtures: 3 files changed, 950 insertions(+)',
     removedApi: [] as string[],
@@ -323,6 +337,8 @@ describe('upstream-report: body', () => {
       '| Entry | Vanished in | Last seen in | SDK member |\n|---|---|---|---|\n',
       '| `catalog.chartTypes[Line Chart].backends.vegalite.channels[color]` | 0.6.0 | 0.5.1 | kept under `[Obsolete]` (FLINT0001) |',
       '| `catalog.semanticTypes[Week]` | 0.5.0 | 0.4.0 | removed: its lifetime ended in this breaking window |',
+      '| `types.AssembleOptions.props[rowNamesAbove].type.props[scale]` | 1.2.0 | 1.1.1 | kept under `[Obsolete]` (FLINT0001) |',
+      '| `types.AssembleOptions.props[rowNamesAbove].type.props[other]` | 1.2.0 | 1.1.1 | retention eligible; owner absent/not generated |',
       '### Fixtures and generated files\ntests/fixtures: 3 files changed, 950 insertions(+)\n',
       '1. Open the release pull request `release: v0.6.0.1-preview.1`',
       '2. `git tag v0.6.0.1-preview.1 <release PR merge sha> && git push origin v0.6.0.1-preview.1`',

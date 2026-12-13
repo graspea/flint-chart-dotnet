@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { diffIr, diffMarkdown, retiredEntries } from '../src/diff.ts';
+import type { Ir, IrProp } from '../src/ir.ts';
 import { syntheticIr } from './support/synthetic-ir.ts';
 
 describe('diff', () => {
@@ -92,5 +93,48 @@ describe('diff', () => {
     assert.deepEqual(retiredEntries(diffIr(before, after), '0.5.1', '0.6.0'), [
       { path: 'catalog.chartTypes[Line Chart].backends.image-charts', lastSeenIn: '0.5.1', retiredIn: '0.6.0' },
     ]);
+  });
+
+  const owner = (props: IrProp[]): Ir['types'] => ({
+    AssembleOptions: { kind: 'object', props: [{ name: 'rowNamesAbove', optional: true, type: { kind: 'object', props } }] },
+  });
+  const minStep: IrProp = { name: 'minStep', optional: true, type: { kind: 'number' } };
+  const scale: IrProp = { name: 'scale', optional: false, type: { kind: 'number' } };
+  const SCALE_PATH = 'types.AssembleOptions.props[rowNamesAbove].type.props[scale]';
+
+  // source: docs/generator.md "Retired members", option-members bullet (a removed number option member is recorded with its snapshot)
+  it('records a removed number option member with its snapshot', () => {
+    const { before, after } = pair();
+    before.types = owner([minStep, scale]);
+    after.types = owner([minStep, { name: 'room', optional: true, type: { kind: 'number' } }]);
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [{ path: SCALE_PATH, lastSeenIn: '1.1.1', retiredIn: '1.2.1', was: scale }]);
+    const clear: IrProp = { name: 'clear', optional: false, nullable: true, type: { kind: 'number' } };
+    before.types = owner([minStep, clear]);
+    after.types = owner([minStep]);
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [
+      { path: 'types.AssembleOptions.props[rowNamesAbove].type.props[clear]', lastSeenIn: '1.1.1', retiredIn: '1.2.1', was: clear },
+    ]);
+  });
+
+  // source: docs/generator.md "Retired members", option-members bullet (only a member the options emitter can keep is recorded)
+  it('records no option member it cannot keep', () => {
+    const { before, after } = pair();
+    before.types = owner([minStep, { name: 'label', optional: true, type: { kind: 'string' } }]);
+    after.types = owner([minStep]);
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [], 'a string member');
+    before.types = owner([minStep, scale]);
+    after.types = { AssembleOptions: { kind: 'object', props: [] } };
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [], 'the whole object');
+    after.types = owner([minStep]);
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1'), [], 'without before');
+    const num = { kind: 'number' } as const;
+    before.types = { ChartUpdateOp: { kind: 'union', members: [{ kind: 'object', props: [{ name: 'axes', optional: true, type: num }, { name: 'kept', optional: true, type: num }] }] } };
+    after.types = { ChartUpdateOp: { kind: 'union', members: [{ kind: 'object', props: [{ name: 'kept', optional: true, type: num }] }] } };
+    assert.ok(diffIr(before, after).some((r) => r.path === 'types.ChartUpdateOp.members[0].props[axes]'));
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [], 'a member of a union member');
+    before.types = { A: { kind: 'object', props: [{ name: 'list', optional: true, type: { kind: 'array', element: { kind: 'object', props: [{ name: 'c', optional: true, type: num }] } } }] } };
+    after.types = { A: { kind: 'object', props: [{ name: 'list', optional: true, type: { kind: 'array', element: { kind: 'object', props: [] } } }] } };
+    assert.ok(diffIr(before, after).some((r) => r.path === 'types.A.props[list].type.element.props[c]'));
+    assert.deepEqual(retiredEntries(diffIr(before, after), '1.1.1', '1.2.1', before), [], 'a prop of an array element');
   });
 });

@@ -1,7 +1,7 @@
 // ir-diff (design §7.2): two IR files -> added / removed / changed rows with IR paths; feeds the sync PR body and
 // the retirement ledger (design §7.8).
 import { ordinal } from './ir.ts';
-import type { RetiredEntry } from './retired.ts';
+import { keepable, TYPE_MEMBER, type RetiredEntry } from './retired.ts';
 
 export interface DiffRow {
   change: 'added' | 'removed' | 'changed';
@@ -96,13 +96,17 @@ const RETIRABLE = [
 ];
 
 /**
- * Removed catalog members, keyed by their IR path (which carries template and backend). With `before` (the IR the rows
- * were diffed from), each entry also keeps the removed node as `was`, from which the facades re-emit it (src/retired.ts).
+ * Removed catalog members, and removed option members the options emitter can keep, keyed by their IR path (which
+ * carries template and backend). With `before` (the IR the rows were diffed from), each entry also keeps the removed node
+ * as `was`, from which the facades and the options emitter re-emit it (src/retired.ts). An option member is recorded
+ * only with `before` and only when `keepable` accepts its snapshot; any other removed type member is left to the
+ * `*REMOVED*` path (docs/generator.md "Removed public API").
  */
 export function retiredEntries(rows: DiffRow[], lastSeenIn: string, retiredIn: string, before?: unknown): RetiredEntry[] {
   const nodes = new Map<string, Node>();
   if (before !== undefined) flatten(before, '', undefined, nodes);
+  const kept = (path: string) => before !== undefined && TYPE_MEMBER.test(path) && keepable(nodes.get(path)?.raw);
   return rows
-    .filter((r) => r.change === 'removed' && RETIRABLE.some((re) => re.test(r.path)))
+    .filter((r) => r.change === 'removed' && (RETIRABLE.some((re) => re.test(r.path)) || kept(r.path)))
     .map((r) => (before === undefined ? { path: r.path, lastSeenIn, retiredIn } : { path: r.path, lastSeenIn, retiredIn, was: nodes.get(r.path)?.raw }));
 }

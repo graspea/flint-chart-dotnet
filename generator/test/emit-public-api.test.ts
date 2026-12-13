@@ -2,6 +2,9 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { declaredPublicTypes, unshippedText } from '../src/emit/public-api.ts';
 import { emptyResult } from '../src/emit/common.ts';
+import { emitOptions } from '../src/emit/options.ts';
+import { emptyOverrides } from '../src/overrides.ts';
+import { syntheticIr } from './support/synthetic-ir.ts';
 
 describe('emit/public-api', () => {
   const generated = () => {
@@ -147,5 +150,29 @@ describe('emit/public-api', () => {
       declaredPublicTypes('namespace Graspea.Flint;\n\npublic sealed partial class SetStyleOp : ChartUpdateOp\n{\n}\n'),
       ['Graspea.Flint.SetStyleOp'],
     );
+  });
+
+  // source: owner decision 2026-12 (a removed generated option member keeps its key and type: the facade pushes the shipped
+  // lines, so no *REMOVED* line results); docs/generator.md "Retired members"
+  it('writes no *REMOVED* line for a kept option member', () => {
+    const ir = syntheticIr();
+    ir.upstream.version = '1.2.1';
+    ir.types = { AssembleOptions: { kind: 'object', props: [{ name: 'compatProbe', optional: true, type: { kind: 'object', props: [] } }] } };
+    ir.retired = [
+      {
+        path: 'types.AssembleOptions.props[compatProbe].type.props[rowScale]',
+        lastSeenIn: '1.1.1',
+        retiredIn: '1.2.0',
+        was: { name: 'rowScale', optional: true, type: { kind: 'number' } },
+      },
+    ];
+    const shipped =
+      '#nullable enable\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe.RowScale.get -> double?\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe.RowScale.set -> void\n';
+    const text = unshippedText(shipped, '#nullable enable\n', emitOptions(ir, emptyOverrides()));
+    assert.ok(!text.includes('*REMOVED*'));
+    assert.ok(text.includes('Graspea.Flint.AssembleOptionsCompatProbe.RetainedRowScale.get -> double?\n'));
   });
 });

@@ -13,7 +13,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { diffIr, flattenIr, retiredEntries } from '../src/diff.ts';
+import { retainedPaths } from '../src/emit/options.ts';
+import { loadOverrides } from '../src/overrides.ts';
 import { retirementStatus } from '../src/retired.ts';
 import { changelogSection } from './release-check.mjs';
 import { fetchTextOrUndefined, run, runMain } from './gha.mjs';
@@ -103,19 +106,23 @@ export function assess({ rows, removedApi, window }) {
 
 /**
  * What the regeneration does with each retired member (design §7.8, part 3 §8.4): a new ledger entry is kept under
- * `[Obsolete]` (`obsolete`) or removed (`removed`); a known entry that was obsolete under the pin and is removed under the
+ * `[Obsolete]` (`obsolete`) or removed (`removed`); an obsolete option member the options emitter did not put back (its owner
+ * is absent or not generated) is `unowned`; a known entry that was obsolete under the pin and is removed under the
  * new version has reached the end of its lifetime (`ended`).
  * @typedef {{ path: string, lastSeenIn: string, retiredIn: string, deletedIn?: string }} LedgerEntry
  * @param {LedgerEntry[]} ledger the regenerated generator/retired.json @param {Map<string, string>} known the path and `lastSeenIn` of each entry of the pin's ledger
  * @param {string} pin @param {string} version
- * @returns {Array<{ path: string, lastSeenIn: string, retiredIn: string, sdk: 'obsolete' | 'removed' | 'ended' }>}
+ * @param {Set<string> | undefined} [retained] the paths the options emitter put back; undefined when generation failed
+ * @returns {Array<{ path: string, lastSeenIn: string, retiredIn: string, sdk: 'obsolete' | 'removed' | 'ended' | 'unowned' }>}
  */
-export function retirementRows(ledger, known, pin, version) {
+export function retirementRows(ledger, known, pin, version, retained) {
   const rows = [];
   for (const e of ledger) {
     const { path, lastSeenIn, retiredIn } = e;
     const now = retirementStatus(e, version);
-    if (known.get(path) !== lastSeenIn) rows.push({ path, lastSeenIn, retiredIn, sdk: now });
+    /** @type {'obsolete' | 'removed' | 'unowned'} */
+    const sdk = now === 'obsolete' && retained !== undefined && path.startsWith('types.') && !retained.has(path) ? 'unowned' : now;
+    if (known.get(path) !== lastSeenIn) rows.push({ path, lastSeenIn, retiredIn, sdk });
     else if (retirementStatus(e, pin) === 'obsolete' && now === 'removed') rows.push({ path, lastSeenIn, retiredIn, sdk: /** @type {const} */ ('ended') });
   }
   return rows;
@@ -125,6 +132,7 @@ const SDK_MEMBER = {
   obsolete: 'kept under `[Obsolete]` (FLINT0001)',
   removed: 'removed',
   ended: 'removed: its lifetime ended in this breaking window',
+  unowned: 'retention eligible; owner absent/not generated',
 };
 
 /** @param {string} path */
@@ -227,7 +235,7 @@ const short = (/** @type {string} */ sha) => sha.slice(0, 8);
  *   upstreamRef: string, mcp: { version: string }, releaseNotes: boolean, skill: { old: string, new: string } | null,
  *   generation: string, generateLog: string, forward: { outcome: string, counts: { total: number, passed: number, failed: number } | null },
  *   tests: { dotnet: string, generator: string }, queued: string[], suggestedTag: string, stableTagForPin: string | null,
- *   rows: ClassifiedRow[], retired: { path: string, lastSeenIn: string, retiredIn: string, sdk: 'obsolete' | 'removed' | 'ended' }[], stats: string, changelog: string | undefined,
+ *   rows: ClassifiedRow[], retired: { path: string, lastSeenIn: string, retiredIn: string, sdk: 'obsolete' | 'removed' | 'ended' | 'unowned' }[], stats: string, changelog: string | undefined,
  *   removedApi: string[], breakingWindow: boolean, ready: boolean }} ReportModel
  * @param {ReportModel} m
  */
@@ -339,10 +347,17 @@ async function main() {
   const removedApi = removedApiLines(run('git', ['show', `HEAD:${unshipped}`], { cwd: root }), read(unshipped));
   const breakingWindow = isBreakingWindow(pin, version);
   const known = new Map(JSON.parse(readFileSync(arg('--old-retired'), 'utf8')).map((/** @type {{ path: string, lastSeenIn: string }} */ e) => [e.path, e.lastSeenIn]));
-  const retired = retirementRows(JSON.parse(read('generator/retired.json')), known, pin, version);
+  const generation = process.env.GENERATION === 'ok' ? 'ok' : 'failed';
+  const ledger = JSON.parse(read('generator/retired.json'));
+  const present = flattenIr(newIr);
+  // What the options emitter put back; only a generation that succeeded can say, so a failed one keeps the plain status.
+  const retained =
+    generation === 'ok'
+      ? new Set(retainedPaths({ ...newIr, retired: ledger.filter((/** @type {{ path: string }} */ e) => !present.has(e.path)) }, loadOverrides(fileURLToPath(new URL('generator/overrides.json', root)))))
+      : undefined;
+  const retired = retirementRows(ledger, known, pin, version, retained);
   const mcpPin = JSON.parse(read('generator/mcp-pin.json'));
 
-  const generation = process.env.GENERATION === 'ok' ? 'ok' : 'failed';
   const tests = { dotnet: process.env.TESTS_DOTNET ?? '', generator: process.env.TESTS_GENERATOR ?? '' };
   const testsOutcome = tests.dotnet === 'success' && tests.generator === 'success' ? 'success' : 'failure';
   const trxDir = join(out, 'forward');

@@ -1,9 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { emitOptions } from '../src/emit/options.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { emitOptions, optionClasses, retainedPaths } from '../src/emit/options.ts';
 import { checkPropertyKinds } from '../src/emit/property-kinds.ts';
 import { emptyOverrides, parseOverrides, type Overrides } from '../src/overrides.ts';
 import type { Ir, IrNamedType, IrProp, IrType } from '../src/ir.ts';
+import type { RetiredEntry } from '../src/retired.ts';
 import { syntheticIr } from './support/synthetic-ir.ts';
 
 const crossSection: IrNamedType = {
@@ -33,6 +35,28 @@ const fileContent = (result: { files: { path: string; content: string }[] }, pat
 
 const options = (props: Extract<IrNamedType, { kind: 'object' }>['props'], doc?: string): IrNamedType =>
   doc ? { kind: 'object', doc, props } : { kind: 'object', props };
+
+const GOLDEN = new URL('./golden/AssembleOptionsCompatProbe.g.cs', import.meta.url);
+/** Compares with the golden file; UPDATE_GOLDEN=1 rewrites it first (review the diff, then commit it). */
+const assertGolden = (actual: string) => {
+  if (process.env.UPDATE_GOLDEN) writeFileSync(GOLDEN, actual);
+  assert.equal(actual, readFileSync(GOLDEN, 'utf8'));
+};
+const PROBE = 'Graspea.Flint.AssembleOptionsCompatProbe';
+const rowScaleEntry = (extra: Partial<RetiredEntry> = {}): RetiredEntry => ({
+  path: 'types.AssembleOptions.props[compatProbe].type.props[rowScale]',
+  lastSeenIn: '1.1.1',
+  retiredIn: '1.2.0',
+  was: { name: 'rowScale', optional: true, doc: 'A removed member.', type: { kind: 'number' } },
+  ...extra,
+});
+const compatIr = (props: IrProp[], version = '1.2.1', retired: RetiredEntry[] = [rowScaleEntry()]): Ir => {
+  const ir = irWith({ AssembleOptions: options([{ name: 'compatProbe', optional: true, type: { kind: 'object', props } }]) });
+  ir.upstream.version = version;
+  ir.retired = retired;
+  return ir;
+};
+const probeFile = (ir: Ir, o: Overrides) => fileContent(emitOptions(ir, o), 'Options/AssembleOptionsCompatProbe.g.cs');
 
 describe('emit/options', () => {
   // source: design §7.4 (unions fail generation with the IR path unless overrides.json maps them) and §10.4 test 5a
@@ -1027,5 +1051,85 @@ describe('overrides', () => {
     for (const file of ['/src/a.ts', 'src/../../a.ts', 'dist/index.js', 'src/a\\b.ts']) {
       assert.throws(() => parseOverrides({ acceptsSource: { boundaries: { [file]: sha } } }), /acceptsSource/, file);
     }
+  });
+
+  // source: owner decision 2026-12 (a removed generated option member keeps its key and type: a hidden public Retained<Name>
+  // property owns the key, and the [Obsolete] FLINT0001 member under the shipped name forwards to it; no *REMOVED* line);
+  // System.Text.Json's source generator suppresses only CS0612 and CS0618, and an ignored property still claims its name
+  it('re-emits a removed option member as a hidden backing property and a FLINT0001 facade', () => {
+    const ir = compatIr([]);
+    const o = overrides({});
+    const api = emitOptions(ir, o).apiLines;
+    for (const m of ['RetainedRowScale.get -> double?', 'RetainedRowScale.set -> void', 'RowScale.get -> double?', 'RowScale.set -> void']) assert.ok(api.includes(`${PROBE}.${m}`), m);
+    const file = probeFile(ir, o);
+    assert.match(file, /\[System\.ComponentModel\.EditorBrowsable\(System\.ComponentModel\.EditorBrowsableState\.Never\)\]\n    \[JsonPropertyName\("rowScale"\)\]\n    \[JsonIgnore\(Condition = JsonIgnoreCondition\.WhenWritingNull\)\]\n    public double\? RetainedRowScale \{ get; set; \}/);
+    assert.match(file, /    \[JsonPropertyName\("rowScale"\)\]\n    \[JsonIgnore\]\n    \[Obsolete\("Removed in flint-chart 1\.2\.0;[^\n]*DiagnosticId = "FLINT0001"[^\n]*\n    public double\? RowScale\n    \{\n        get => RetainedRowScale;\n        set => RetainedRowScale = value;\n/);
+    assertGolden(file);
+  });
+
+  // source: owner decision 2026-12 (the name tables list the backing property, so generated C# never uses an obsolete member)
+  it('lists the backing property, not the facade, in the name tables', () => {
+    const probe = optionClasses(compatIr([]), overrides({})).find((c) => c.name === PROBE);
+    assert.deepEqual(probe?.members, [{ wire: 'rowScale', name: 'RetainedRowScale', type: 'double' }]);
+  });
+
+  // source: src/emit/options.ts (a required member that takes null is written as null, JsonIgnoreCondition.Never), kept as shipped
+  it('keeps the shipped ignore condition of a required member that takes null', () => {
+    const was: IrProp = { name: 'rowScale', optional: false, nullable: true, type: { kind: 'number' } };
+    const file = probeFile(compatIr([], '1.2.1', [rowScaleEntry({ was })]), overrides({}));
+    assert.match(file, /\[JsonIgnore\(Condition = JsonIgnoreCondition\.Never\)\]\n    public double\? RetainedRowScale/);
+  });
+
+  // source: src/retired.ts retirementStatus (a member is kept until deletedIn or the next breaking line)
+  it('drops a kept member at the end of its lifetime', () => {
+    for (const ir of [compatIr([], '1.2.1', [rowScaleEntry({ deletedIn: '1.2.0' })]), compatIr([], '2.0.0')]) {
+      assert.ok(!probeFile(ir, overrides({})).includes('RowScale'));
+      assert.deepEqual(retainedPaths(ir, overrides({})), []);
+    }
+  });
+
+  // source: docs/generator.md "Retired members", option-members bullet (an entry whose class is not emitted is skipped)
+  it('skips a kept member whose class is not emitted', () => {
+    const number = { kind: 'number' } as const;
+    const gone = rowScaleEntry({ path: 'types.AssembleOptions.props[gone].type.props[rowScale]' });
+    const core = rowScaleEntry({ path: 'types.ChartEncoding.props[x]', was: { name: 'x', optional: true, type: number } });
+    const ir = compatIr([], '1.2.1', [gone, core]);
+    const result = emitOptions(ir, overrides({}));
+    assert.ok(result.files.every((f) => !f.content.includes('Retained')));
+    assert.deepEqual(retainedPaths(ir, overrides({})), []);
+    assert.deepEqual(retainedPaths(compatIr([], '1.2.1', [gone, core, rowScaleEntry()]), overrides({})), [rowScaleEntry().path]);
+  });
+
+  // source: docs/generator.md "Retired members" (an entry whose path is in the IR again is ignored); src/retired.ts facadeCatalog
+  it('emits the upstream member, not the kept one, when upstream restores it', () => {
+    const file = probeFile(compatIr([{ name: 'rowScale', optional: true, type: { kind: 'string' } }]), overrides({}));
+    assert.ok(file.includes('public string? RowScale { get; set; }'));
+    assert.ok(!file.includes('Retained'));
+  });
+
+  // source: owner decision 2026-12 (kept members); docs/generator.md "Retired members" (docs and renames apply to the facade)
+  it('applies the docs and renames entries at a kept member path to the facade', () => {
+    const path = 'AssembleOptions.compatProbe.rowScale';
+    const file = probeFile(compatIr([]), overrides({ docs: { [path]: 'Kept.' }, renames: { [path]: 'OldScale' } }));
+    assert.ok(file.includes('public double? RetainedOldScale { get; set; }'));
+    assert.ok(file.includes('public double? OldScale\n'));
+    assert.match(file, /\/\/\/ Kept\.\n    \/\/\/ <\/remarks>\n    \[JsonPropertyName\("rowScale"\)\]\n    \[JsonIgnore\]\n/);
+  });
+
+  // source: generator/src/overrides.ts assertAllUsed (an entry that matches nothing fails unless `pending` lists its path);
+  // docs/generator.md "Retired members" (the cleanup when the retention ends)
+  it('fails on overrides entries at a kept path once the member is not emitted, unless pending lists it', () => {
+    const path = 'AssembleOptions.compatProbe.rowScale';
+    const entries = { docs: { [path]: 'Kept.' }, renames: { [path]: 'OldScale' } };
+    const expired = compatIr([], '2.0.0');
+    const absent = irWith({ AssembleOptions: options([{ name: 'other', optional: true, type: { kind: 'number' } }]) });
+    absent.upstream.version = '1.2.1';
+    absent.retired = [rowScaleEntry()];
+    for (const ir of [expired, absent]) {
+      assert.throws(() => emitOptions(ir, overrides(entries)), (e: Error) => e.message.includes(`docs:${path}`) && e.message.includes(`renames:${path}`));
+      assert.doesNotThrow(() => emitOptions(ir, overrides({ ...entries, pending: [path] })));
+    }
+    const file = probeFile(compatIr([]), overrides({ ...entries, pending: [path] }));
+    assert.ok(file.includes('RetainedOldScale') && file.includes('Kept.'));
   });
 });

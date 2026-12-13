@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { diffIr, retiredEntries } from '../src/diff.ts';
 import type { Ir } from '../src/ir.ts';
-import { breakingLine, facadeCatalog, mergeLedger, obsoleteIn, retirementStatus, type RetiredEntry } from '../src/retired.ts';
+import { breakingLine, facadeCatalog, keepable, memberPath, mergeLedger, obsoleteIn, retainedMembers, retirementStatus, type RetiredEntry } from '../src/retired.ts';
 import { syntheticIr } from './support/synthetic-ir.ts';
 
 const entry = (retiredIn: string, extra: Partial<RetiredEntry> = {}): RetiredEntry => ({ path: 'catalog.channels[angle]', lastSeenIn: '0.0.1', retiredIn, was: 'angle', ...extra });
@@ -113,5 +113,48 @@ describe('retired', () => {
     assert.deepEqual(mergeLedger(corrected, []), corrected);
     const other = entry('1.2.1', { path: 'catalog.channels[size]' });
     assert.deepEqual(mergeLedger(corrected, [other]), [...corrected, other]);
+  });
+
+  // source: docs/generator.md "Retired members" (the overrides.json path of a member is its type, then its keys, without props[] and type)
+  it('maps a type-member ledger path to its overrides path', () => {
+    assert.equal(memberPath('types.A.props[b].type.props[c]'), 'A.b.c');
+    assert.equal(memberPath('types.A.props[b]'), 'A.b');
+  });
+
+  // source: docs/generator.md "Retired members", option-members bullet (only a number member is kept so far)
+  it('keeps only number snapshots', () => {
+    for (const optional of [true, false]) for (const nullable of [true, false]) assert.equal(keepable({ name: 'a', optional, nullable, type: { kind: 'number' } }), true);
+    for (const kind of ['string', 'boolean', 'object']) assert.equal(keepable({ name: 'a', optional: true, type: { kind } }), false, kind);
+    assert.equal(keepable(undefined), false);
+  });
+
+  const KEPT = 'types.AssembleOptions.props[compatProbe].type.props[rowScale]';
+  const number = { name: 'rowScale', optional: true, type: { kind: 'number' } };
+
+  // source: docs/generator.md "Retired members", option-members bullet (the options emitter keeps obsolete number members, by class)
+  it('lists obsolete keepable option members by class', () => {
+    const ir = syntheticIr();
+    ir.upstream.version = '1.2.1';
+    ir.retired = [
+      { path: KEPT, lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: number },
+      { path: 'types.AssembleOptions.props[compatProbe].type.props[ended]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', deletedIn: '1.2.0', was: { ...number, name: 'ended' } },
+      { path: 'types.AssembleOptions.props[compatProbe].type.props[text]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: { name: 'text', optional: true, type: { kind: 'string' } } },
+      entry('1.2.0'),
+    ];
+    const kept = retainedMembers(ir);
+    assert.deepEqual([...kept.keys()], ['AssembleOptions.compatProbe']);
+    assert.equal(kept.get('AssembleOptions.compatProbe')!.length, 1);
+    const [member] = kept.get('AssembleOptions.compatProbe')!;
+    assert.equal(member.prop.name, 'rowScale');
+    assert.equal(member.retiredIn, '1.2.0');
+    assert.equal(member.path, KEPT);
+  });
+
+  // source: src/retired.ts facadeCatalog (an obsolete entry without its snapshot cannot be emitted)
+  it('fails on an obsolete option member without a snapshot', () => {
+    const ir = syntheticIr();
+    ir.upstream.version = '1.2.1';
+    ir.retired = [{ path: KEPT, lastSeenIn: '1.1.1', retiredIn: '1.2.0' }];
+    assert.throws(() => retainedMembers(ir), /has no "was" snapshot/);
   });
 });

@@ -1,6 +1,6 @@
 // The retirement ledger generator/retired.json (design §7.8, part 3 §8.4): which retired members the facades keep under
 // `[Obsolete]` (FLINT0001), and the facade catalog that puts them back.
-import type { Ir, IrCatalog, IrChartType, IrOption, IrProperty, IrSemanticType, IrThemePreset } from './ir.ts';
+import type { Ir, IrCatalog, IrChartType, IrOption, IrProp, IrProperty, IrSemanticType, IrThemePreset } from './ir.ts';
 
 export interface RetiredEntry {
   path: string;
@@ -38,6 +38,39 @@ export function mergeLedger(ledger: RetiredEntry[], retired: RetiredEntry[]): Re
   const fresh = new Map(retired.map((e) => [e.path, e]));
   const known = new Set(ledger.map((e) => e.path));
   return [...ledger.map((e) => fresh.get(e.path) ?? e), ...retired.filter((e) => !known.has(e.path))];
+}
+
+/** A key of an object type: `types.<Type>.props[<key>]`, directly or through nested object members; not a member of a
+ * union member (`members[i]`), an array element, a record value or a wrapper (`partial`, `intersection`). */
+export const TYPE_MEMBER = /^types\.[^.[\]]+(?:\.props\[[^\]]+\]\.type)*\.props\[[^\]]+\]$/;
+
+/** The overrides.json path of a type-member ledger path: `types.A.props[b].type.props[c]` -> `A.b.c`. */
+export const memberPath = (irPath: string) => irPath.replace(/^types\./, '').replace(/\.props\[([^\]]+)\](?:\.type)?/g, '.$1');
+
+/** Whether the options emitter keeps a removed member from its snapshot: a number member, the only kind kept so far. The
+ * backing property is rendered like any member, so another kind needs only this predicate and a golden case. */
+export const keepable = (was: unknown) => (was as Partial<IrProp> | undefined)?.type?.kind === 'number';
+
+/** The emitter-side record of one kept option member. */
+export interface KeptMember {
+  path: string;
+  prop: IrProp;
+  retiredIn: string;
+}
+
+/** The obsolete option-member entries of `ir.retired` the options emitter keeps, by the overrides.json path of their class
+ * (`A.b` for `A.b.c`). */
+export function retainedMembers(ir: Ir): Map<string, KeptMember[]> {
+  const byClass = new Map<string, KeptMember[]>();
+  for (const e of ir.retired ?? []) {
+    if (!TYPE_MEMBER.test(e.path) || retirementStatus(e, ir.upstream.version) !== 'obsolete') continue;
+    if (e.was === undefined) throw new Error(`generator/retired.json: ${e.path} is within its lifetime but has no "was" snapshot to emit it from.`);
+    if (!keepable(e.was)) continue; // extract never records one; a hand-edited entry is left to the *REMOVED* path
+    const member = memberPath(e.path);
+    const owner = member.slice(0, member.lastIndexOf('.'));
+    byClass.set(owner, [...(byClass.get(owner) ?? []), { path: e.path, prop: e.was as IrProp, retiredIn: e.retiredIn }]);
+  }
+  return byClass;
 }
 
 const TEMPLATE = /^catalog\.chartTypes\[([^\]]+)\](?:\.backends\.([a-z][a-z-]*)(?:\.channels\[([^\]]+)\]|\.properties\[([^\]]+)\](?:\.options\[(.+)\])?)?)?$/;

@@ -296,6 +296,25 @@ internal static partial class Catalog
     assert.ok(!catalog.content.includes('types.AssembleOptions'));
   });
 
+  // source: docs/generator.md "Retired members", option-members bullet (a kept member takes the overrides entries at its path and
+  // the name tables list its backing property, never the obsolete member)
+  it('takes the overrides entries at a kept member path and lists its backing property', () => {
+    const ir = irWithTypes();
+    ir.upstream.version = '1.2.1';
+    ir.types.AssembleOptions = {
+      kind: 'object',
+      props: [{ name: 'compatProbe', optional: true, type: { kind: 'object', props: [] } }],
+    };
+    ir.retired = [
+      { path: 'types.AssembleOptions.props[compatProbe].type.props[rowScale]', lastSeenIn: '1.1.1', retiredIn: '1.2.0', was: { name: 'rowScale', optional: true, type: { kind: 'number' } } },
+    ];
+    const overrides = { ...emptyOverrides(), docs: { 'AssembleOptions.compatProbe.rowScale': 'Kept.' } };
+    assert.doesNotThrow(() => emitCSharpNames(ir, overrides));
+    const names = emitCSharpNames(ir, overrides)[0].content;
+    assert.ok(names.includes('new("rowScale", "RetainedRowScale", "double")'));
+    assert.ok(!names.includes('"RowScale"'));
+  });
+
   // source: design §12.7 (renames from overrides.json are applied, because the fluent model applies them) and
   // docs/generator.md "renames"
   it('applies the overrides.json renames to constants and enum members', () => {
