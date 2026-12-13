@@ -123,7 +123,7 @@ The fix is always one reviewed line in `generator/overrides.json`, which is vali
 
 A `unions` entry applies only where the type mapping cannot map the construct; a member the mapping maps (a string-literal union, for example) keeps its mapped type, and the entry then matches nothing.
 
-`pending` lists the IR paths of entries written ahead for a `flint-chart` version that is not pinned yet. Such an entry may match nothing; once the pin has a construct at the path that needs it, it applies like any other entry. So the upstream-sync bot never edits `overrides.json`: the entries for the next version are reviewed on `main` first. Remove a path from `pending` once the pin uses its entry.
+`pending` lists the IR paths of entries written ahead for a `flint-chart` version that is not pinned yet. It is empty while every entry is used by the pin. Such an entry may match nothing; once the pin has a construct at the path that needs it, it applies like any other entry. So the upstream-sync bot never edits `overrides.json`: the entries for the next version are reviewed on `main` first. Remove a path from `pending` once the pin uses its entry.
 
 IR paths:
 - `Type.member.member` for object members;
@@ -274,7 +274,7 @@ A member that is `nullable` and not optional (`value: AnnotationSpec | null` on 
 
 ## `overrides.json` entries written ahead for 1.0.0
 
-These `unions` entries were reviewed on `main` while 0.5.1 was pinned, listed in `pending`: on 0.5.1 their paths are absent or string-literal unions (`TypeRole.weight`, `ThemeStructure.frame`, `baseline` and `grid.category/measure/zero`), which keep `string?`. flint-chart 1.0.0 uses every one of them, so the sync that pins it empties `pending`. The hand-written types live in `Graspea.Flint.Theming`; each has implicit conversions from its JSON forms, so `Weight = "bold"` and `Frame = "quiet"` still compile, and a converter that owns the wire shape (unknown object members go to `Extensions`).
+These `unions` entries were reviewed on `main` while 0.5.1 was pinned, then listed in `pending`: on 0.5.1 their paths are absent or string-literal unions (`TypeRole.weight`, `ThemeStructure.frame`, `baseline` and `grid.category/measure/zero`), which keep `string?`. flint-chart 1.0.0 uses every one of them, and `pending` no longer lists them. The hand-written types live in `Graspea.Flint.Theming`; each has implicit conversions from its JSON forms, so `Weight = "bold"` and `Frame = "quiet"` still compile, and a converter that owns the wire shape (unknown object members go to `Extensions`).
 
 | Entry | Type | 1.0.0 construct |
 |---|---|---|
@@ -296,7 +296,7 @@ These `unions` entries were reviewed on `main` while 0.5.1 was pinned, listed in
 
 ## `overrides.json` entries written ahead for flint-chart 1.1.1
 
-These entries were reviewed on `main` while 1.0.1 was pinned. Each path is listed in `pending`, because 1.0.1 has none of these constructs: no update model, no `sparseFill`, `titleWrap`, `notes`, `regions` or `enclosures` option, no `InteractionSpec.defaults`, no Map `mapStyle` and no `accepts` predicate. flint-chart 1.1.1 uses every one of them. A probe run of the branch against 1.1.1 with `pending` emptied generates the same output with no entry that matches nothing. So the sync that pins 1.1.1 empties `pending`. The hand-written types (`src/Graspea.Flint/Model/`, `Theming/TypeWeight.cs`) each have a converter that owns the wire shape and keeps unknown object members in `Extensions`. Their spec-to-C# rows are in `NameTables.UnionObjectForms`.
+These entries were reviewed on `main` while 1.0.1 was pinned. Each path was listed in `pending`, because 1.0.1 has none of these constructs: no update model, no `sparseFill`, `titleWrap`, `notes`, `regions` or `enclosures` option, no `InteractionSpec.defaults`, no Map `mapStyle` and no `accepts` predicate. flint-chart 1.1.1 uses every one of them. On 1.1.1 every one of these entries applies, so `pending` is empty (`npm run generate -- --check` fails on an entry that matches nothing) and a later sync lists a path there only for an entry written ahead of its pin. The hand-written types (`src/Graspea.Flint/Model/`, `Theming/TypeWeight.cs`) each have a converter that owns the wire shape and keeps unknown object members in `Extensions`. Their spec-to-C# rows are in `NameTables.UnionObjectForms`.
 
 | Entry | Type | 1.1.1 construct and reason |
 |---|---|---|
@@ -321,7 +321,7 @@ These entries were reviewed on `main` while 1.0.1 was pinned. Each path is liste
 | `docs["ChartUpdateOp"]` | | The alias has no JSDoc, so the base's summary is the generic "The `ChartUpdateOp` union.", and the list of classes already says they are told apart by `op`. The remark adds what the d.ts says only on `ChartUpdate` and `ChartAssemblyInput.updates`: an op belongs to an update with an `id`, only the interactive runtime applies the updates (Vega-Lite), and a host's own update replaces the spec's update with the same `id` ([Discriminated unions](#discriminated-unions)) |
 | `docs["ChartUpdateOp[set-annotation]"]` | | Upstream marks the op deprecated with a `@deprecated` tag on its `op` member. The class's summary does not carry the tag. flint-chart 1.1.0 deprecated `set-annotation`: it still reads it as `annotate-text` and reports a `deprecated_op` warning, and 2.0 removes it. The remark says to write `AnnotateTextOp` |
 | `imageChartsSource["src/image-charts/assemble.ts"]` = [1.0.1 value, `191dafb0cda1684b0cd9120ce7dabc6f9036b15377dec251f09e5018b10bef19`] | | The review of the 1.1.0 file, below. Not in `pending`: an extra reviewed value is accepted on any version |
-| `acceptsSource["boundaries"]`, `acceptsSource["mapStyle"]` | | The files the C# predicates are ported from, below. In `pending` as `acceptsSource[boundaries]` and `acceptsSource[mapStyle]` |
+| `acceptsSource["boundaries"]`, `acceptsSource["mapStyle"]` | | The files the C# predicates are ported from, below. Both properties have an `accepts` predicate on 1.1.1, so neither is in `pending` |
 
 ### Image-Charts review for 1.1.0
 

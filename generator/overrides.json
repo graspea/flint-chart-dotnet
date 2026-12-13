@@ -303,42 +303,5 @@
       "src/vegalite/templates/map-style.ts": "300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557"
     }
   },
-  "pending": [
-    "AssembleOptions.enclosures[].targets",
-    "AssembleOptions.notes[].key{*}",
-    "AssembleOptions.regions[].x",
-    "AssembleOptions.regions[].y",
-    "AssembleOptions.sparseFill",
-    "AssembleOptions.titleWrap",
-    "ChartOverlaySpec.data.values[]{*}",
-    "ChartUpdateOp",
-    "ChartUpdateOp[annotate-text].target",
-    "ChartUpdateOp[set-annotation]",
-    "ChartUpdateOp[set-annotation].target",
-    "ChartUpdateOp[set-data].value.rows[]{*}",
-    "ChartUpdateOp[set-order].values",
-    "ChartUpdateOp[set-style].targets[]",
-    "ChartUpdateOp[set-viewport].value.x",
-    "ChartUpdateOp[set-viewport].value.y",
-    "EnclosureAnnotationSpec.targets[]",
-    "FreeformCloneBody.targets[]",
-    "FreeformOverlayTransform.scale",
-    "FreeformSvgBody.content",
-    "InteractionSpec.defaults",
-    "Map/enum/mapStyle",
-    "NoteTextStyle.fontWeight",
-    "OverlayStyleSpec.fontWeight",
-    "OverlayStyleSpec.strokeDash",
-    "RegionAnnotationSpec.x",
-    "RegionAnnotationSpec.y",
-    "ThemeCompileDefaults.enclosures[].targets",
-    "ThemeCompileDefaults.notes[].key{*}",
-    "ThemeCompileDefaults.regions[].x",
-    "ThemeCompileDefaults.regions[].y",
-    "ThemeCompileDefaults.sparseFill",
-    "ThemeCompileDefaults.titleWrap",
-    "UpdateRegionSelector.key{*}",
-    "acceptsSource[boundaries]",
-    "acceptsSource[mapStyle]"
-  ]
+  "pending": []
 }
