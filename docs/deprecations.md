@@ -25,7 +25,7 @@ No member is deprecated under FLINT0001 in the flint-chart 0.5.1 and 1.0.0 lines
 
 ## FLINT0002
 
-**This package deprecated the member**: a hand-written member replaced by a better shape, or a generated name changed through `generator/overrides.json` after it shipped (the old name is kept when the rename sets `keepObsolete`). The message names the replacement.
+**This package deprecated the member**: a hand-written member replaced by a better shape, a generated member upstream widened whose shipped name and type are kept beside the new property (`generator/overrides.json` `widened`, [generator.md](generator.md#widened-members)), or a generated name changed through `generator/overrides.json` after it shipped (the old name is kept when the rename sets `keepObsolete`). The message names the replacement.
 
 | Member | Replacement | Deprecated in | Deleted in |
 |---|---|---|---|

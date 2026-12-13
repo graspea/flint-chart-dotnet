@@ -56,6 +56,19 @@ const compatIr = (props: IrProp[], version = '1.2.1', retired: RetiredEntry[] = 
   ir.retired = retired;
   return ir;
 };
+const widenedProps: IrProp[] = [
+  { name: 'barStrength', optional: true, doc: 'A widened number member.', type: { kind: 'union', members: [{ kind: 'number' }, { kind: 'literal', value: 'max' }] } },
+  { name: 'tickWeight', optional: true, doc: 'A widened string member.', type: { kind: 'union', members: [{ kind: 'literal', value: 'bold' }, { kind: 'number' }] } },
+];
+const compatOverrides = (extra: Partial<Overrides> = {}) =>
+  overrides({
+    unions: { 'AssembleOptions.compatProbe.barStrength': 'Graspea.Flint.Theming.TypeWeight', 'AssembleOptions.compatProbe.tickWeight': 'Graspea.Flint.Theming.TypeWeight' },
+    widened: {
+      'AssembleOptions.compatProbe.barStrength': { name: 'BarStrengthValue', read: 'Number', was: 'double', widenedIn: '1.2.0' },
+      'AssembleOptions.compatProbe.tickWeight': { name: 'TickWeightValue', read: 'Keyword', was: 'string', widenedIn: '1.2.0' },
+    },
+    ...extra,
+  });
 const probeFile = (ir: Ir, o: Overrides) => fileContent(emitOptions(ir, o), 'Options/AssembleOptionsCompatProbe.g.cs');
 
 describe('emit/options', () => {
@@ -1022,6 +1035,15 @@ describe('overrides', () => {
     assert.throws(() => parseOverrides({ pending: [1] }), /pending/);
   });
 
+  // source: overrides.schema.json "widened" (name, was, read and widenedIn are required; was is string or double)
+  it('accepts a widened entry and rejects one with a missing field or an unknown was', () => {
+    const entry = { name: 'TickDensityValue', read: 'Keyword', was: 'string', widenedIn: '1.2.0' };
+    assert.deepEqual(parseOverrides({ widened: { 'AxisRole.tickDensity': entry } }).widened, { 'AxisRole.tickDensity': entry });
+    const { read: _read, ...noRead } = entry;
+    assert.throws(() => parseOverrides({ widened: { 'AxisRole.tickDensity': noRead } }), /widened/);
+    assert.throws(() => parseOverrides({ widened: { 'AxisRole.tickDensity': { ...entry, was: 'bool' } } }), /widened/);
+  });
+
   it('fills absent sections with empty values', () => {
     assert.deepEqual(parseOverrides({}), emptyOverrides());
   });
@@ -1064,13 +1086,71 @@ describe('overrides', () => {
     const file = probeFile(ir, o);
     assert.match(file, /\[System\.ComponentModel\.EditorBrowsable\(System\.ComponentModel\.EditorBrowsableState\.Never\)\]\n    \[JsonPropertyName\("rowScale"\)\]\n    \[JsonIgnore\(Condition = JsonIgnoreCondition\.WhenWritingNull\)\]\n    public double\? RetainedRowScale \{ get; set; \}/);
     assert.match(file, /    \[JsonPropertyName\("rowScale"\)\]\n    \[JsonIgnore\]\n    \[Obsolete\("Removed in flint-chart 1\.2\.0;[^\n]*DiagnosticId = "FLINT0001"[^\n]*\n    public double\? RowScale\n    \{\n        get => RetainedRowScale;\n        set => RetainedRowScale = value;\n/);
-    assertGolden(file);
   });
 
   // source: owner decision 2026-12 (the name tables list the backing property, so generated C# never uses an obsolete member)
   it('lists the backing property, not the facade, in the name tables', () => {
     const probe = optionClasses(compatIr([]), overrides({})).find((c) => c.name === PROBE);
     assert.deepEqual(probe?.members, [{ wire: 'rowScale', name: 'RetainedRowScale', type: 'double' }]);
+  });
+
+  // source: owner decision 2026-12 (a widened generated member keeps its shipped name and type as an [Obsolete] FLINT0002
+  // facade beside the union-typed property); the ChartEncoding.Scheme precedent (src/Graspea.Flint/Model/ChartEncoding.cs)
+  it('emits a widened member as its union property and keeps the shipped name as a FLINT0002 facade', () => {
+    const ir = compatIr(widenedProps);
+    const o = compatOverrides();
+    const api = emitOptions(ir, o).apiLines;
+    for (const m of ['TickWeight.get -> string?', 'BarStrength.get -> double?', 'TickWeightValue.get -> Graspea.Flint.Theming.TypeWeight?', 'BarStrengthValue.get -> Graspea.Flint.Theming.TypeWeight?']) {
+      assert.ok(api.includes(`${PROBE}.${m}`), m);
+    }
+    const file = probeFile(ir, o);
+    for (const [wire, name] of [['tickWeight', 'TickWeight'], ['barStrength', 'BarStrength']]) {
+      assert.match(file, new RegExp(`    \\[JsonPropertyName\\("${wire}"\\)\\]\\n    \\[JsonIgnore\\]\\n    \\[Obsolete\\("Use AssembleOptionsCompatProbe\\.${name}Value,[^\\n]*DiagnosticId = "FLINT0002"`));
+    }
+    assertGolden(file);
+  });
+
+  // source: overrides.schema.json "pending"; docs/generator.md "pending" (an entry written ahead stays inert until the pin uses it)
+  it('leaves a pending widened entry inert while the member maps to its shipped type', () => {
+    const props: IrProp[] = [
+      { name: 'barStrength', optional: true, type: { kind: 'number' } },
+      { name: 'tickWeight', optional: true, type: { kind: 'literalUnion', values: ['bold', 'regular'] } },
+    ];
+    const ir = compatIr(props, '1.1.1', []);
+    assert.throws(() => emitOptions(ir, compatOverrides()), /unions:AssembleOptions\.compatProbe\.tickWeight/);
+    assert.throws(() => emitOptions(ir, compatOverrides()), /widened:AssembleOptions\.compatProbe\.tickWeight/);
+    const file = probeFile(ir, compatOverrides({ pending: ['AssembleOptions.compatProbe.barStrength', 'AssembleOptions.compatProbe.tickWeight'] }));
+    assert.ok(file.includes('public string? TickWeight { get; set; }'));
+    assert.ok(!file.includes('TickWeightValue'));
+  });
+
+  // source: overrides.schema.json "widened" (a widened entry names the union it widens to through a unions entry)
+  it('fails on a widened entry without a unions entry', () => {
+    // pending keeps the unused-entry check from answering first
+    const o = compatOverrides({ unions: {}, pending: ['AssembleOptions.compatProbe.barStrength', 'AssembleOptions.compatProbe.tickWeight'] });
+    assert.throws(() => emitOptions(compatIr(widenedProps), o), /widened:AssembleOptions\.compatProbe\.tickWeight needs a unions entry/);
+  });
+
+  // source: docs/generator.md "Widened members" (the facade lives while the pin is in the breaking line of widenedIn)
+  it('drops the facade once the pin leaves the breaking line of widenedIn', () => {
+    const file = probeFile(compatIr(widenedProps, '2.0.0', []), compatOverrides());
+    assert.ok(file.includes('public Graspea.Flint.Theming.TypeWeight? TickWeightValue { get; set; }'));
+    assert.ok(!file.includes('public string? TickWeight'));
+    assert.ok(!file.includes('Replaces <c>TickWeight</c>'));
+  });
+
+  // source: src/emit/options.ts claim (two members of one class never share a C# name)
+  it('fails when the new name of a widened member collides', () => {
+    const o = compatOverrides();
+    o.widened['AssembleOptions.compatProbe.tickWeight'] = { name: 'BarStrength', read: 'Keyword', was: 'string', widenedIn: '1.2.0' };
+    assert.throws(() => emitOptions(compatIr(widenedProps), o), /member name collision "BarStrength"/);
+  });
+
+  // source: owner decision 2026-12 (the name tables list the union-typed property, so generated C# never uses an obsolete member)
+  it('writes the new property into the name tables', () => {
+    const probe = optionClasses(compatIr(widenedProps), compatOverrides()).find((c) => c.name === PROBE);
+    assert.ok(probe?.members.some((m) => m.wire === 'tickWeight' && m.name === 'TickWeightValue' && m.type === 'Graspea.Flint.Theming.TypeWeight'));
+    for (const name of ['TickWeight', 'BarStrength', 'RowScale']) assert.ok(!probe?.members.some((m) => m.name === name), name);
   });
 
   // source: src/emit/options.ts (a required member that takes null is written as null, JsonIgnoreCondition.Never), kept as shipped

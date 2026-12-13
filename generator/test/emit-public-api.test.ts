@@ -175,4 +175,46 @@ describe('emit/public-api', () => {
     assert.ok(!text.includes('*REMOVED*'));
     assert.ok(text.includes('Graspea.Flint.AssembleOptionsCompatProbe.RetainedRowScale.get -> double?\n'));
   });
+
+  // source: owner decision 2026-12 (a widened generated member keeps its shipped name and type: the facade pushes the shipped
+  // lines, so no *REMOVED* line results); docs/generator.md "Widened members"
+  it('writes no *REMOVED* line for a widened member', () => {
+    const ir = syntheticIr();
+    ir.upstream.version = '1.2.1';
+    ir.types = {
+      AssembleOptions: {
+        kind: 'object',
+        props: [
+          {
+            name: 'compatProbe',
+            optional: true,
+            type: {
+              kind: 'object',
+              props: [
+                { name: 'barStrength', optional: true, type: { kind: 'union', members: [{ kind: 'number' }, { kind: 'literal', value: 'max' }] } },
+                { name: 'tickWeight', optional: true, type: { kind: 'union', members: [{ kind: 'literal', value: 'bold' }, { kind: 'number' }] } },
+              ],
+            },
+          },
+        ],
+      },
+    };
+    const widened = (name: string, read: string, was: 'string' | 'double') => ({ name, read, was, widenedIn: '1.2.0' });
+    const o = {
+      ...emptyOverrides(),
+      unions: { 'AssembleOptions.compatProbe.barStrength': 'Graspea.Flint.Theming.TypeWeight', 'AssembleOptions.compatProbe.tickWeight': 'Graspea.Flint.Theming.TypeWeight' },
+      widened: {
+        'AssembleOptions.compatProbe.barStrength': widened('BarStrengthValue', 'Number', 'double'),
+        'AssembleOptions.compatProbe.tickWeight': widened('TickWeightValue', 'Keyword', 'string'),
+      },
+    };
+    const shipped =
+      '#nullable enable\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe.TickWeight.get -> string?\n' +
+      'Graspea.Flint.AssembleOptionsCompatProbe.BarStrength.get -> double?\n';
+    const text = unshippedText(shipped, '#nullable enable\n', emitOptions(ir, o));
+    assert.ok(!text.includes('*REMOVED*'));
+    assert.ok(text.includes('Graspea.Flint.AssembleOptionsCompatProbe.TickWeightValue.get -> Graspea.Flint.Theming.TypeWeight?\n'));
+  });
 });

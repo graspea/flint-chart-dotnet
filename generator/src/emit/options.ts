@@ -11,7 +11,7 @@
 import { ordinal, type Ir, type IrProp, type IrType } from '../ir.ts';
 import { pascal } from '../naming.ts';
 import { OverrideUse, type Overrides } from '../overrides.ts';
-import { obsoleteAttribute, retainedMembers, type KeptMember } from '../retired.ts';
+import { breakingLine, obsoleteAttribute, retainedMembers, type KeptMember } from '../retired.ts';
 import { csString, docComment, emptyResult, header, type EmitResult } from './common.ts';
 
 /** Emission roots: every class reachable from one root only is emitted into that root's namespace and folder. */
@@ -38,6 +38,9 @@ const NEVER = '    [JsonIgnore(Condition = JsonIgnoreCondition.Never)]\n';
 /** On the backing property of a kept option member: public only so that source-generated contexts and the name tables
  * reach its key without an obsolete member. Fully qualified, because the class header has no System.ComponentModel using. */
 const EDITOR_HIDDEN = '[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]';
+
+/** How the doc comment of a widened member's facade names the form it keeps. */
+const WAS_FORM = { string: 'string', double: 'number' } as const;
 
 /** A named type reached from more than one root: shared, like the hand-written ContinuousMarkCrossSection. */
 const SHARED = { namespace: 'Graspea.Flint', folder: 'Options' } as const;
@@ -277,6 +280,10 @@ function buildPass(
   const placed = placeNamedTypes(ir);
 
   const unions = new Map<string, UnionPlan>();
+  for (const path of Object.keys(overrides.widened)) {
+    const union = overrides.unions[path];
+    if (union === undefined || union === 'JsonNode') errors.push(`widened:${path} needs a unions entry naming the type it widens to`);
+  }
   /** Kept option members (generator/retired.json) by the overrides path of their class (docs/generator.md "Retired members"). */
   const retained = retainedMembers(ir);
   /** The ledger paths of the kept members put back, for retainedPaths. */
@@ -497,9 +504,14 @@ function buildPass(
       const path = `${c.path}.${p.name}`;
       const name = use.rename(path) ?? pascal(p.name);
       const t = p.mapped ?? mapType(p.type, path, c, p.name);
-      // The property that owns the JSON key: the member itself, or a kept member's backing property.
-      const prop = p.retained ? `Retained${name}` : name;
-      if (!claim(prop, path) || (p.retained && !claim(name, path))) continue;
+      // Only where the unions entry applied (t.api is the entry's type): on a pin that does not widen the member the
+      // entry matches nothing and stays pending.
+      const widening = !p.retained && overrides.widened[path] !== undefined && t.api === overrides.unions[path] ? use.widen(path) : undefined;
+      const facade = widening !== undefined && breakingLine(widening.widenedIn) === breakingLine(ir.upstream.version) ? widening : undefined;
+      // The property that owns the JSON key: the member itself, a widened member's union-typed property, or a kept
+      // member's backing property. A facade keeps the shipped name beside it.
+      const prop = p.retained ? `Retained${name}` : (widening?.name ?? name);
+      if (!claim(prop, path) || ((p.retained || facade) && !claim(name, path))) continue;
       if (p.retained) kept.push(p.retained.path);
       shape.members.push({ wire: p.name, name: prop, type: t.cs });
       const ignoredBy = OPTION_CLASSES.has(c.name) ? ir.catalog.ignoredOptions[p.name] : undefined;
@@ -510,6 +522,7 @@ function buildPass(
         t.remark,
         writesNull && 'Required upstream, where `null` is a value: an unset member is written as `null`.',
         ignoredBy && `Overwritten by the ${andList(ignoredBy)} ${ignoredBy.length === 1 ? 'backend' : 'backends'}.`,
+        facade && `Replaces \`${name}\`, which reads only the ${WAS_FORM[facade.was]} form and is obsolete (FLINT0002).`,
         p.retained &&
           `Backs the obsolete \`${name}\` (FLINT0001): flint-chart ${p.retained.retiredIn} removed the key and ignores it. Public, and not obsolete, so that source-generated contexts and \`flint-cs to-csharp\` reach the key without a warning; deleted with \`${name}\` in the next breaking window.`,
         p.retained ? undefined : use.docs(path),
@@ -524,6 +537,24 @@ function buildPass(
           `    public ${t.cs}? ${prop} { get; set; }\n`,
       );
       api.push(`${full}.${prop}.get -> ${t.api}?`, `${full}.${prop}.set -> void`);
+      if (facade) {
+        // As ChartEncoding.Scheme: the string form assigns through the union's implicit conversion; double? has no lifted one.
+        const set = facade.was === 'string' ? 'value' : `value is null ? null : (${t.cs})value.Value`;
+        members.push(
+          facadeMember(
+            `The ${WAS_FORM[facade.was]} form of \`${prop}\`; null when it holds another form. Never written as a member of its own.`,
+            undefined,
+            p.name,
+            name,
+            facade.was,
+            `    [Obsolete("Use ${c.name}.${prop}, which also holds the forms flint-chart ${facade.widenedIn} added to ${p.name}; this member reads null for them.", ` +
+              'DiagnosticId = "FLINT0002", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]\n',
+            `${prop}?.${facade.read}`,
+            `${prop} = ${set}`,
+          ),
+        );
+        api.push(`${full}.${name}.get -> ${facade.was}?`, `${full}.${name}.set -> void`);
+      }
       if (p.retained) {
         const keptRemarks = [
           `Removed in flint-chart ${p.retained.retiredIn}, which ignores the key; kept until the next breaking window. Reads and writes \`${prop}\`, which owns the key; never written as a member of its own.`,

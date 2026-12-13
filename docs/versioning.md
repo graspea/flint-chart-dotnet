@@ -24,12 +24,13 @@ While only previews exist, `dotnet add package` needs `--prerelease`, and `dotne
 
 ## What a release may change
 
-| Change | Next release of the same upstream version (`.D+1`, or `-preview.N+1`) | New upstream patch | New upstream minor before 1.0, or major |
+| Change | Next release of the same upstream version (`.D+1`, or `-preview.N+1`) | New upstream patch, or minor after 1.0 | New upstream minor before 1.0, or major |
 |---|---|---|---|
 | Bug fix in hand-written code | yes | yes | yes |
 | New hand-written member | yes | yes | yes |
 | Regenerated members (new templates, channels, properties, semantic types, presets) | no | yes | yes |
 | `[Obsolete]` on a member that upstream removed | no | yes | yes |
+| `[Obsolete]` on a generated member upstream widened, kept beside the property that replaces it | no | yes | yes |
 | New Warning or Info validation code | yes | yes | yes |
 | New Error validation code | only to report a throw of the pinned version that was missed | yes, when the new upstream throws | yes |
 | Different JSON for the same object graph | no | no | yes, documented in the changelog |

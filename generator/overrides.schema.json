@@ -12,6 +12,21 @@
       "type": "object",
       "additionalProperties": { "type": "string", "minLength": 1 }
     },
+    "widened": {
+      "description": "IR path of a member upstream widened into a union that the \"unions\" entry at the same path maps -> the property that takes the JSON key, and the shipped type kept under the shipped name as a [JsonIgnore] [Obsolete] FLINT0002 facade while the pin is in the breaking line of widenedIn. Applies only where the unions entry applies; list the path in \"pending\" while the pin does not widen it.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "was", "read", "widenedIn"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$", "description": "The union-typed property, which owns the JSON key." },
+          "was": { "type": "string", "enum": ["string", "double"], "description": "The C# type the member shipped with." },
+          "read": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$", "description": "The member of the union type that holds the shipped form (Keyword, Symbol, Number)." },
+          "widenedIn": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "The flint-chart version that widened it." }
+        }
+      }
+    },
     "flatten": {
       "description": "IR paths of mapped types (Omit, Pick, Partial of a non-reference) accepted as a generated class <Parent><Prop> with the checker-resolved members.",
       "type": "array",

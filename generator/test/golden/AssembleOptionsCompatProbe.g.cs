@@ -13,6 +13,22 @@ namespace Graspea.Flint;
 [JsonNumberHandling(JsonNumberHandling.Strict)]
 public sealed partial class AssembleOptionsCompatProbe
 {
+    /// <summary>A widened number member.</summary>
+    /// <remarks>Replaces <c>BarStrength</c>, which reads only the number form and is obsolete (FLINT0002).</remarks>
+    [JsonPropertyName("barStrength")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Graspea.Flint.Theming.TypeWeight? BarStrengthValue { get; set; }
+
+    /// <summary>The number form of <c>BarStrengthValue</c>; null when it holds another form. Never written as a member of its own.</summary>
+    [JsonPropertyName("barStrength")]
+    [JsonIgnore]
+    [Obsolete("Use AssembleOptionsCompatProbe.BarStrengthValue, which also holds the forms flint-chart 1.2.0 added to barStrength; this member reads null for them.", DiagnosticId = "FLINT0002", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]
+    public double? BarStrength
+    {
+        get => BarStrengthValue?.Number;
+        set => BarStrengthValue = value is null ? null : (Graspea.Flint.Theming.TypeWeight)value.Value;
+    }
+
     /// <summary>A removed member.</summary>
     /// <remarks>Backs the obsolete <c>RowScale</c> (FLINT0001): flint-chart 1.2.0 removed the key and ignores it. Public, and not obsolete, so that source-generated contexts and <c>flint-cs to-csharp</c> reach the key without a warning; deleted with <c>RowScale</c> in the next breaking window.</remarks>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -29,6 +45,22 @@ public sealed partial class AssembleOptionsCompatProbe
     {
         get => RetainedRowScale;
         set => RetainedRowScale = value;
+    }
+
+    /// <summary>A widened string member.</summary>
+    /// <remarks>Replaces <c>TickWeight</c>, which reads only the string form and is obsolete (FLINT0002).</remarks>
+    [JsonPropertyName("tickWeight")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Graspea.Flint.Theming.TypeWeight? TickWeightValue { get; set; }
+
+    /// <summary>The string form of <c>TickWeightValue</c>; null when it holds another form. Never written as a member of its own.</summary>
+    [JsonPropertyName("tickWeight")]
+    [JsonIgnore]
+    [Obsolete("Use AssembleOptionsCompatProbe.TickWeightValue, which also holds the forms flint-chart 1.2.0 added to tickWeight; this member reads null for them.", DiagnosticId = "FLINT0002", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]
+    public string? TickWeight
+    {
+        get => TickWeightValue?.Keyword;
+        set => TickWeightValue = value;
     }
 
     /// <summary>Members this version does not model, kept for round-trips; written after the known members.</summary>

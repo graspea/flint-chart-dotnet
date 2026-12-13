@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Graspea.Flint.Tests.Support;
 
-#pragma warning disable FLINT0001 // the facades under test
+#pragma warning disable FLINT0001, FLINT0002 // the facades under test
 
 namespace Graspea.Flint.Tests.Model;
 
@@ -15,9 +15,17 @@ internal sealed partial class CompatProbeJsonContext : JsonSerializerContext;
 [JsonNumberHandling(JsonNumberHandling.Strict)]
 internal sealed class ShippedCompatProbe
 {
+    [JsonPropertyName("barStrength")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public double? BarStrength { get; set; }
+
     [JsonPropertyName("rowScale")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? RowScale { get; set; }
+
+    [JsonPropertyName("tickWeight")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? TickWeight { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extensions { get; set; }
@@ -25,7 +33,7 @@ internal sealed class ShippedCompatProbe
 
 /// <summary>
 /// The golden class of generator/test/golden (a removed generated option member as a hidden backing property and an
-/// obsolete facade) reads and writes exactly as the shipped member did, under any host options and with either resolver.
+/// obsolete facade, and widened members as a union-typed property and an obsolete facade) reads and writes exactly as the shipped member did, under any host options and with either resolver.
 /// </summary>
 public sealed class CompatProbeTests
 {
@@ -65,6 +73,9 @@ public sealed class CompatProbeTests
         """{"rowScale":null}""",
         """{"RowScale":2,"RetainedRowScale":3}""",
         """{"row_scale":4,"retained_row_scale":5}""",
+        """{"barStrength":700,"tickWeight":"bold"}""",
+        """{"BarStrength":1,"TickWeight":"x","BarStrengthValue":2,"TickWeightValue":"y"}""",
+        """{"bar_strength":1,"tick_weight":"x","bar_strength_value":2,"tick_weight_value":"y"}""",
     ];
 
     private static AssembleOptionsCompatProbe Read(string json) =>
@@ -91,8 +102,8 @@ public sealed class CompatProbeTests
     {
         var options = host.Create();
         Assert.That(
-            JsonSerializer.Serialize(new AssembleOptionsCompatProbe { RowScale = 1.5 }, options),
-            Is.EqualTo(JsonSerializer.Serialize(new ShippedCompatProbe { RowScale = 1.5 }, options)));
+            JsonSerializer.Serialize(new AssembleOptionsCompatProbe { BarStrength = 700, RowScale = 1.5, TickWeight = "bold" }, options),
+            Is.EqualTo(JsonSerializer.Serialize(new ShippedCompatProbe { BarStrength = 700, RowScale = 1.5, TickWeight = "bold" }, options)));
     }
 
     // source: owner decision 2026-12 (the obsolete member under the shipped name forwards to the backing property)
@@ -105,6 +116,41 @@ public sealed class CompatProbeTests
         probe.RowScale = 2;
         Assert.That(probe.RetainedRowScale, Is.EqualTo(2));
         probe.RowScale = null;
+        Assert.That(Write(probe), Is.EqualTo("{}"));
+    }
+
+    // source: owner decision 2026-12 (a widened generated member keeps its shipped name and type as an [Obsolete] FLINT0002
+    // facade beside the union-typed property)
+    [Test]
+    public void WidenedFacades_ReadAndWriteTheShippedForms()
+    {
+        var probe = Read("""{"barStrength":700,"tickWeight":"bold"}""");
+        Assert.That((probe.BarStrength, probe.TickWeight), Is.EqualTo((700d, "bold")));
+        Assert.That(probe.BarStrengthValue!.Number, Is.EqualTo(700));
+        Assert.That(probe.TickWeightValue!.Keyword, Is.EqualTo("bold"));
+        probe.BarStrength = 400;
+        probe.TickWeight = "light";
+        Assert.That(Write(probe), Is.EqualTo("""{"barStrength":400,"tickWeight":"light"}"""));
+    }
+
+    // source: owner decision 2026-12 (a widened facade reads "null for a new arm": the form it cannot hold)
+    [Test]
+    public void WidenedFacade_NewForm_ReadsNull()
+    {
+        const string json = """{"barStrength":"max","tickWeight":400}""";
+        var probe = Read(json);
+        Assert.That((probe.BarStrength, probe.TickWeight), Is.EqualTo(((double?)null, (string?)null)));
+        JsonAssert.Equal(json, Write(probe));
+    }
+
+    // source: owner decision 2026-12 (the facade forwards to the property that owns the key; null clears it)
+    [Test]
+    public void Facade_Null_ClearsTheProperty()
+    {
+        var probe = new AssembleOptionsCompatProbe { TickWeightValue = "bold", RetainedRowScale = 1 };
+        probe.TickWeight = null;
+        probe.RowScale = null;
+        Assert.That((probe.TickWeightValue, probe.RetainedRowScale), Is.EqualTo(((Theming.TypeWeight?)null, (double?)null)));
         Assert.That(Write(probe), Is.EqualTo("{}"));
     }
 }

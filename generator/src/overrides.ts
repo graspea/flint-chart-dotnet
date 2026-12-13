@@ -2,8 +2,21 @@
 import { readFileSync } from 'node:fs';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
+/** A member upstream widened (overrides.json `widened`): the union-typed property and the shipped type kept under the shipped name. */
+export interface Widening {
+  /** The union-typed property, which owns the JSON key. */
+  name: string;
+  /** The C# type the member shipped with, kept by the facade under the shipped name. */
+  was: 'string' | 'double';
+  /** The member of the union type that holds the shipped form (`Keyword`, `Symbol`, `Number`). */
+  read: string;
+  /** The flint-chart version that widened it; the facade lives while the pin is in its breaking line. */
+  widenedIn: string;
+}
+
 export interface Overrides {
   unions: Record<string, string>;
+  widened: Record<string, Widening>;
   flatten: string[];
   dedup: Record<string, string[]>;
   renames: Record<string, string>;
@@ -24,6 +37,7 @@ export interface Overrides {
 export function emptyOverrides(): Overrides {
   return {
     unions: {},
+    widened: {},
     flatten: [],
     dedup: {},
     renames: {},
@@ -66,6 +80,10 @@ export class OverrideUse {
     return this.take('unions', path, this.overrides.unions[path]);
   }
 
+  widen(path: string): Widening | undefined {
+    return this.take('widened', path, this.overrides.widened[path]);
+  }
+
   flatten(path: string): boolean {
     return this.take('flatten', path, this.overrides.flatten.includes(path) ? true : undefined) ?? false;
   }
@@ -87,6 +105,7 @@ export class OverrideUse {
   assertAllUsed(scope: (key: string) => boolean): void {
     const all = [
       ...Object.keys(this.overrides.unions).map((k) => `unions:${k}`),
+      ...Object.keys(this.overrides.widened).map((k) => `widened:${k}`),
       ...this.overrides.flatten.map((k) => `flatten:${k}`),
       ...Object.values(this.overrides.dedup).flatMap((paths) => paths.map((k) => `dedup:${k}`)),
       ...Object.keys(this.overrides.renames).map((k) => `renames:${k}`),
