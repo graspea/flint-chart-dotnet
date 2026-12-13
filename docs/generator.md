@@ -372,6 +372,18 @@ The predicate reads `map.ts` alone, so `acceptsSource["projectionCenter"]` recor
 
 flint-chart 1.2 declares `equalAxes` on the Vega-Lite Scatter Plot with `type: "boolean"`, a type its `ChartPropertyDef` does not admit (the template casts it). Upstream treats such a def like a binary one: `normalize-properties.ts` normalises only discrete defs, and `_options` copies the type verbatim. The generator records `"boolean"` as `binary`, so the catalog says `binary` where upstream's `_options` says `boolean`. Any other unknown type still fails generation.
 
+### Theme unions of flint-chart 1.2
+
+These entries were reviewed on `main` while 1.1.1 was pinned. Each path is listed in `pending`: on 1.1.1 `AxisRole.tickDensity` and `ThemeLegend.swatch` are string-literal unions, which keep `string?`, and the other paths are absent. flint-chart 1.2.0, and 1.2.1, which is identical, uses every one of them, so the sync that pins it removes them from `pending`.
+
+| Entry | Type | 1.2 construct and reason |
+|---|---|---|
+| `unions["AxisRole.tickDensity"]`, `widened["AxisRole.tickDensity"]` | `Graspea.Flint.Theming.TickDensity`, property `TickDensityValue` | `'sparse' \| 'normal' \| 'dense' \| number` (`src/core/theme/types.ts:115`). The shipped `string? TickDensity` stays as the FLINT0002 facade, reading `Keyword` |
+| `unions["ThemeLegend.swatch"]`, `widened["ThemeLegend.swatch"]` | `Graspea.Flint.Theming.LegendSwatchSpec`, property `SwatchValue` | `'auto' \| LegendSwatch \| Partial<Record<SwatchFamily, 'auto' \| LegendSwatch>>` (`:651-653`, `:689`). Upstream's `LegendSwatch` names only the four symbols, so the type is named for the whole member. The shipped `string? Swatch` stays as the facade, reading `Symbol` |
+| `unions["AxisRole.ends"]` | `Graspea.Flint.Theming.AxisEnds` | `'guide' \| 'data' \| { bars?, lines? }` (`:129`), a new member; upstream gives the type no name |
+| `unions["ThemeStructure.grid.crossMeasure"]` | `Graspea.Flint.Theming.RuleSpec` | `RuleSpec` (`:368`), as for `grid.category` |
+| `unions["ReferenceAnnotationSpec.x"]`, `.y` | `JsonNode` | `unknown` (`src/core/interaction-contracts.ts:231-235`), as for `RegionAnnotationSpec.x` |
+
 ## Naming results on the 0.5.1 IR
 
 - **Entry names:** the 48 entry names (rule 2) are unique. Examples: `Line`, `KpiCard`, `Ecdf`, `RangedDot`, `SankeyDiagram`, `Boxplot`, `Donut` and `Doughnut`.

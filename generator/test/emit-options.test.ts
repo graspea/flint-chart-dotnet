@@ -1,9 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { emitOptions, optionClasses, retainedPaths } from '../src/emit/options.ts';
 import { checkPropertyKinds } from '../src/emit/property-kinds.ts';
-import { emptyOverrides, parseOverrides, type Overrides } from '../src/overrides.ts';
+import { emptyOverrides, loadOverrides, parseOverrides, type Overrides } from '../src/overrides.ts';
 import type { Ir, IrNamedType, IrProp, IrType } from '../src/ir.ts';
 import type { RetiredEntry } from '../src/retired.ts';
 import { syntheticIr } from './support/synthetic-ir.ts';
@@ -1144,6 +1145,32 @@ describe('overrides', () => {
     const o = compatOverrides();
     o.widened['AssembleOptions.compatProbe.tickWeight'] = { name: 'BarStrength', read: 'Keyword', was: 'string', widenedIn: '1.2.0' };
     assert.throws(() => emitOptions(compatIr(widenedProps), o), /member name collision "BarStrength"/);
+  });
+
+  // source: generator/overrides.json "widened" (written ahead for flint-chart 1.2); src/Graspea.Flint/PublicAPI.Shipped.txt
+  // (the shipped lines of AxisRole.TickDensity and ThemeLegend.Swatch)
+  it('keeps the shipped lines of AxisRole.TickDensity and ThemeLegend.Swatch with the committed entries', () => {
+    const committed = loadOverrides(fileURLToPath(new URL('../overrides.json', import.meta.url)));
+    const paths = ['AxisRole.tickDensity', 'ThemeLegend.swatch'];
+    const pick = <T>(m: Record<string, T>) => Object.fromEntries(paths.map((p) => [p, m[p]]));
+    const o = overrides({ unions: pick(committed.unions), widened: pick(committed.widened) });
+    const ir = irWith({
+      AssembleOptions: options([]),
+      ThemeSpec: options([
+        { name: 'axis', optional: true, type: { kind: 'ref', name: 'AxisRole' } },
+        { name: 'legend', optional: true, type: { kind: 'ref', name: 'ThemeLegend' } },
+      ]),
+      AxisRole: options([{ name: 'tickDensity', optional: true, type: { kind: 'union', members: [{ kind: 'literal', value: 'dense' }, { kind: 'number' }] } }]),
+      ThemeLegend: options([{ name: 'swatch', optional: true, type: { kind: 'union', members: [{ kind: 'literal', value: 'auto' }, { kind: 'object', props: [] }] } }]),
+    });
+    ir.upstream.version = '1.2.1';
+    const api = emitOptions(ir, o).apiLines;
+    const shipped = readFileSync(new URL('../../src/Graspea.Flint/PublicAPI.Shipped.txt', import.meta.url), 'utf8')
+      .split('\n')
+      .filter((l) => /^Graspea\.Flint\.Theming\.(AxisRole\.TickDensity|ThemeLegend\.Swatch)\./.test(l));
+    assert.equal(shipped.length, 4);
+    const added = ['Graspea.Flint.Theming.AxisRole.TickDensityValue.get -> Graspea.Flint.Theming.TickDensity?', 'Graspea.Flint.Theming.ThemeLegend.SwatchValue.get -> Graspea.Flint.Theming.LegendSwatchSpec?'];
+    for (const line of [...shipped, ...added]) assert.ok(api.includes(line), line);
   });
 
   // source: owner decision 2026-12 (the name tables list the union-typed property, so generated C# never uses an obsolete member)

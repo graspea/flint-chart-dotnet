@@ -8,6 +8,8 @@
     "AssembleOptions.regions[].y": "JsonNode",
     "AssembleOptions.sparseFill": "Graspea.Flint.SparseFill",
     "AssembleOptions.titleWrap": "Graspea.Flint.TitleWrap",
+    "AxisRole.ends": "Graspea.Flint.Theming.AxisEnds",
+    "AxisRole.tickDensity": "Graspea.Flint.Theming.TickDensity",
     "BandGeometry.group.gap": "Graspea.Flint.Theming.ThemeLength",
     "BandGeometry.group.spacing": "Graspea.Flint.Theming.ThemeLength",
     "BrushZoomOptions.guide": "JsonNode",
@@ -44,6 +46,8 @@
     "OverlayStyleSpec.fontWeight": "Graspea.Flint.Theming.TypeWeight",
     "OverlayStyleSpec.strokeDash": "Graspea.Flint.StrokeDash",
     "Radar Chart/property/filled": "JsonNode",
+    "ReferenceAnnotationSpec.x": "JsonNode",
+    "ReferenceAnnotationSpec.y": "JsonNode",
     "RegionAnnotationSpec.x": "JsonNode",
     "RegionAnnotationSpec.y": "JsonNode",
     "SelectOptions.guide": "JsonNode",
@@ -58,6 +62,7 @@
     "ThemeLabelFit.rowLimit": "Graspea.Flint.Theming.ThemeLength",
     "ThemeLabelFit.turnedLimit": "Graspea.Flint.Theming.ThemeLength",
     "ThemeLabels.overflow": "Graspea.Flint.Theming.LabelOverflow",
+    "ThemeLegend.swatch": "Graspea.Flint.Theming.LegendSwatchSpec",
     "ThemeMarks.group.gap": "Graspea.Flint.Theming.ThemeLength",
     "ThemeMarks.group.spacing": "Graspea.Flint.Theming.ThemeLength",
     "ThemeSource.credit.weight": "Graspea.Flint.Theming.TypeWeight",
@@ -65,12 +70,17 @@
     "ThemeStructure.baseline": "Graspea.Flint.Theming.RuleSpec",
     "ThemeStructure.frame": "Graspea.Flint.Theming.RuleSpec",
     "ThemeStructure.grid.category": "Graspea.Flint.Theming.RuleSpec",
+    "ThemeStructure.grid.crossMeasure": "Graspea.Flint.Theming.RuleSpec",
     "ThemeStructure.grid.measure": "Graspea.Flint.Theming.RuleSpec",
     "ThemeStructure.grid.minor": "Graspea.Flint.Theming.MinorGridSpec",
     "ThemeStructure.grid.zero": "Graspea.Flint.Theming.RuleSpec",
     "TypeRole.size": "JsonNode",
     "TypeRole.weight": "Graspea.Flint.Theming.TypeWeight",
     "UpdateRegionSelector.key{*}": "JsonNode"
+  },
+  "widened": {
+    "AxisRole.tickDensity": { "name": "TickDensityValue", "read": "Keyword", "was": "string", "widenedIn": "1.2.0" },
+    "ThemeLegend.swatch": { "name": "SwatchValue", "read": "Symbol", "was": "string", "widenedIn": "1.2.0" }
   },
   "flatten": [
     "InteractionPresetOptions.click-annotate",
@@ -311,6 +321,12 @@
     }
   },
   "pending": [
+    "AxisRole.ends",
+    "AxisRole.tickDensity",
+    "ReferenceAnnotationSpec.x",
+    "ReferenceAnnotationSpec.y",
+    "ThemeLegend.swatch",
+    "ThemeStructure.grid.crossMeasure",
     "acceptsSource[projectionCenter]"
   ]
 }
