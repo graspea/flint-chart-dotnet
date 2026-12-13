@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file. The format foll
 
 - The package carries a `net10.0` build beside `net8.0` (`lib/net8.0/` and `lib/net10.0/`). The public API and the JSON output are identical on both; .NET 8 consumers are unaffected and keep the same floor (C# 12, `net8.0`).
 
+### Fixed
+
+- A Native AOT app on `net9.0` or later no longer throws "There is no metadata token available for the given member" when a row selector such as `r => r.Month` is resolved against a source-generated `JsonTypeInfo`. The Native AOT sample is now published and run for an app on `net8.0` and on `net10.0`.
+
 ## [1.1.1.1-preview.1] - 2026-11-22
 
 Tracks `flint-chart` 1.1.1 (npm). `flint-chart` 1.1.0 is skipped on purpose: no release tracks it ([docs/versioning.md](docs/versioning.md)), so this entry covers 1.1.0 and 1.1.1 against 1.0.1, and names 1.1.0 where a change first appeared upstream. The hand-written surface only grows (no `PublicAPI` removal); the validation outcome changes are listed under Added, Changed and Fixed.

@@ -149,7 +149,7 @@ internal static class RowMaterializer
             var written = typeInfo.Properties.Where(p => p.Get is not null).ToList();
             foreach (var property in written)
             {
-                if (property.AttributeProvider is MemberInfo info && info.Module == member.Module && info.MetadataToken == member.MetadataToken)
+                if (property.AttributeProvider is MemberInfo info && info.HasSameMetadataDefinitionAs(member))
                 {
                     return property.Name;
                 }
