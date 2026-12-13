@@ -342,6 +342,10 @@ Each predicate reads only its own file, so each key has one fingerprint:
 
 The C# ports, `src/Graspea.Flint/Validation/Rules/Accepts.cs` and its mirror in `src/Graspea.Flint.CSharp/Spec/CatalogCheck.cs`, are read from these files of 1.1.1. The crafted cases in `probe-cases.jsonl` ([fixtures.md](fixtures.md)) record upstream accepting and rejecting such values, and the contract tests check the validator against them and the catalog checks against the validator.
 
+### Boolean property type (flint-chart 1.2)
+
+flint-chart 1.2 declares `equalAxes` on the Vega-Lite Scatter Plot with `type: "boolean"`, a type its `ChartPropertyDef` does not admit (the template casts it). Upstream treats such a def like a binary one: `normalize-properties.ts` normalises only discrete defs, and `_options` copies the type verbatim. The generator records `"boolean"` as `binary`, so the catalog says `binary` where upstream's `_options` says `boolean`. Any other unknown type still fails generation.
+
 ## Naming results on the 0.5.1 IR
 
 - **Entry names:** the 48 entry names (rule 2) are unique. Examples: `Line`, `KpiCard`, `Ecdf`, `RangedDot`, `SankeyDiagram`, `Boxplot`, `Donut` and `Doughnut`.

@@ -222,6 +222,26 @@ describe('extract/registry', () => {
     assert.equal(interpolateOf(extract(withAccepts('ignored', true)), 'vegalite').acceptsLabel, undefined);
   });
 
+  const withType = (type: string) => {
+    const module = flint as unknown as Record<string, unknown>;
+    const defs = (module.vlAllTemplateDefs as Array<{ chart: string; properties?: Array<Record<string, unknown>> }>).map((d) =>
+      d.chart !== 'Line Chart' ? d : { ...d, properties: [...(d.properties ?? []), { key: 'syntheticFlag', label: 'Synthetic flag', type, defaultValue: false }] },
+    );
+    return { ...module, vlAllTemplateDefs: defs };
+  };
+
+  // source: flint-chart 1.2.0 src/vegalite/templates/scatter.ts:113 (equalAxes, type "boolean"), src/core/normalize-properties.ts:56
+  // (only a discrete def is normalised, so "boolean" behaves as binary) and src/vegalite/assemble.ts:922-933 (_options copies type verbatim)
+  it('records a boolean property type as binary', () => {
+    const recorded = extract(withType('boolean')).chartTypes.find((t) => t.name === 'Line Chart')!.backends.vegalite.properties.find((p) => p.key === 'syntheticFlag');
+    assert.equal(recorded?.type, 'binary');
+  });
+
+  // source: generator/src/extract/registry.ts property(), which throws on a ChartPropertyDef type other than binary, discrete, continuous (and boolean)
+  it('still fails on an unknown property type', () => {
+    assert.throws(() => extract(withType('toggle')), /Unknown ChartPropertyDef type "toggle" for key "syntheticFlag"/);
+  });
+
   // source: docs/generator.md "Failure policy" (a property with an accepts predicate needs a reviewed C# predicate, recorded
   // with the sha256 of each package file it is read from in overrides.json acceptsSource)
   it('fails on an accepting property that acceptsSource has no entry for', () => {

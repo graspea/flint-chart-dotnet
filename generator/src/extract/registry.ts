@@ -78,11 +78,15 @@ interface PropertyDef {
 }
 
 function property(p: PropertyDef): IrProperty {
-  if (!['binary', 'discrete', 'continuous'].includes(p.type)) {
+  // flint-chart 1.2 declares equalAxes with type "boolean", which its ChartPropertyDef type does not admit (src/vegalite/templates/scatter.ts
+  // casts it). Upstream normalises only discrete defs (src/core/normalize-properties.ts) and _options copies the type verbatim
+  // (src/vegalite/assemble.ts), so a boolean def behaves as a binary one and is recorded as binary.
+  const type = (p.type as string) === 'boolean' ? 'binary' : p.type;
+  if (!['binary', 'discrete', 'continuous'].includes(type)) {
     throw new Error(`Unknown ChartPropertyDef type "${p.type}" for key "${p.key}".`);
   }
-  const out: IrProperty = { key: p.key, label: p.label, type: p.type };
-  if (p.type === 'discrete') {
+  const out: IrProperty = { key: p.key, label: p.label, type };
+  if (type === 'discrete') {
     out.options = (p.options ?? []).map((o) => (o.value === undefined ? { label: o.label, omitted: true } : { label: o.label, value: o.value }));
   }
   for (const k of ['min', 'max', 'step'] as const) if (typeof p[k] === 'number') out[k] = p[k];
