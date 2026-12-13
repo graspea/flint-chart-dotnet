@@ -17,8 +17,8 @@ section, which the generator also writes to `docs/package/AGENTS.md` and packs a
   sample has an Error or a Warning; `cd tests/contract-node && npm test` then assembles every file, and the README
   quick-start JSON, with the generator's pinned `flint-chart` on each backend that has the template (needs the
   generator's `npm ci`).
-- AOT: `dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -p:PublishAot=true`, then run the binary from
-  `bin/Release/net8.0/<rid>/publish/`; a trimming or AOT warning fails the publish.
+- AOT: `dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net8.0 -p:PublishAot=true` (and `-f net10.0`), then run the
+  binary from `bin/Release/<tfm>/<rid>/publish/`; a trimming or AOT warning fails the publish.
 - Pack: `dotnet pack src/Graspea.Flint -c Release -o artifacts/pack`, then `scripts/check-nupkg.sh artifacts/pack/*.nupkg`
   (fails unless the package has `README.md`, `icon.png`, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md` and both `lib/net8.0/Graspea.Flint.dll` and `lib/net10.0/Graspea.Flint.dll`).
 - Tool: `dotnet run --project src/Graspea.Flint.Tool -- to-csharp <file.json>`; pack with

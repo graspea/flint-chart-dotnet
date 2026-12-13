@@ -85,9 +85,11 @@ jobs:
           global-json-file: global.json
       # Writes samples/out/*.json; exits non-zero when a sample has an Error or a Warning.
       - run: dotnet run --project samples/Graspea.Flint.Samples -c Release
-      # Trimming and AOT warnings are errors; the native binary must run and print JSON.
-      - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -p:PublishAot=true -o artifacts/aot
-      - run: ./artifacts/aot/Graspea.Flint.Samples.Aot
+      # Trimming and AOT warnings are errors; the native binary must run and print JSON, for an app on each target.
+      - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net8.0 -p:PublishAot=true -o artifacts/aot-net8.0
+      - run: ./artifacts/aot-net8.0/Graspea.Flint.Samples.Aot
+      - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net10.0 -p:PublishAot=true -o artifacts/aot-net10.0
+      - run: ./artifacts/aot-net10.0/Graspea.Flint.Samples.Aot
       # The packed flint-cs, installed from a folder feed, converts every sample output (design §12.9 step 6).
       - run: dotnet pack src/Graspea.Flint.Tool -c Release -o artifacts/pack-tool
       - run: dotnet tool install Graspea.Flint.Tool --tool-path artifacts/tool --add-source artifacts/pack-tool --version 0.0.0-local
