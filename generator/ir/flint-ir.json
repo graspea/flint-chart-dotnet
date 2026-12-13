@@ -836,6 +836,16 @@
                   }
                 ],
                 "type": "discrete"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -1032,6 +1042,16 @@
                 "key": "logScale_y",
                 "label": "Log Y",
                 "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -1174,6 +1194,16 @@
               {
                 "key": "logScale_y",
                 "label": "Log Y",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
                 "type": "binary"
               }
             ]
@@ -1439,6 +1469,7 @@
                 "type": "discrete"
               },
               {
+                "acceptsLabel": "any [longitude, latitude] in degrees",
                 "key": "projectionCenter",
                 "label": "Center",
                 "options": [
@@ -1722,6 +1753,16 @@
               {
                 "key": "logScale_y",
                 "label": "Log Y",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
                 "type": "binary"
               }
             ]
@@ -2149,6 +2190,16 @@
                 "key": "showPoints",
                 "label": "Points",
                 "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -2415,6 +2466,16 @@
                 "min": 40,
                 "step": 5,
                 "type": "continuous"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -3219,6 +3280,16 @@
                   }
                 ],
                 "type": "discrete"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -3731,6 +3802,14 @@
                 "type": "discrete"
               },
               {
+                "key": "opacity",
+                "label": "Opacity",
+                "max": 1,
+                "min": 0.1,
+                "step": 0.1,
+                "type": "continuous"
+              },
+              {
                 "key": "projection",
                 "label": "Projection",
                 "options": [
@@ -3774,6 +3853,7 @@
                 "type": "discrete"
               },
               {
+                "acceptsLabel": "any [longitude, latitude] in degrees",
                 "key": "projectionCenter",
                 "label": "Center",
                 "options": [
@@ -3971,6 +4051,11 @@
                 "type": "continuous"
               },
               {
+                "key": "equalAxes",
+                "label": "Equal axes (1:1)",
+                "type": "binary"
+              },
+              {
                 "key": "includeZero_x",
                 "label": "Zero X",
                 "type": "binary"
@@ -4051,6 +4136,16 @@
                   }
                 ],
                 "type": "discrete"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -4620,6 +4715,16 @@
                 "min": 0.5,
                 "step": 0.5,
                 "type": "continuous"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -4783,6 +4888,16 @@
               {
                 "key": "logScale_y",
                 "label": "Log Y",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
                 "type": "binary"
               }
             ]
@@ -4978,6 +5093,16 @@
                   }
                 ],
                 "type": "discrete"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -5486,6 +5611,11 @@
             ],
             "properties": [
               {
+                "key": "equalAxes",
+                "label": "Equal axes (1:1)",
+                "type": "binary"
+              },
+              {
                 "key": "includeZero_x",
                 "label": "Zero X",
                 "type": "binary"
@@ -5517,6 +5647,16 @@
                 "min": 0.1,
                 "step": 0.1,
                 "type": "continuous"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -5598,6 +5738,11 @@
                 "type": "binary"
               },
               {
+                "key": "showPoints",
+                "label": "Points",
+                "type": "binary"
+              },
+              {
                 "key": "showSeriesInLabel",
                 "label": "Name in label",
                 "type": "binary"
@@ -5605,6 +5750,16 @@
               {
                 "key": "showText",
                 "label": "Values",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
                 "type": "binary"
               }
             ]
@@ -5772,6 +5927,16 @@
                 "min": 80,
                 "step": 10,
                 "type": "continuous"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -6126,6 +6291,16 @@
                 "min": 10,
                 "step": 5,
                 "type": "continuous"
+              },
+              {
+                "key": "zeroLine_x",
+                "label": "Zero line X",
+                "type": "binary"
+              },
+              {
+                "key": "zeroLine_y",
+                "label": "Zero line Y",
+                "type": "binary"
               }
             ]
           }
@@ -6698,6 +6873,15 @@
         "t1": "ID",
         "visEncodings": [
           "nominal"
+        ]
+      },
+      {
+        "doc": "A value against a base (100 = the start, or 2015 = 100); not a row index (that is ID)",
+        "name": "IndexNumber",
+        "t0": "Measure",
+        "t1": "GenericMeasure",
+        "visEncodings": [
+          "quantitative"
         ]
       },
       {
@@ -7355,6 +7539,14 @@
           }
         },
         {
+          "doc": "Original canvas box aspect ratio (width ÷ height) before `contain` shrinks one side for furniture.",
+          "name": "boxAspect",
+          "optional": true,
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
           "doc": "What the layout does when the chart will not read well in its canvas: the title, keys, labels\nand chrome taking the chart area's room, the drawing overflowing its box past legibility, or\nstretched out of its box's shape. `'auto'` (the default) lays such a chart out again — each part\ngiven a box from the canvas and fitted to it (keys on the edge with room, their names wrapped;\nthe title set down to fit), then, where that is not enough, cheap treatments one at a time — and\nkeeps the cheapest that reads well. A chart that reads well as planned is never changed.\n`'off'` lays every chart out as planned.",
           "name": "canvasFit",
           "optional": true,
@@ -7492,6 +7684,14 @@
           }
         },
         {
+          "doc": "When true on a continuous scatter/dot plot, lock the plot's aspect ratio to equal pixels per\ndata unit (`xSpan / ySpan`, 1:1 square when x and y share the same span), preserved through\ncanvas-fit and legend refits.",
+          "name": "equalAxes",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
           "doc": "Resistance to aspect-ratio distortion when faceting.\n\nWhen faceting divides one dimension (e.g. width by column count),\nthe subplot aspect ratio drifts away from the single-plot ratio.\nLine and area charts are very sensitive to this because their\nvisual signal is encoded in slopes and curve shapes.\n\nThis parameter partially compensates by shrinking the undivided\ndimension so the panel aspect ratio stays closer to the original:\n\n  arDrift = facetedAR / baseAR          (< 1 when panel is narrower)\n  correctedDim = dim × arDrift ^ resistance\n\n- 0 (default): no correction — current behavior.\n- 0.3–0.5: moderate resistance (recommended for line / area).\n- 1: fully preserve the single-plot aspect ratio.",
           "name": "facetAspectRatioResistance",
           "optional": true,
@@ -7595,8 +7795,36 @@
           }
         },
         {
+          "doc": "The first-layout search, where the host states a canvas. A chart is first laid out with a fixed\nallowance for what stands around its plot; `'auto'` (the default) measures that furniture and lays\nthe chart out again with it, and only where that layout does not read well tries the canvas fit\non it, today's layout and a second round, keeping the one that reads best as shown — at most six\nlayouts. `'off'` keeps the fixed allowance and the fit alone. A single view or small multiples.",
+          "name": "layoutSearch",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "off",
+              "auto"
+            ]
+          }
+        },
+        {
+          "doc": "Internal: the layout the first-layout search keeps, by its try's name (`P1`, `F1`, `T`, `P2`, `F2`,\n`W`, `K`), where the search tried it; else the best, as usual. For pages that show the search's steps.",
+          "name": "layoutSearchTry",
+          "optional": true,
+          "type": {
+            "kind": "string"
+          }
+        },
+        {
           "doc": "Set by the interactive renderer when a viewport will change the rows in view:\nvalue labels are built for any window that could print them, and this signal\ndecides whether they show.",
           "name": "liveLayoutSignal",
+          "optional": true,
+          "type": {
+            "kind": "string"
+          }
+        },
+        {
+          "doc": "The language the chart's data is written in and its reader reads, as one BCP 47 tag\n(`'de-DE'`, `'ja'`). The host states it: it knows its user's language, a single spec does not.\n\nToday it covers recognising and ordering month and day names: the names of that language,\nread from `Intl` at run time (long and short, standing alone and in a date), are tried next to\nthe English ones, so `Okt, Mär, Jan` sorts as `Jan, Mär, Okt`, a month axis thins to round\nmonths, and months take their place on a cyclic colour scheme. Where the data's names fit\nEnglish as well as the locale, the locale's reading is used; English data reads as English.\nDays run Monday first, as the English ones do. Formatting numbers, dates and readouts in the\nlocale is part of the same meaning and follows in a later release; until then they stay `en-US`.\n\nNames match in the language's own casing (Turkish `KASIM`, Greek capitals without accents),\nalways in the Gregorian calendar; a name one character long (Japanese `金`) counts only in a\nfield declared `Month` or `Day`.\n\nUnset, only English names are read, exactly as before; an English tag (`en`, `en-GB` …) is\nthe same as unset. A tag that is not BCP 47, or names a language the runtime has no dates for,\nis read as unset and the chart carries an `unknown-locale` warning (`locale-names-unavailable`\nwhere the runtime knows the tag but gives no names); it never stops the chart. Not a theme\nsetting: a theme's `compileDefaults` cannot set it.",
+          "name": "locale",
           "optional": true,
           "type": {
             "kind": "string"
@@ -7713,6 +7941,61 @@
           }
         },
         {
+          "doc": "The shapes the plot may take, as width ÷ height (in small multiples, each panel's); either end may\nbe left open, and `min` equal to `max` fixes the shape. The plot is held inside the range by its\nfree sides: a continuous side shrinks to it, or, where the other side is set by its bands, grows\ntoward it within the stretch cap; the bands themselves are never re-stepped. The first-layout\nsearch ranks its layouts by it. `equalAxes` and a pinned plot win over it. A house may state it\nin `compileDefaults`. Unset, Flint keeps the shape it gives the plot (banking, `equalAxes`, the\nstretch cap) and only guards against a plot plainly bent out of shape.",
+          "name": "plotAspect",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "max",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "min",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "doc": "The labels of the reference lines the chart is drawn with (`annotate-reference` with text): the\nplot gives a gutter beside it (right, for a line across y) or over it (for a line across x),\nas wide as the longest label, so each label reads past the plot's end at its line. Set by the\ninteractive Vega-Lite renderer from the first updates.",
+          "name": "referenceLabels",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "object",
+              "props": [
+                {
+                  "name": "axis",
+                  "optional": false,
+                  "type": {
+                    "kind": "literalUnion",
+                    "values": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                {
+                  "name": "text",
+                  "optional": false,
+                  "type": {
+                    "kind": "string"
+                  }
+                }
+              ]
+            },
+            "kind": "array"
+          }
+        },
+        {
           "doc": "Measure values the chart's updates mark across the plot (a `set-overlay` reference rule on y, a\nband of y): the measure axis reaches them, so a line the reader asked for is drawn in the plot\nrather than cut off past its end. Set by the interactive Vega-Lite renderer from the first updates.",
           "name": "references",
           "optional": true,
@@ -7771,7 +8054,7 @@
           }
         },
         {
-          "doc": "Internal: the names down y stand on their own line above each bar. The y band starts at\n`scale` times the house band, never under `scale` times the least step nor `minStep` — a\nname's line, its bar and the air between — by the same stretch.",
+          "doc": "Internal: the names down y stand on their own line above each bar. Each y band is the house\nband and `room` px — a name's line and its gap to the bar — never under `minStep`: a name's\nline, a readable bar and the air between.",
           "name": "rowNamesAbove",
           "optional": true,
           "type": {
@@ -7785,13 +8068,58 @@
                 }
               },
               {
-                "name": "scale",
+                "name": "room",
                 "optional": false,
                 "type": {
                   "kind": "number"
                 }
               }
             ]
+          }
+        },
+        {
+          "name": "shapeHold",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "hi",
+                "optional": false,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "lo",
+                "optional": false,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "xStep",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "yStep",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "doc": "Internal: value labels too wide for their band are shortened in the house's compact style. A\nhouse that compacts sparingly does so only once wider bands could not hold them; the plan sets it then.",
+          "name": "shortenValueLabels",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
           }
         },
         {
@@ -8020,6 +8348,75 @@
           }
         },
         {
+          "doc": "Where a measure ruler's free ends fall: `guide` (the default) on the first guide at or past the\ndata; `data` at the data itself, unlabelled (Datawrapper's \"Exact\" range). `bars` names the\nmarks that stand on a baseline (bars, columns, areas), `lines` lines and dots.",
+          "name": "ends",
+          "optional": true,
+          "type": {
+            "kind": "union",
+            "members": [
+              {
+                "kind": "literal",
+                "value": "guide"
+              },
+              {
+                "kind": "literal",
+                "value": "data"
+              },
+              {
+                "kind": "object",
+                "props": [
+                  {
+                    "name": "bars",
+                    "optional": true,
+                    "type": {
+                      "kind": "literalUnion",
+                      "values": [
+                        "guide",
+                        "data"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "lines",
+                    "optional": true,
+                    "type": {
+                      "kind": "literalUnion",
+                      "values": [
+                        "guide",
+                        "data"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "doc": "How many guides a measure ruler may draw (ONS: 6 to 10 gridlines; WHO: 3 to 6 ticks). The step\nnearest `tickDensity` that keeps the count inside the range is taken; a range the axis cannot hold\ngives way to the spacing.",
+          "name": "guides",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "max",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "min",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
           "doc": "Distance from the axis rule to its labels in px. For outward ticks, the\ntick occupies the first part of this distance.",
           "name": "labelGap",
           "optional": true,
@@ -8068,6 +8465,30 @@
           }
         },
         {
+          "doc": "Whether the ruler may draw more guides than `tickDensity` asks where its few guides leave much of\nthe plot empty: `auto` (the default) or `never` (IBM Carbon: \"never change axis ticks increments\nto accommodate data availability\").",
+          "name": "restep",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "auto",
+              "never"
+            ]
+          }
+        },
+        {
+          "doc": "The round steps a measure ruler counts in: `1-2-5` (the default), or also 2.5 (0, 250, 500).",
+          "name": "steps",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "1-2-5",
+              "1-2-2.5-5"
+            ]
+          }
+        },
+        {
           "doc": "Drop the axis entirely when every mark already prints its own value.\nThe scale is then carried by the numbers, not by a ruler beside them.\nMirrors `legend.suppressWhenValuesPrinted`.",
           "name": "suppressWhenValuesPrinted",
           "optional": true,
@@ -8076,15 +8497,27 @@
           }
         },
         {
-          "doc": "How finely a *measure* ruler is graduated: one gradation per 60 / 45 / 30px\nof axis, floored at three. A hint — the renderer still rounds to its own\n1/2/5/10 step, so a dense ask on a short axis can land on half units.",
+          "doc": "How finely a *measure* ruler is graduated. A name aims at a count of intervals, held between px\ngaps so a small chart is not crowded nor a large one stranded: `sparse` about 3 (72–240 px apart),\n`normal` about 6 (40–140 px, the default), `dense` about 12 (28–80 px). A number is a fixed gap\nin px. Flint takes the round step nearest that gap on the axis as drawn, never one much denser.",
           "name": "tickDensity",
           "optional": true,
           "type": {
-            "kind": "literalUnion",
-            "values": [
-              "sparse",
-              "normal",
-              "dense"
+            "kind": "union",
+            "members": [
+              {
+                "kind": "literal",
+                "value": "sparse"
+              },
+              {
+                "kind": "literal",
+                "value": "normal"
+              },
+              {
+                "kind": "literal",
+                "value": "dense"
+              },
+              {
+                "kind": "number"
+              }
             ]
           }
         },
@@ -8332,6 +8765,14 @@
       "doc": "A treatment the canvas-fit pass lays a chart out under, to win back room the title, keys and\nnames took from the chart area (see `AssembleOptions.canvasFit`).",
       "kind": "object",
       "props": [
+        {
+          "doc": "Small multiples wrapped into this many columns (the first-layout search's wrap); an author's `facetColumns` wins.",
+          "name": "columns",
+          "optional": true,
+          "type": {
+            "kind": "number"
+          }
+        },
         {
           "doc": "The canvas the chart is laid out for, in px, smaller than the one the host states by what the\ndrawing ran past it: the chart is planned again for this room so its keys, labels and title\nstand inside the stated canvas (see `canvasSize`). `keys` holds the keys at the edge they stood\nat, where the fit set no edge of its own, so a smaller plot does not send them to another.",
           "name": "contain",
@@ -8934,11 +9375,28 @@
           }
         },
         {
-          "doc": "Colour channel: quantize a continuous measure into this many bins; `0` keeps the ramp continuous.",
+          "doc": "`false` hides this channel's axis: its labels, ticks, line and title (gridlines stay the theme's\ncall). Where the axis carried the field's unit, it moves to the value labels or the deck.",
+          "name": "axis",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
+          "doc": "Colour channel: step a continuous measure into about this many classes; `0` keeps the ramp\ncontinuous. `'auto'` (the default) lets Flint choose: a diverging measure a few values stretch\nfar out is classed at quantiles of its distance from the pivot, anything else stays continuous.",
           "name": "bins",
           "optional": true,
           "type": {
-            "kind": "number"
+            "kind": "union",
+            "members": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "literal",
+                "value": "auto"
+              }
+            ]
           }
         },
         {
@@ -8973,6 +9431,14 @@
           "optional": true,
           "type": {
             "kind": "string"
+          }
+        },
+        {
+          "doc": "`false` hides this axis's tick labels only; ticks, line and title stay.",
+          "name": "labels",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
           }
         },
         {
@@ -9599,6 +10065,36 @@
               "type": {
                 "kind": "ref",
                 "name": "RegionAnnotationSpec"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "object",
+          "props": [
+            {
+              "doc": "Names the line, so several stand together and each clears on its own (`value: null`).",
+              "name": "name",
+              "optional": false,
+              "type": {
+                "kind": "string"
+              }
+            },
+            {
+              "name": "op",
+              "optional": false,
+              "type": {
+                "kind": "literal",
+                "value": "annotate-reference"
+              }
+            },
+            {
+              "name": "value",
+              "nullable": true,
+              "optional": false,
+              "type": {
+                "kind": "ref",
+                "name": "ReferenceAnnotationSpec"
               }
             }
           ]
@@ -11979,14 +12475,24 @@
           }
         },
         {
+          "doc": "How every dot is filled: `solid`, `hollow` (a ring in the series ink, which a light ink darkens\nin its hue to stay as visible as a line), or `tint` (a pale fill, {@link fillOpacity} of the\nseries ink, under a ring at full strength). A line's vertices follow {@link vertexFill} where\nthe house states it; a tinted fill on a line's vertex is drawn solid.",
           "name": "fill",
           "optional": true,
           "type": {
             "kind": "literalUnion",
             "values": [
               "solid",
-              "hollow"
+              "hollow",
+              "tint"
             ]
+          }
+        },
+        {
+          "doc": "The share of the series ink a `tint` dot's fill takes, 0–1 (default 0.3).",
+          "name": "fillOpacity",
+          "optional": true,
+          "type": {
+            "kind": "number"
           }
         },
         {
@@ -12087,6 +12593,18 @@
           }
         },
         {
+          "doc": "How a line's vertex dots are filled where they differ from the scatter's: Elastic rings its\nline vertices and fills its bubbles. Falls back to {@link fill}.",
+          "name": "vertexFill",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "solid",
+              "hollow"
+            ]
+          }
+        },
+        {
           "doc": "The area a dot takes when it is a *vertex* on a path rather than the\nreading itself. McKinsey draws a 30px² dot on its line and a 90px² one on\na dumbbell, where the dot is the measurement; one number cannot say both.\nFalls back to {@link size}.",
           "name": "vertexSize",
           "optional": true,
@@ -12155,6 +12673,55 @@
               "kind": "string"
             },
             "kind": "array"
+          }
+        }
+      ]
+    },
+    "ReferenceAnnotationSpec": {
+      "doc": "A reference line across the plot at one value of an axis: a target, an average, a threshold. Its\ntext is written past the plot's edge, in a gutter the chart keeps for it (right of the plot for a\nvalue of y, above it for a value of x), so it never stands on the marks; where there is no such\nroom it is written just inside the plot's end, over the line.",
+      "kind": "object",
+      "props": [
+        {
+          "doc": "The line's and its text's ink; by default the chart's muted text ink.",
+          "name": "color",
+          "optional": true,
+          "type": {
+            "kind": "string"
+          }
+        },
+        {
+          "doc": "`dashed` (the default) or `solid`.",
+          "name": "style",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "dashed",
+              "solid"
+            ]
+          }
+        },
+        {
+          "name": "text",
+          "optional": true,
+          "type": {
+            "kind": "string"
+          }
+        },
+        {
+          "doc": "The value of x the line marks up the plot.",
+          "name": "x",
+          "optional": true,
+          "type": {
+            "kind": "unknown"
+          }
+        },
+        {
+          "doc": "The value of y the line marks across the plot. Give `y` or `x`, not both.",
+          "name": "y",
+          "optional": true,
+          "type": {
+            "kind": "unknown"
           }
         }
       ]
@@ -12450,6 +13017,19 @@
           "optional": true,
           "type": {
             "kind": "string"
+          }
+        },
+        {
+          "doc": "Where the unit is written: `title` (the default) in the axis title, the ticks carrying it only\nwhere no title is drawn; `ticks` on the axis labels; `none` nowhere. Overrides the theme's\n`annotation.unitPlacement`.",
+          "name": "unitPlacement",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "title",
+              "ticks",
+              "none"
+            ]
           }
         }
       ]
@@ -12805,7 +13385,7 @@
             "kind": "object",
             "props": [
               {
-                "doc": "Number compaction (1,250,000 → 1.25M). The theme says whether, how and where; the field\nsays whether it may be — by its semantic type (`types`) and its unit (a value already in\nmillions, `Population (m)`, is never compacted again). Unset, `thousands: \"suffix\"`\ncompacts value labels value by value, as before; otherwise nothing is compacted.",
+                "doc": "Number compaction (1,250,000 → 1.25M). The theme says whether, how and where; the field\nsays whether it may be — by its semantic type (`types`) and its unit (a value already in\nmillions, `Population (m)`, is never compacted again). How readily is `compact.show`:\n`sparingly` by default (from a million), `readily` where the house writes thousands as a\nsuffix and says no more (with the ruler in one unit), `never` where it refuses. Compacted labels print one decimal below 10 of their unit and none above\n(`$6.6M`, `$826M`), more where two values would print alike, unless `precision` says.",
                 "name": "compact",
                 "optional": true,
                 "type": {
@@ -12827,7 +13407,7 @@
                       }
                     },
                     {
-                      "doc": "`scale` (default): one unit for a whole ruler or label set, from its largest value; `value`: each its own.",
+                      "doc": "`scale`: one unit for a whole ruler or label set, from its largest value; `value`: each its own.\nUnset, a ruler takes one unit and value labels each their own (`$1B`, `$125M`, `$1.6M`). A label\nset in one unit never prints a non-zero value as 0 or two values alike: those sets take their own.",
                       "name": "per",
                       "optional": true,
                       "type": {
@@ -12839,14 +13419,16 @@
                       }
                     },
                     {
-                      "doc": "`auto` (the default once `compact` is stated) compacts where the largest value reaches `threshold`.",
+                      "doc": "How readily numbers are compacted, rulers (measure axes, keys to values) and value labels alike:\n`never` — never, whatever their length; `sparingly` (the default) — only once they run long,\nfrom a million, and a value label too wide for its band from a thousand; `readily` — from ten\nthousand. A stated `threshold` sets where either starts. `auto` is the former name of `readily`.",
                       "name": "show",
                       "optional": true,
                       "type": {
                         "kind": "literalUnion",
                         "values": [
-                          "auto",
-                          "never"
+                          "never",
+                          "sparingly",
+                          "readily",
+                          "auto"
                         ]
                       }
                     },
@@ -12866,7 +13448,7 @@
                       }
                     },
                     {
-                      "doc": "The least largest value that is compacted. Default 10,000.",
+                      "doc": "The least largest value that is compacted. Default a million where `sparingly`, ten thousand where `readily`.",
                       "name": "threshold",
                       "optional": true,
                       "type": {
@@ -12999,6 +13581,20 @@
           }
         },
         {
+          "doc": "Where units are written: `title` (the default) in the axis title, the ticks carrying the unit only\nwhere no title is drawn; `ticks` on the axis labels; `none` nowhere. A field's own\n`unitPlacement` in its semantic annotation wins. Which ticks carry it is `unit`'s call.",
+          "name": "unitPlacement",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "title",
+              "ticks",
+              "none"
+            ]
+          }
+        },
+        {
+          "doc": "Write the unit in the axis title even where it is placed on the ticks (`unitPlacement: 'ticks'`)\nor the number's own format prints it (`$` from a currency format).",
           "name": "unitsInAxisTitle",
           "optional": true,
           "type": {
@@ -13018,7 +13614,7 @@
       }
     },
     "ThemeCompileDefaults": {
-      "doc": "Compiler settings the house prefers — the size it draws at, how far a chart\nmay stretch, how much air a facet gets. These are not style: they decide how\nmuch room the chart has before a single colour is chosen, which is why they\ncannot be applied after the fact like ink.\n\nThree levels, in order: what the caller put in the chart spec, then this,\nthen flint's own defaults. A house sets the middle one.",
+      "doc": "Compiler settings the house prefers — the size it draws at, how far a chart\nmay stretch, how much air a facet gets. These are not style: they decide how\nmuch room the chart has before a single colour is chosen, which is why they\ncannot be applied after the fact like ink.\n\nThree levels, in order: what the caller put in the chart spec, then this,\nthen flint's own defaults. A house sets the middle one. `locale` is not among them: the language\nthe data is written in is the host's to state, not a house's.",
       "kind": "object",
       "props": [
         {
@@ -13119,6 +13715,14 @@
         {
           "doc": "Backend-native base font size (px) for **headers** (axis titles, legend,\nchart title), at a 300px reference canvas. Scaled subtly with canvas size\n(grows up to +4 on large canvases, shrinks toward the base in small\nmultiples) so headers stay proportionate to the chart.\n\nLearned from each renderer's defaults:\n  - Vega-Lite: 11   - ECharts: 12   - Chart.js: 12   - Plotly: 14\n\nDefault: 11.",
           "name": "baseTitleFontSize",
+          "optional": true,
+          "type": {
+            "kind": "number"
+          }
+        },
+        {
+          "doc": "Original canvas box aspect ratio (width ÷ height) before `contain` shrinks one side for furniture.",
+          "name": "boxAspect",
           "optional": true,
           "type": {
             "kind": "number"
@@ -13285,6 +13889,14 @@
           }
         },
         {
+          "doc": "When true on a continuous scatter/dot plot, lock the plot's aspect ratio to equal pixels per\ndata unit (`xSpan / ySpan`, 1:1 square when x and y share the same span), preserved through\ncanvas-fit and legend refits.",
+          "name": "equalAxes",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
           "doc": "Resistance to aspect-ratio distortion when faceting.\n\nWhen faceting divides one dimension (e.g. width by column count),\nthe subplot aspect ratio drifts away from the single-plot ratio.\nLine and area charts are very sensitive to this because their\nvisual signal is encoded in slopes and curve shapes.\n\nThis parameter partially compensates by shrinking the undivided\ndimension so the panel aspect ratio stays closer to the original:\n\n  arDrift = facetedAR / baseAR          (< 1 when panel is narrower)\n  correctedDim = dim × arDrift ^ resistance\n\n- 0 (default): no correction — current behavior.\n- 0.3–0.5: moderate resistance (recommended for line / area).\n- 1: fully preserve the single-plot aspect ratio.",
           "name": "facetAspectRatioResistance",
           "optional": true,
@@ -13385,6 +13997,26 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "doc": "The first-layout search, where the host states a canvas. A chart is first laid out with a fixed\nallowance for what stands around its plot; `'auto'` (the default) measures that furniture and lays\nthe chart out again with it, and only where that layout does not read well tries the canvas fit\non it, today's layout and a second round, keeping the one that reads best as shown — at most six\nlayouts. `'off'` keeps the fixed allowance and the fit alone. A single view or small multiples.",
+          "name": "layoutSearch",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "off",
+              "auto"
+            ]
+          }
+        },
+        {
+          "doc": "Internal: the layout the first-layout search keeps, by its try's name (`P1`, `F1`, `T`, `P2`, `F2`,\n`W`, `K`), where the search tried it; else the best, as usual. For pages that show the search's steps.",
+          "name": "layoutSearchTry",
+          "optional": true,
+          "type": {
+            "kind": "string"
           }
         },
         {
@@ -13506,6 +14138,61 @@
           }
         },
         {
+          "doc": "The shapes the plot may take, as width ÷ height (in small multiples, each panel's); either end may\nbe left open, and `min` equal to `max` fixes the shape. The plot is held inside the range by its\nfree sides: a continuous side shrinks to it, or, where the other side is set by its bands, grows\ntoward it within the stretch cap; the bands themselves are never re-stepped. The first-layout\nsearch ranks its layouts by it. `equalAxes` and a pinned plot win over it. A house may state it\nin `compileDefaults`. Unset, Flint keeps the shape it gives the plot (banking, `equalAxes`, the\nstretch cap) and only guards against a plot plainly bent out of shape.",
+          "name": "plotAspect",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "max",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "min",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "doc": "The labels of the reference lines the chart is drawn with (`annotate-reference` with text): the\nplot gives a gutter beside it (right, for a line across y) or over it (for a line across x),\nas wide as the longest label, so each label reads past the plot's end at its line. Set by the\ninteractive Vega-Lite renderer from the first updates.",
+          "name": "referenceLabels",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "object",
+              "props": [
+                {
+                  "name": "axis",
+                  "optional": false,
+                  "type": {
+                    "kind": "literalUnion",
+                    "values": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                {
+                  "name": "text",
+                  "optional": false,
+                  "type": {
+                    "kind": "string"
+                  }
+                }
+              ]
+            },
+            "kind": "array"
+          }
+        },
+        {
           "doc": "Measure values the chart's updates mark across the plot (a `set-overlay` reference rule on y, a\nband of y): the measure axis reaches them, so a line the reader asked for is drawn in the plot\nrather than cut off past its end. Set by the interactive Vega-Lite renderer from the first updates.",
           "name": "references",
           "optional": true,
@@ -13564,7 +14251,7 @@
           }
         },
         {
-          "doc": "Internal: the names down y stand on their own line above each bar. The y band starts at\n`scale` times the house band, never under `scale` times the least step nor `minStep` — a\nname's line, its bar and the air between — by the same stretch.",
+          "doc": "Internal: the names down y stand on their own line above each bar. Each y band is the house\nband and `room` px — a name's line and its gap to the bar — never under `minStep`: a name's\nline, a readable bar and the air between.",
           "name": "rowNamesAbove",
           "optional": true,
           "type": {
@@ -13578,13 +14265,58 @@
                 }
               },
               {
-                "name": "scale",
+                "name": "room",
                 "optional": false,
                 "type": {
                   "kind": "number"
                 }
               }
             ]
+          }
+        },
+        {
+          "name": "shapeHold",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "hi",
+                "optional": false,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "lo",
+                "optional": false,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "xStep",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "yStep",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "doc": "Internal: value labels too wide for their band are shortened in the house's compact style. A\nhouse that compacts sparingly does so only once wider bands could not hold them; the plan sets it then.",
+          "name": "shortenValueLabels",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
           }
         },
         {
@@ -13767,6 +14499,7 @@
           }
         },
         {
+          "doc": "The house's habit where the chart does not say (`showValueLabels`). Values printed beside a\nvalue axis repeat it, so the habit applies only where the house drops the axis for them\n(`axis.measure.suppressWhenValuesPrinted`), and on charts with no value axis: a pie of five\nslices or fewer, cells coloured by the measure. `whenTheyFit` also keeps the axis where the\nbars run along time, are dodged, or stack more than three series.",
           "name": "show",
           "optional": true,
           "type": {
@@ -14822,7 +15555,7 @@
           }
         },
         {
-          "doc": "Where the names of horizontal bars stand. `beside` (the default): down the y axis, left of the\nbars. `above`: each on its own line over its bar, the full width of the chart theirs — the\nbands take twice their room, by the same stretch, and where the canvas cannot hold that the\nnames stand beside. `auto`: above only where, beside, a name would be cut or wrapped. One bar\nto a band only: grouped bars and small multiples keep their names beside.",
+          "doc": "Where the names of horizontal bars stand. `beside` (the default): down the y axis, left of the\nbars. `above`: each on its own line over its bar, the full width of the chart theirs — each\nband takes a name's line more, and where the canvas cannot hold that the names stand\nbeside. `auto`: above only where, beside, a name would be cut or wrapped. One bar\nto a band only: grouped bars and small multiples keep their names beside.",
           "name": "rowNames",
           "optional": true,
           "type": {
@@ -14831,6 +15564,19 @@
               "beside",
               "above",
               "auto"
+            ]
+          }
+        },
+        {
+          "doc": "How a horizontal time axis names the larger period its ticks fall in — the month over days,\nthe year over months, the date over hours. `inline`: in the row, on the opening tick and at\neach boundary (\"Nov 21, 2026 · 23 · 25\", \"2025 · Apr · Jul\"). `stacked`: on a second row\nunder the tick labels, at the start and at each change (\"21 22 23\" over \"Nov 2026\"), the plot\ngiving up a line for it. `auto` (the default): inline, stacked only where the inline labels\nwould run into a neighbouring panel's. Year axes and turned labels keep one row.",
+          "name": "timeContext",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "auto",
+              "inline",
+              "stacked"
             ]
           }
         },
@@ -15008,6 +15754,18 @@
           }
         },
         {
+          "doc": "The edge a row of keys above or below the plot starts from, under a title anchored at the start:\n`content`, the drawing's (over the y labels, flush with the headline); or `plot`, the plot's.\nUnset, the title block's own frame (`layout.titleBlock.frame`).",
+          "name": "frame",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "content",
+              "plot"
+            ]
+          }
+        },
+        {
           "doc": "The air around keys, in em of their labels — so it keeps its proportion to the type — and\neased smoothly with the plot's size (0.7 on a small tile to 1.3 on a large chart).\n`title`: the title block to keys standing under it; `stack`: between keys one above another;\n`row`: between keys side by side, and keys one above another beside the plot; `plot`: a key to\nthe plot. Unset: the header grouped by its gaps — 0.6 em for `stack`, an em for `title`, 2.25 em\nfor `row`; an em for `plot`, by `layout.density`.",
           "name": "gaps",
           "optional": true,
@@ -15061,6 +15819,7 @@
           }
         },
         {
+          "doc": "The placements the house allows, best first. A key stands at another edge only where none of\nthese holds it (a row or two above or below, a column the house asked for), and the plan says\nso on `legend.placement`.",
           "name": "placement",
           "optional": true,
           "type": {
@@ -15107,17 +15866,54 @@
           }
         },
         {
-          "doc": "The symbol beside each name in a key to categories: `auto` (default) takes it from the mark —\na square for bars, a stroke for lines, the dot's own shape for points; `square`, `circle` or\n`line` (a short stroke) draw that symbol for every mark, except that a square or circle is\na filled chip and a line series keeps its stroke. A key whose entries are shapes (a\nshape channel) or sizes keeps its own symbols. Vega-Lite only.",
+          "doc": "The symbol beside each name in a key to categories: `auto` (default) takes it from the mark —\na square for bars, a stroke for lines, the dot's own shape for points; `square`,\n`roundedSquare`, `circle` or `line` (a short stroke) draw that symbol for every mark, except\nthat a chip is filled and a line series keeps its stroke. Or a symbol per mark family —\n`{ line, area, bar, point, arc }`, each a symbol or `auto` — which holds for line series too:\n`{ line: 'square' }` keys lines with filled chips. A key whose entries are shapes (a shape\nchannel) or sizes keeps its own symbols. Vega-Lite only.",
           "name": "swatch",
           "optional": true,
           "type": {
-            "kind": "literalUnion",
-            "values": [
-              "auto",
-              "square",
-              "circle",
-              "line"
+            "kind": "union",
+            "members": [
+              {
+                "kind": "literal",
+                "value": "auto"
+              },
+              {
+                "kind": "literalUnion",
+                "values": [
+                  "square",
+                  "roundedSquare",
+                  "circle",
+                  "line"
+                ]
+              },
+              {
+                "keys": [
+                  "line",
+                  "area",
+                  "bar",
+                  "point",
+                  "arc"
+                ],
+                "kind": "record",
+                "value": {
+                  "kind": "literalUnion",
+                  "values": [
+                    "auto",
+                    "square",
+                    "roundedSquare",
+                    "circle",
+                    "line"
+                  ]
+                }
+              }
             ]
+          }
+        },
+        {
+          "doc": "The swatch's size in px: a chip's side or a circle's diameter. Unset, the renderer's.",
+          "name": "swatchSize",
+          "optional": true,
+          "type": {
+            "kind": "number"
           }
         },
         {
@@ -15544,8 +16340,17 @@
                   "kind": "literalUnion",
                   "values": [
                     "solid",
-                    "hollow"
+                    "hollow",
+                    "tint"
                   ]
+                }
+              },
+              {
+                "doc": "The share of the series ink a `tint` dot's fill takes, 0–1 (default 0.3).",
+                "name": "fillOpacity",
+                "optional": true,
+                "type": {
+                  "kind": "number"
                 }
               },
               {
@@ -15644,6 +16449,18 @@
                 "optional": true,
                 "type": {
                   "kind": "number"
+                }
+              },
+              {
+                "doc": "How a line's vertex dots are filled; unset, as `fill` says (a tint drawn solid).",
+                "name": "vertexFill",
+                "optional": true,
+                "type": {
+                  "kind": "literalUnion",
+                  "values": [
+                    "solid",
+                    "hollow"
+                  ]
                 }
               }
             ]
@@ -15807,6 +16624,19 @@
                   ]
                 }
               }
+            ]
+          }
+        },
+        {
+          "doc": "The order stacked bars and areas stack their series in, the key listing them the same way; see {@link StackOrder}.",
+          "name": "stackOrder",
+          "optional": true,
+          "type": {
+            "kind": "literalUnion",
+            "values": [
+              "firstAtBase",
+              "firstOnTop",
+              "largestAtBase"
             ]
           }
         },
@@ -16585,6 +17415,15 @@
                 }
               },
               {
+                "doc": "Axis line/ticks for both axes on a two-measure plot (scatter, bubble, regression —\nwhere both axes carry measures read alike). Draws an L-frame without adding spines to\nbars/lines, and yields to `baseline` when an axis crosses zero so no double line appears.",
+                "name": "crossMeasure",
+                "optional": true,
+                "type": {
+                  "kind": "ref",
+                  "name": "AxisRole"
+                }
+              },
+              {
                 "doc": "What the axis lines are where the value scale floats — does not start at zero, as a line\nor scatter at 45–90 does. `omit`: the line along the floor is a base, and a base there\nwould claim a zero the chart does not have, so it is not drawn; the value grid marks the\nfloor where a tick stands, and the line's ticks go with it. `keep`: the lines frame the\nwindow, wherever it starts. `rangeFrame`: the lines span only the data, set off from the\nplot (Tufte's range frame), so the frame stays and says where the data runs. Unset, a\nhouse that rules its value axis keeps the frame; one that grids its values instead omits\nthe line. Bars and areas start at zero, so a floor under them is always a base.\n`rangeFrame` is drawn by Vega-Lite only.",
                 "name": "floating",
                 "optional": true,
@@ -16817,6 +17656,96 @@
               {
                 "doc": "The grid across the axis the chart is indexed by; styled on its own, as `measure`.",
                 "name": "category",
+                "optional": true,
+                "type": {
+                  "kind": "union",
+                  "members": [
+                    {
+                      "kind": "literalUnion",
+                      "values": [
+                        "omit",
+                        "hairline",
+                        "quiet",
+                        "full",
+                        "emphasised"
+                      ]
+                    },
+                    {
+                      "kind": "object",
+                      "props": [
+                        {
+                          "doc": "This rule's own ink, in place of the role's (`ink.structure.grid`, `.zero`, `.axis`); the presence still tones it.",
+                          "name": "color",
+                          "optional": true,
+                          "type": {
+                            "kind": "string"
+                          }
+                        },
+                        {
+                          "doc": "The dash rhythm in px, `[dash, gap]`; overrides `style`'s default.",
+                          "name": "dash",
+                          "optional": true,
+                          "type": {
+                            "element": {
+                              "kind": "number"
+                            },
+                            "kind": "array"
+                          }
+                        },
+                        {
+                          "doc": "A grid only: drawn over the marks (`front`) or under them; unset takes `grid.layer`. Vega-Lite only.",
+                          "name": "layer",
+                          "optional": true,
+                          "type": {
+                            "kind": "literalUnion",
+                            "values": [
+                              "behind",
+                              "front"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "presence",
+                          "optional": true,
+                          "type": {
+                            "kind": "literalUnion",
+                            "values": [
+                              "omit",
+                              "hairline",
+                              "quiet",
+                              "full",
+                              "emphasised"
+                            ]
+                          }
+                        },
+                        {
+                          "name": "style",
+                          "optional": true,
+                          "type": {
+                            "kind": "literalUnion",
+                            "values": [
+                              "solid",
+                              "dashed",
+                              "dotted"
+                            ]
+                          }
+                        },
+                        {
+                          "doc": "Stroke width in px before the presence scales it (`emphasised` is 1.5×).",
+                          "name": "weight",
+                          "optional": true,
+                          "type": {
+                            "kind": "number"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "doc": "The grid across the second measure on a two-measure plot (scatter, bubble, regression —\nwhere both axes carry measures read alike, with no category axis). Unset falls back to\n`category`, so houses that rule only horizontally keep horizontal-only grids.",
+                "name": "crossMeasure",
                 "optional": true,
                 "type": {
                   "kind": "union",
@@ -17615,8 +18544,8 @@
     }
   },
   "upstream": {
-    "integrity": "sha512-izhATllY0b9sEPDzobovFQtFlAMK3iBboEzjC4sq/g1gRblfRjCfI1xEny2Ny0rIWgOV8b+69AM/aS+x5aGHSg==",
+    "integrity": "sha512-VSAcJArzQQ0ZVkMV74A1sEfeiNUC9oV+3Fhjit8cQWaGAk0ecqSlq9uAep48aZg5zrwtPqLtFLteE27HXOSbBg==",
     "package": "flint-chart",
-    "version": "1.1.1"
+    "version": "1.2.1"
   }
 }

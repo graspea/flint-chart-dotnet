@@ -46,5 +46,29 @@
     "lastSeenIn": "0.5.1",
     "path": "catalog.chartTypes[Map].backends.vegalite.properties[logScale_y]",
     "retiredIn": "1.0.0"
+  },
+  {
+    "lastSeenIn": "1.1.1",
+    "path": "types.AssembleOptions.props[rowNamesAbove].type.props[scale]",
+    "retiredIn": "1.2.1",
+    "was": {
+      "name": "scale",
+      "optional": false,
+      "type": {
+        "kind": "number"
+      }
+    }
+  },
+  {
+    "lastSeenIn": "1.1.1",
+    "path": "types.ThemeCompileDefaults.props[rowNamesAbove].type.props[scale]",
+    "retiredIn": "1.2.1",
+    "was": {
+      "name": "scale",
+      "optional": false,
+      "type": {
+        "kind": "number"
+      }
+    }
   }
 ]

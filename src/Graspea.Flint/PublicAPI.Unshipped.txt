@@ -1,7 +1,109 @@
 #nullable enable
+*REMOVED*const Graspea.Flint.FlintUpstream.Version = "1.1.1" -> string!
+Graspea.Flint.AnnotateReferenceOp
+Graspea.Flint.AnnotateReferenceOp.AnnotateReferenceOp() -> void
+Graspea.Flint.AnnotateReferenceOp.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AnnotateReferenceOp.Extensions.set -> void
+Graspea.Flint.AnnotateReferenceOp.Name.get -> string?
+Graspea.Flint.AnnotateReferenceOp.Name.set -> void
+Graspea.Flint.AnnotateReferenceOp.Value.get -> Graspea.Flint.ReferenceAnnotationSpec?
+Graspea.Flint.AnnotateReferenceOp.Value.set -> void
+Graspea.Flint.AssembleOptions.BoxAspect.get -> double?
+Graspea.Flint.AssembleOptions.BoxAspect.set -> void
+Graspea.Flint.AssembleOptions.EqualAxes.get -> bool?
+Graspea.Flint.AssembleOptions.EqualAxes.set -> void
+Graspea.Flint.AssembleOptions.LayoutSearch.get -> string?
+Graspea.Flint.AssembleOptions.LayoutSearch.set -> void
+Graspea.Flint.AssembleOptions.LayoutSearchTry.get -> string?
+Graspea.Flint.AssembleOptions.LayoutSearchTry.set -> void
+Graspea.Flint.AssembleOptions.Locale.get -> string?
+Graspea.Flint.AssembleOptions.Locale.set -> void
+Graspea.Flint.AssembleOptions.PlotAspect.get -> Graspea.Flint.AssembleOptionsPlotAspect?
+Graspea.Flint.AssembleOptions.PlotAspect.set -> void
+Graspea.Flint.AssembleOptions.ReferenceLabels.get -> Graspea.Flint.AssembleOptionsReferenceLabels![]?
+Graspea.Flint.AssembleOptions.ReferenceLabels.set -> void
+Graspea.Flint.AssembleOptions.ShapeHold.get -> Graspea.Flint.AssembleOptionsShapeHold?
+Graspea.Flint.AssembleOptions.ShapeHold.set -> void
+Graspea.Flint.AssembleOptions.ShortenValueLabels.get -> bool?
+Graspea.Flint.AssembleOptions.ShortenValueLabels.set -> void
+Graspea.Flint.AssembleOptionsPlotAspect
+Graspea.Flint.AssembleOptionsPlotAspect.AssembleOptionsPlotAspect() -> void
+Graspea.Flint.AssembleOptionsPlotAspect.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AssembleOptionsPlotAspect.Extensions.set -> void
+Graspea.Flint.AssembleOptionsPlotAspect.Max.get -> double?
+Graspea.Flint.AssembleOptionsPlotAspect.Max.set -> void
+Graspea.Flint.AssembleOptionsPlotAspect.Min.get -> double?
+Graspea.Flint.AssembleOptionsPlotAspect.Min.set -> void
+Graspea.Flint.AssembleOptionsReferenceLabels
+Graspea.Flint.AssembleOptionsReferenceLabels.AssembleOptionsReferenceLabels() -> void
+Graspea.Flint.AssembleOptionsReferenceLabels.Axis.get -> string?
+Graspea.Flint.AssembleOptionsReferenceLabels.Axis.set -> void
+Graspea.Flint.AssembleOptionsReferenceLabels.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AssembleOptionsReferenceLabels.Extensions.set -> void
+Graspea.Flint.AssembleOptionsReferenceLabels.Text.get -> string?
+Graspea.Flint.AssembleOptionsReferenceLabels.Text.set -> void
+Graspea.Flint.AssembleOptionsRowNamesAbove.RetainedScale.get -> double?
+Graspea.Flint.AssembleOptionsRowNamesAbove.RetainedScale.set -> void
+Graspea.Flint.AssembleOptionsRowNamesAbove.Room.get -> double?
+Graspea.Flint.AssembleOptionsRowNamesAbove.Room.set -> void
+Graspea.Flint.AssembleOptionsShapeHold
+Graspea.Flint.AssembleOptionsShapeHold.AssembleOptionsShapeHold() -> void
+Graspea.Flint.AssembleOptionsShapeHold.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AssembleOptionsShapeHold.Extensions.set -> void
+Graspea.Flint.AssembleOptionsShapeHold.Hi.get -> double?
+Graspea.Flint.AssembleOptionsShapeHold.Hi.set -> void
+Graspea.Flint.AssembleOptionsShapeHold.Lo.get -> double?
+Graspea.Flint.AssembleOptionsShapeHold.Lo.set -> void
+Graspea.Flint.AssembleOptionsShapeHold.XStep.get -> double?
+Graspea.Flint.AssembleOptionsShapeHold.XStep.set -> void
+Graspea.Flint.AssembleOptionsShapeHold.YStep.get -> double?
+Graspea.Flint.AssembleOptionsShapeHold.YStep.set -> void
+Graspea.Flint.BoxplotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.BoxplotBuilder<TRow>!
+Graspea.Flint.BoxplotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.BoxplotBuilder<TRow>!
+Graspea.Flint.BumpChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.BumpChartBuilder<TRow>!
+Graspea.Flint.BumpChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.BumpChartBuilder<TRow>!
+Graspea.Flint.CandlestickChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.CandlestickChartBuilder<TRow>!
+Graspea.Flint.CandlestickChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.CandlestickChartBuilder<TRow>!
+Graspea.Flint.CanvasTreatment.Columns.get -> double?
+Graspea.Flint.CanvasTreatment.Columns.set -> void
 Graspea.Flint.ColorBins
 Graspea.Flint.ColorBins.Count.get -> double?
 Graspea.Flint.ColorBins.Keyword.get -> string?
+Graspea.Flint.ConnectedScatterPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.ConnectedScatterPlotBuilder<TRow>!
+Graspea.Flint.ConnectedScatterPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.ConnectedScatterPlotBuilder<TRow>!
+Graspea.Flint.EcdfPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.EcdfPlotBuilder<TRow>!
+Graspea.Flint.EcdfPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.EcdfPlotBuilder<TRow>!
+Graspea.Flint.GanttChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.GanttChartBuilder<TRow>!
+Graspea.Flint.GanttChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.GanttChartBuilder<TRow>!
+Graspea.Flint.LineChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.LineChartBuilder<TRow>!
+Graspea.Flint.LineChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.LineChartBuilder<TRow>!
+Graspea.Flint.MapBuilder<TRow>.OpacityValue(double value) -> Graspea.Flint.MapBuilder<TRow>!
+Graspea.Flint.MarginalPlotBuilder<TRow>.EqualAxes(bool value) -> Graspea.Flint.MarginalPlotBuilder<TRow>!
+Graspea.Flint.MarginalPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.MarginalPlotBuilder<TRow>!
+Graspea.Flint.MarginalPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.MarginalPlotBuilder<TRow>!
+Graspea.Flint.RadarChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.RadarChartBuilder<TRow>!
+Graspea.Flint.RadarChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.RadarChartBuilder<TRow>!
+Graspea.Flint.RangedDotPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.RangedDotPlotBuilder<TRow>!
+Graspea.Flint.RangedDotPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.RangedDotPlotBuilder<TRow>!
+Graspea.Flint.ReferenceAnnotationSpec
+Graspea.Flint.ReferenceAnnotationSpec.Color.get -> string?
+Graspea.Flint.ReferenceAnnotationSpec.Color.set -> void
+Graspea.Flint.ReferenceAnnotationSpec.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.ReferenceAnnotationSpec.Extensions.set -> void
+Graspea.Flint.ReferenceAnnotationSpec.ReferenceAnnotationSpec() -> void
+Graspea.Flint.ReferenceAnnotationSpec.Style.get -> string?
+Graspea.Flint.ReferenceAnnotationSpec.Style.set -> void
+Graspea.Flint.ReferenceAnnotationSpec.Text.get -> string?
+Graspea.Flint.ReferenceAnnotationSpec.Text.set -> void
+Graspea.Flint.ReferenceAnnotationSpec.X.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.ReferenceAnnotationSpec.X.set -> void
+Graspea.Flint.ReferenceAnnotationSpec.Y.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.ReferenceAnnotationSpec.Y.set -> void
+Graspea.Flint.RegressionBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.RegressionBuilder<TRow>!
+Graspea.Flint.RegressionBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.RegressionBuilder<TRow>!
+Graspea.Flint.ScatterPlotBuilder<TRow>.EqualAxes(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
+Graspea.Flint.ScatterPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
+Graspea.Flint.ScatterPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
 Graspea.Flint.Serialization.AxisEndsConverter
 Graspea.Flint.Serialization.AxisEndsConverter.AxisEndsConverter() -> void
 Graspea.Flint.Serialization.ColorBinsConverter
@@ -12,6 +114,13 @@ Graspea.Flint.Serialization.TickDensityConverter
 Graspea.Flint.Serialization.TickDensityConverter.TickDensityConverter() -> void
 Graspea.Flint.Serialization.UnitPlacementConverter
 Graspea.Flint.Serialization.UnitPlacementConverter.UnitPlacementConverter() -> void
+Graspea.Flint.SlopeChartBuilder<TRow>.ShowPoints(bool value) -> Graspea.Flint.SlopeChartBuilder<TRow>!
+Graspea.Flint.SlopeChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.SlopeChartBuilder<TRow>!
+Graspea.Flint.SlopeChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.SlopeChartBuilder<TRow>!
+Graspea.Flint.SparklineBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.SparklineBuilder<TRow>!
+Graspea.Flint.SparklineBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.SparklineBuilder<TRow>!
+Graspea.Flint.StripPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.StripPlotBuilder<TRow>!
+Graspea.Flint.StripPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.StripPlotBuilder<TRow>!
 Graspea.Flint.Theming.AxisEnds
 Graspea.Flint.Theming.AxisEnds.AxisEnds() -> void
 Graspea.Flint.Theming.AxisEnds.Bars.get -> string?
@@ -21,6 +130,24 @@ Graspea.Flint.Theming.AxisEnds.Extensions.set -> void
 Graspea.Flint.Theming.AxisEnds.Keyword.get -> string?
 Graspea.Flint.Theming.AxisEnds.Lines.get -> string?
 Graspea.Flint.Theming.AxisEnds.Lines.init -> void
+Graspea.Flint.Theming.AxisRole.Ends.get -> Graspea.Flint.Theming.AxisEnds?
+Graspea.Flint.Theming.AxisRole.Ends.set -> void
+Graspea.Flint.Theming.AxisRole.Guides.get -> Graspea.Flint.Theming.AxisRoleGuides?
+Graspea.Flint.Theming.AxisRole.Guides.set -> void
+Graspea.Flint.Theming.AxisRole.Restep.get -> string?
+Graspea.Flint.Theming.AxisRole.Restep.set -> void
+Graspea.Flint.Theming.AxisRole.Steps.get -> string?
+Graspea.Flint.Theming.AxisRole.Steps.set -> void
+Graspea.Flint.Theming.AxisRole.TickDensityValue.get -> Graspea.Flint.Theming.TickDensity?
+Graspea.Flint.Theming.AxisRole.TickDensityValue.set -> void
+Graspea.Flint.Theming.AxisRoleGuides
+Graspea.Flint.Theming.AxisRoleGuides.AxisRoleGuides() -> void
+Graspea.Flint.Theming.AxisRoleGuides.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.AxisRoleGuides.Extensions.set -> void
+Graspea.Flint.Theming.AxisRoleGuides.Max.get -> double?
+Graspea.Flint.Theming.AxisRoleGuides.Max.set -> void
+Graspea.Flint.Theming.AxisRoleGuides.Min.get -> double?
+Graspea.Flint.Theming.AxisRoleGuides.Min.set -> void
 Graspea.Flint.Theming.LegendSwatchSpec
 Graspea.Flint.Theming.LegendSwatchSpec.Arc.get -> string?
 Graspea.Flint.Theming.LegendSwatchSpec.Arc.init -> void
@@ -36,6 +163,78 @@ Graspea.Flint.Theming.LegendSwatchSpec.Line.init -> void
 Graspea.Flint.Theming.LegendSwatchSpec.Point.get -> string?
 Graspea.Flint.Theming.LegendSwatchSpec.Point.init -> void
 Graspea.Flint.Theming.LegendSwatchSpec.Symbol.get -> string?
+Graspea.Flint.Theming.PointGeometry.FillOpacity.get -> double?
+Graspea.Flint.Theming.PointGeometry.FillOpacity.set -> void
+Graspea.Flint.Theming.PointGeometry.VertexFill.get -> string?
+Graspea.Flint.Theming.PointGeometry.VertexFill.set -> void
+Graspea.Flint.Theming.ThemeAnnotation.UnitPlacement.get -> string?
+Graspea.Flint.Theming.ThemeAnnotation.UnitPlacement.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.BoxAspect.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaults.BoxAspect.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.EqualAxes.get -> bool?
+Graspea.Flint.Theming.ThemeCompileDefaults.EqualAxes.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.LayoutSearch.get -> string?
+Graspea.Flint.Theming.ThemeCompileDefaults.LayoutSearch.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.LayoutSearchTry.get -> string?
+Graspea.Flint.Theming.ThemeCompileDefaults.LayoutSearchTry.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.PlotAspect.get -> Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect?
+Graspea.Flint.Theming.ThemeCompileDefaults.PlotAspect.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.ReferenceLabels.get -> Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels![]?
+Graspea.Flint.Theming.ThemeCompileDefaults.ReferenceLabels.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.ShapeHold.get -> Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold?
+Graspea.Flint.Theming.ThemeCompileDefaults.ShapeHold.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.ShortenValueLabels.get -> bool?
+Graspea.Flint.Theming.ThemeCompileDefaults.ShortenValueLabels.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Extensions.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Max.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Max.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Min.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.Min.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect.ThemeCompileDefaultsPlotAspect() -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Axis.get -> string?
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Axis.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Extensions.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Text.get -> string?
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.Text.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsReferenceLabels.ThemeCompileDefaultsReferenceLabels() -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsRowNamesAbove.RetainedScale.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsRowNamesAbove.RetainedScale.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsRowNamesAbove.Room.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsRowNamesAbove.Room.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Extensions.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Hi.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Hi.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Lo.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.Lo.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.ThemeCompileDefaultsShapeHold() -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.XStep.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.XStep.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.YStep.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold.YStep.set -> void
+Graspea.Flint.Theming.ThemeLabels.TimeContext.get -> string?
+Graspea.Flint.Theming.ThemeLabels.TimeContext.set -> void
+Graspea.Flint.Theming.ThemeLegend.Frame.get -> string?
+Graspea.Flint.Theming.ThemeLegend.Frame.set -> void
+Graspea.Flint.Theming.ThemeLegend.SwatchSize.get -> double?
+Graspea.Flint.Theming.ThemeLegend.SwatchSize.set -> void
+Graspea.Flint.Theming.ThemeLegend.SwatchValue.get -> Graspea.Flint.Theming.LegendSwatchSpec?
+Graspea.Flint.Theming.ThemeLegend.SwatchValue.set -> void
+Graspea.Flint.Theming.ThemeMarks.StackOrder.get -> string?
+Graspea.Flint.Theming.ThemeMarks.StackOrder.set -> void
+Graspea.Flint.Theming.ThemeMarksPoint.FillOpacity.get -> double?
+Graspea.Flint.Theming.ThemeMarksPoint.FillOpacity.set -> void
+Graspea.Flint.Theming.ThemeMarksPoint.VertexFill.get -> string?
+Graspea.Flint.Theming.ThemeMarksPoint.VertexFill.set -> void
+Graspea.Flint.Theming.ThemeStructureAxis.CrossMeasure.get -> Graspea.Flint.Theming.AxisRole?
+Graspea.Flint.Theming.ThemeStructureAxis.CrossMeasure.set -> void
+Graspea.Flint.Theming.ThemeStructureGrid.CrossMeasure.get -> Graspea.Flint.Theming.RuleSpec?
+Graspea.Flint.Theming.ThemeStructureGrid.CrossMeasure.set -> void
 Graspea.Flint.Theming.TickDensity
 Graspea.Flint.Theming.TickDensity.Keyword.get -> string?
 Graspea.Flint.Theming.TickDensity.Number.get -> double?
@@ -44,6 +243,8 @@ Graspea.Flint.UnitPlacement.Equals(Graspea.Flint.UnitPlacement other) -> bool
 Graspea.Flint.UnitPlacement.Name.get -> string!
 Graspea.Flint.UnitPlacement.UnitPlacement() -> void
 Graspea.Flint.UnitPlacement.UnitPlacement(string! name) -> void
+const Graspea.Flint.FlintUpstream.Version = "1.2.1" -> string!
+override Graspea.Flint.AnnotateReferenceOp.Op.get -> string!
 override Graspea.Flint.Serialization.AxisEndsConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.Theming.AxisEnds!
 override Graspea.Flint.Serialization.AxisEndsConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.Theming.AxisEnds! value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.Serialization.ColorBinsConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.ColorBins!
@@ -64,4 +265,8 @@ static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming
 static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming.TickDensity?(string? keyword) -> Graspea.Flint.Theming.TickDensity?
 static Graspea.Flint.UnitPlacement.operator !=(Graspea.Flint.UnitPlacement left, Graspea.Flint.UnitPlacement right) -> bool
 static Graspea.Flint.UnitPlacement.operator ==(Graspea.Flint.UnitPlacement left, Graspea.Flint.UnitPlacement right) -> bool
+static readonly Graspea.Flint.SemanticType.IndexNumber -> Graspea.Flint.SemanticType
+static readonly Graspea.Flint.UnitPlacement.None -> Graspea.Flint.UnitPlacement
+static readonly Graspea.Flint.UnitPlacement.Ticks -> Graspea.Flint.UnitPlacement
+static readonly Graspea.Flint.UnitPlacement.Title -> Graspea.Flint.UnitPlacement
 ~override Graspea.Flint.UnitPlacement.Equals(object obj) -> bool

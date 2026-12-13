@@ -835,6 +835,16 @@
                 }
               ],
               "type": "discrete"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -1031,6 +1041,16 @@
               "key": "logScale_y",
               "label": "Log Y",
               "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -1173,6 +1193,16 @@
             {
               "key": "logScale_y",
               "label": "Log Y",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
               "type": "binary"
             }
           ]
@@ -1438,6 +1468,7 @@
               "type": "discrete"
             },
             {
+              "acceptsLabel": "any [longitude, latitude] in degrees",
               "key": "projectionCenter",
               "label": "Center",
               "options": [
@@ -1721,6 +1752,16 @@
             {
               "key": "logScale_y",
               "label": "Log Y",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
               "type": "binary"
             }
           ]
@@ -2148,6 +2189,16 @@
               "key": "showPoints",
               "label": "Points",
               "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -2414,6 +2465,16 @@
               "min": 40,
               "step": 5,
               "type": "continuous"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -3218,6 +3279,16 @@
                 }
               ],
               "type": "discrete"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -3730,6 +3801,14 @@
               "type": "discrete"
             },
             {
+              "key": "opacity",
+              "label": "Opacity",
+              "max": 1,
+              "min": 0.1,
+              "step": 0.1,
+              "type": "continuous"
+            },
+            {
               "key": "projection",
               "label": "Projection",
               "options": [
@@ -3773,6 +3852,7 @@
               "type": "discrete"
             },
             {
+              "acceptsLabel": "any [longitude, latitude] in degrees",
               "key": "projectionCenter",
               "label": "Center",
               "options": [
@@ -3970,6 +4050,11 @@
               "type": "continuous"
             },
             {
+              "key": "equalAxes",
+              "label": "Equal axes (1:1)",
+              "type": "binary"
+            },
+            {
               "key": "includeZero_x",
               "label": "Zero X",
               "type": "binary"
@@ -4050,6 +4135,16 @@
                 }
               ],
               "type": "discrete"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -4619,6 +4714,16 @@
               "min": 0.5,
               "step": 0.5,
               "type": "continuous"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -4782,6 +4887,16 @@
             {
               "key": "logScale_y",
               "label": "Log Y",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
               "type": "binary"
             }
           ]
@@ -4977,6 +5092,16 @@
                 }
               ],
               "type": "discrete"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -5485,6 +5610,11 @@
           ],
           "properties": [
             {
+              "key": "equalAxes",
+              "label": "Equal axes (1:1)",
+              "type": "binary"
+            },
+            {
               "key": "includeZero_x",
               "label": "Zero X",
               "type": "binary"
@@ -5516,6 +5646,16 @@
               "min": 0.1,
               "step": 0.1,
               "type": "continuous"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -5597,6 +5737,11 @@
               "type": "binary"
             },
             {
+              "key": "showPoints",
+              "label": "Points",
+              "type": "binary"
+            },
+            {
               "key": "showSeriesInLabel",
               "label": "Name in label",
               "type": "binary"
@@ -5604,6 +5749,16 @@
             {
               "key": "showText",
               "label": "Values",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
               "type": "binary"
             }
           ]
@@ -5771,6 +5926,16 @@
               "min": 80,
               "step": 10,
               "type": "continuous"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -6125,6 +6290,16 @@
               "min": 10,
               "step": 5,
               "type": "continuous"
+            },
+            {
+              "key": "zeroLine_x",
+              "label": "Zero line X",
+              "type": "binary"
+            },
+            {
+              "key": "zeroLine_y",
+              "label": "Zero line Y",
+              "type": "binary"
             }
           ]
         }
@@ -6697,6 +6872,15 @@
       "t1": "ID",
       "visEncodings": [
         "nominal"
+      ]
+    },
+    {
+      "doc": "A value against a base (100 = the start, or 2015 = 100); not a row index (that is ID)",
+      "name": "IndexNumber",
+      "t0": "Measure",
+      "t1": "GenericMeasure",
+      "visEncodings": [
+        "quantitative"
       ]
     },
     {
