@@ -298,7 +298,7 @@ internal static class SpecShape
             case "Graspea.Flint.ContinuousMarkCrossSection":
                 CrossSection(value, path);
                 return;
-            case "Graspea.Flint.Theming.TypeWeight" or "Graspea.Flint.Theming.ThemeLength":
+            case "Graspea.Flint.Theming.TypeWeight" or "Graspea.Flint.Theming.ThemeLength" or "Graspea.Flint.Theming.TickDensity":
                 Require(value.IsString || value.IsNumber, value, path, $"{path} must be a string or a number.");
                 return;
             case "Graspea.Flint.Theming.LabelOverflow":

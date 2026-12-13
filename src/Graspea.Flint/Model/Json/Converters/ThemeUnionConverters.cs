@@ -24,6 +24,25 @@ public sealed class TypeWeightConverter : JsonConverter<TypeWeight>
         ThemeUnions.WriteStringOrNumber(writer, value.Keyword, value.Number);
 }
 
+/// <summary>Wire form <c>string | number</c> of <see cref="TickDensity"/>. Infrastructure: public only so that a host
+/// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
+public sealed class TickDensityConverter : JsonConverter<TickDensity>
+{
+    /// <inheritdoc/>
+    public override TickDensity Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        reader.TokenType switch
+        {
+            JsonTokenType.String => new TickDensity(reader.GetString(), null),
+            JsonTokenType.Number => new TickDensity(null, reader.GetDouble()),
+            _ => throw new JsonException("A tick density must be a string or a number."),
+        };
+
+    /// <inheritdoc/>
+    public override void Write(Utf8JsonWriter writer, TickDensity value, JsonSerializerOptions options) =>
+        ThemeUnions.WriteStringOrNumber(writer, value.Keyword, value.Number);
+}
+
 /// <summary>Wire form <c>number | string</c> of <see cref="ThemeLength"/>. Infrastructure: public only so that a host
 /// source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]

@@ -115,7 +115,7 @@ internal sealed class ValueWriter
                 return Size(item);
             case "Graspea.Flint.ContinuousMarkCrossSection":
                 return CrossSection(item);
-            case "Graspea.Flint.Theming.TypeWeight" or "Graspea.Flint.Theming.ThemeLength":
+            case "Graspea.Flint.Theming.TypeWeight" or "Graspea.Flint.Theming.ThemeLength" or "Graspea.Flint.Theming.TickDensity":
                 return item.IsString ? CSharpText.StringLiteral(item.Value!) : Number(item);
             case "Graspea.Flint.Theming.LabelOverflow":
                 if (item.IsString)

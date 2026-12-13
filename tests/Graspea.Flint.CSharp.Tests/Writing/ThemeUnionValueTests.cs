@@ -13,6 +13,7 @@ namespace Graspea.Flint.CSharp.Tests.Writing;
 public sealed class ThemeUnionValueTests
 {
     private const string Weight = "Graspea.Flint.Theming.TypeWeight";
+    private const string Density = "Graspea.Flint.Theming.TickDensity";
     private const string Length = "Graspea.Flint.Theming.ThemeLength";
     private const string Overflow = "Graspea.Flint.Theming.LabelOverflow";
     private const string Rule = "Graspea.Flint.Theming.RuleSpec";
@@ -24,6 +25,8 @@ public sealed class ThemeUnionValueTests
     // (string, string[]), RuleSpec and MinorGridSpec (string), and their object initialisers; D:420, D:434-461, D:989-1025
     [TestCase(Weight, "\"bold\"", "\"bold\"")]
     [TestCase(Weight, "700", "700")]
+    [TestCase(Density, "\"dense\"", "\"dense\"")]
+    [TestCase(Density, "40", "40")]
     [TestCase(Length, "12", "12")]
     [TestCase(Length, "\"40%\"", "\"40%\"")]
     [TestCase(Overflow, "\"wrap\"", "\"wrap\"")]
@@ -40,6 +43,7 @@ public sealed class ThemeUnionValueTests
 
     // source: design §12.3 (fidelity rule: a value the type cannot write exactly is left to the caller's fallback)
     [TestCase(Weight, "true")]
+    [TestCase(Density, "{}")]
     [TestCase(Length, "{}")]
     [TestCase(Overflow, "[1]")]
     [TestCase(Rule, "2")]
@@ -116,6 +120,7 @@ public sealed class ThemeUnionValueTests
     {
         (typeof(TypeWeight), Weight, "\"bold\""), (typeof(TypeWeight), Weight, "400"), (typeof(TypeWeight), Weight, "true"),
         (typeof(TypeWeight), Weight, "[]"),
+        (typeof(TickDensity), Density, "\"dense\""), (typeof(TickDensity), Density, "40"), (typeof(TickDensity), Density, "true"),
         (typeof(ThemeLength), Length, "\"8px\""), (typeof(ThemeLength), Length, "8"), (typeof(ThemeLength), Length, "{}"),
         (typeof(LabelOverflow), Overflow, "\"skip\""), (typeof(LabelOverflow), Overflow, "[\"wrap\"]"), (typeof(LabelOverflow), Overflow, "[null]"),
         (typeof(LabelOverflow), Overflow, "3"),

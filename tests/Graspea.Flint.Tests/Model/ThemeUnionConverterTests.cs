@@ -30,6 +30,29 @@ public sealed class ThemeUnionConverterTests
         Assert.That(weight, Is.Null);
     }
 
+    // source: flint-chart 1.2.0 src/core/theme/types.ts (tickDensity?: 'sparse' | 'normal' | 'dense' | number)
+    [Test]
+    public void TickDensity_KeywordAndNumber_RoundTrip()
+    {
+        TickDensity keyword = "dense";
+        TickDensity number = 40;
+        Assert.That(JsonSerializer.Serialize(keyword), Is.EqualTo("\"dense\""));
+        Assert.That(JsonSerializer.Serialize(number), Is.EqualTo("40"));
+        var read = JsonSerializer.Deserialize<TickDensity>("40")!;
+        Assert.That((read.Keyword, read.Number), Is.EqualTo(((string?)null, (double?)40)));
+        Assert.That(JsonSerializer.Deserialize<TickDensity>("\"sparse\"")!.Keyword, Is.EqualTo("sparse"));
+    }
+
+    // source: flint-chart 1.1.1 AxisRole.tickDensity, a string literal union shipped as string? (PublicAPI.Shipped.txt);
+    // a string or a null string still assigns
+    [Test]
+    public void TickDensity_FromNullString_IsNull()
+    {
+        string? none = null;
+        TickDensity? density = none;
+        Assert.That(density, Is.Null);
+    }
+
     // source: D:420 (GapSize = number | `${number}px`) and D:999 (rowLimit?: number | `${number}%`)
     [Test]
     public void ThemeLength_NumberAndText_RoundTrip()
@@ -99,7 +122,7 @@ public sealed class ThemeUnionConverterTests
     {
         object[] values =
         [
-            (TypeWeight)"bold", (TypeWeight)700, (ThemeLength)12, (ThemeLength)"40%", (LabelOverflow)new[] { "wrap" },
+            (TypeWeight)"bold", (TypeWeight)700, (TickDensity)"dense", (TickDensity)40, (ThemeLength)12, (ThemeLength)"40%", (LabelOverflow)new[] { "wrap" },
             new RuleSpec { Presence = "full", Weight = 2 }, new MinorGridSpec { Divisions = 2, On = ["category"] },
         ];
         foreach (var value in values)
@@ -111,6 +134,8 @@ public sealed class ThemeUnionConverterTests
     // source: design §5.1 (a value of another shape is malformed input: JsonException)
     [TestCase(typeof(TypeWeight), "true")]
     [TestCase(typeof(TypeWeight), "{}")]
+    [TestCase(typeof(TickDensity), "true")]
+    [TestCase(typeof(TickDensity), "{}")]
     [TestCase(typeof(ThemeLength), "[1]")]
     [TestCase(typeof(LabelOverflow), "1")]
     [TestCase(typeof(LabelOverflow), "[1]")]

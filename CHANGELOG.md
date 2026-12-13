@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- `Theming.TickDensity`, the `tickDensity` of an axis role from flint-chart 1.2: `sparse`, `normal`, `dense` or a gap in px, assigned as a string or a number, with its converter `Serialization.TickDensityConverter`.
+
 ### Changed
 
 - The package carries a `net10.0` build beside `net8.0` (`lib/net8.0/` and `lib/net10.0/`). The public API and the JSON output are identical on both; .NET 8 consumers are unaffected and keep the same floor (C# 12, `net8.0`).
