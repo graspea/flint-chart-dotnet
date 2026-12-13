@@ -310,7 +310,7 @@ internal static class SpecShape
             case "Graspea.Flint.DivergingNeutral":
                 Require(value.IsNumber || value.Kind == JsonItemKind.False, value, path, $"{path} must be a number or false.");
                 return;
-            case "Graspea.Flint.Theming.RuleSpec" or "Graspea.Flint.Theming.MinorGridSpec" or "Graspea.Flint.Theming.LegendSwatchSpec" or "Graspea.Flint.ChartSource" when value.IsString:
+            case "Graspea.Flint.Theming.RuleSpec" or "Graspea.Flint.Theming.MinorGridSpec" or "Graspea.Flint.Theming.LegendSwatchSpec" or "Graspea.Flint.Theming.AxisEnds" or "Graspea.Flint.ChartSource" when value.IsString:
                 return; // the string form; the object form is checked as a class below
             case "Graspea.Flint.ChartChrome" when value.Kind == JsonItemKind.False:
                 return;

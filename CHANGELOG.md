@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - `Theming.TickDensity`, the `tickDensity` of an axis role from flint-chart 1.2: `sparse`, `normal`, `dense` or a gap in px, assigned as a string or a number, with its converter `Serialization.TickDensityConverter`.
 - `Theming.LegendSwatchSpec`, the `swatch` of a legend from flint-chart 1.2: one symbol for every mark, assigned as a string, or a symbol per mark family (`arc`, `area`, `bar`, `line`, `point`), with its converter `Serialization.LegendSwatchSpecConverter`.
+- `Theming.AxisEnds`, the `ends` of an axis role from flint-chart 1.2: `guide` or `data`, assigned as a string, or per mark kind (`Bars`, `Lines`), with its converter `Serialization.AxisEndsConverter`.
 - `ColorBins`, the `bins` of a colour encoding from flint-chart 1.2: a count of classes or `auto`, assigned as a number or a string, with its converter `Serialization.ColorBinsConverter`.
 
 ### Changed

@@ -190,6 +190,40 @@ public sealed class LegendSwatchSpecConverter : JsonConverter<LegendSwatchSpec>
     }
 }
 
+/// <summary>Wire form <c>keyword | {bars?, lines?}</c> of <see cref="AxisEnds"/>.
+/// Infrastructure: public only so that a host source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
+public sealed class AxisEndsConverter : JsonConverter<AxisEnds>
+{
+    /// <inheritdoc/>
+    public override AxisEnds Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        switch (reader.TokenType)
+        {
+            case JsonTokenType.String:
+                return reader.GetString()!;
+            case JsonTokenType.StartObject:
+                var dto = JsonSerializer.Deserialize(ref reader, FlintJsonContext.Default.AxisEndsDto)!;
+                return new AxisEnds { Bars = dto.Bars, Lines = dto.Lines, Extensions = dto.Extensions };
+            default:
+                throw new JsonException("Axis ends must be a string or an object.");
+        }
+    }
+
+    /// <inheritdoc/>
+    public override void Write(Utf8JsonWriter writer, AxisEnds value, JsonSerializerOptions options)
+    {
+        if (value.Keyword is { } keyword)
+        {
+            writer.WriteStringValue(keyword);
+            return;
+        }
+
+        var dto = new AxisEndsDto { Bars = value.Bars, Lines = value.Lines, Extensions = value.Extensions };
+        JsonSerializer.Serialize(writer, dto, FlintJsonContext.Default.AxisEndsDto);
+    }
+}
+
 /// <summary>Wire form <c>presence | {…rule, divisions?, on?}</c> of <see cref="MinorGridSpec"/>. Infrastructure: public
 /// only so that a host source-generated <see cref="JsonSerializerContext"/> can instantiate it.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]
@@ -291,6 +325,20 @@ internal sealed class LegendSwatchSpecDto
 
     [JsonPropertyName("point")]
     public string? Point { get; set; }
+
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement>? Extensions { get; set; }
+}
+
+/// <summary>The object form of <see cref="AxisEnds"/>; owns the wire names.</summary>
+[JsonNumberHandling(JsonNumberHandling.Strict)]
+internal sealed class AxisEndsDto
+{
+    [JsonPropertyName("bars")]
+    public string? Bars { get; set; }
+
+    [JsonPropertyName("lines")]
+    public string? Lines { get; set; }
 
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extensions { get; set; }

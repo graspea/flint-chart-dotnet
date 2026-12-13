@@ -2,6 +2,8 @@
 Graspea.Flint.ColorBins
 Graspea.Flint.ColorBins.Count.get -> double?
 Graspea.Flint.ColorBins.Keyword.get -> string?
+Graspea.Flint.Serialization.AxisEndsConverter
+Graspea.Flint.Serialization.AxisEndsConverter.AxisEndsConverter() -> void
 Graspea.Flint.Serialization.ColorBinsConverter
 Graspea.Flint.Serialization.ColorBinsConverter.ColorBinsConverter() -> void
 Graspea.Flint.Serialization.LegendSwatchSpecConverter
@@ -10,6 +12,15 @@ Graspea.Flint.Serialization.TickDensityConverter
 Graspea.Flint.Serialization.TickDensityConverter.TickDensityConverter() -> void
 Graspea.Flint.Serialization.UnitPlacementConverter
 Graspea.Flint.Serialization.UnitPlacementConverter.UnitPlacementConverter() -> void
+Graspea.Flint.Theming.AxisEnds
+Graspea.Flint.Theming.AxisEnds.AxisEnds() -> void
+Graspea.Flint.Theming.AxisEnds.Bars.get -> string?
+Graspea.Flint.Theming.AxisEnds.Bars.init -> void
+Graspea.Flint.Theming.AxisEnds.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.AxisEnds.Extensions.set -> void
+Graspea.Flint.Theming.AxisEnds.Keyword.get -> string?
+Graspea.Flint.Theming.AxisEnds.Lines.get -> string?
+Graspea.Flint.Theming.AxisEnds.Lines.init -> void
 Graspea.Flint.Theming.LegendSwatchSpec
 Graspea.Flint.Theming.LegendSwatchSpec.Arc.get -> string?
 Graspea.Flint.Theming.LegendSwatchSpec.Arc.init -> void
@@ -33,6 +44,8 @@ Graspea.Flint.UnitPlacement.Equals(Graspea.Flint.UnitPlacement other) -> bool
 Graspea.Flint.UnitPlacement.Name.get -> string!
 Graspea.Flint.UnitPlacement.UnitPlacement() -> void
 Graspea.Flint.UnitPlacement.UnitPlacement(string! name) -> void
+override Graspea.Flint.Serialization.AxisEndsConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.Theming.AxisEnds!
+override Graspea.Flint.Serialization.AxisEndsConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.Theming.AxisEnds! value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.Serialization.ColorBinsConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.ColorBins!
 override Graspea.Flint.Serialization.ColorBinsConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Graspea.Flint.ColorBins! value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Graspea.Flint.Serialization.LegendSwatchSpecConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Graspea.Flint.Theming.LegendSwatchSpec!
@@ -45,6 +58,7 @@ override Graspea.Flint.UnitPlacement.GetHashCode() -> int
 override Graspea.Flint.UnitPlacement.ToString() -> string!
 static Graspea.Flint.ColorBins.implicit operator Graspea.Flint.ColorBins!(double count) -> Graspea.Flint.ColorBins!
 static Graspea.Flint.ColorBins.implicit operator Graspea.Flint.ColorBins?(string? keyword) -> Graspea.Flint.ColorBins?
+static Graspea.Flint.Theming.AxisEnds.implicit operator Graspea.Flint.Theming.AxisEnds?(string? keyword) -> Graspea.Flint.Theming.AxisEnds?
 static Graspea.Flint.Theming.LegendSwatchSpec.implicit operator Graspea.Flint.Theming.LegendSwatchSpec?(string? symbol) -> Graspea.Flint.Theming.LegendSwatchSpec?
 static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming.TickDensity!(double number) -> Graspea.Flint.Theming.TickDensity!
 static Graspea.Flint.Theming.TickDensity.implicit operator Graspea.Flint.Theming.TickDensity?(string? keyword) -> Graspea.Flint.Theming.TickDensity?

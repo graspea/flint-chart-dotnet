@@ -144,6 +144,7 @@ internal static partial class NameTables
             new("arc", "Arc", "string"), new("area", "Area", "string"), new("bar", "Bar", "string"), new("line", "Line", "string"),
             new("point", "Point", "string"),
         ]),
+        new("Graspea.Flint.Theming.AxisEnds", [new("bars", "Bars", "string"), new("lines", "Lines", "string")]),
         new("Graspea.Flint.ChartChrome", [new("footer", "Footer", "bool"), new("header", "Header", "bool"), new("logos", "Logos", "bool")]),
         new("Graspea.Flint.ChartSource", [new("href", "Href", "string"), new("text", "Text", "string")]),
         new("Graspea.Flint.AssistedTargeting",

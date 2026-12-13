@@ -139,6 +139,29 @@ public sealed class ThemeUnionConverterTests
         Assert.That(JsonSerializer.Serialize(read), Is.EqualTo("""{"bar":"circle","future":true}"""));
     }
 
+    // source: flint-chart 1.2.0 src/core/theme/types.ts (ends?: 'guide' | 'data' | { bars?, lines? })
+    [Test]
+    public void AxisEnds_KeywordAndObject_RoundTrip()
+    {
+        AxisEnds bare = "data";
+        Assert.That(JsonSerializer.Serialize(bare), Is.EqualTo("\"data\""));
+        Assert.That(bare.Keyword, Is.EqualTo("data"));
+        var ends = new AxisEnds { Bars = "guide", Lines = "data" };
+        Assert.That(JsonSerializer.Serialize(ends), Is.EqualTo("""{"bars":"guide","lines":"data"}"""));
+        var read = JsonSerializer.Deserialize<AxisEnds>("""{"bars":"guide","lines":"data"}""")!;
+        Assert.That((read.Keyword, read.Bars, read.Lines), Is.EqualTo(((string?)null, (string?)"guide", (string?)"data")));
+        Assert.That(JsonSerializer.Deserialize<AxisEnds>("\"guide\"")!.Keyword, Is.EqualTo("guide"));
+    }
+
+    // source: design §5.2 (unknown keys round-trip through Extensions and are written last)
+    [Test]
+    public void AxisEnds_UnknownKeys_RoundTripAfterKnownMembers()
+    {
+        var read = JsonSerializer.Deserialize<AxisEnds>("""{"future":true,"lines":"data"}""")!;
+        Assert.That(read.Extensions, Is.Not.Null);
+        Assert.That(JsonSerializer.Serialize(read), Is.EqualTo("""{"lines":"data","future":true}"""));
+    }
+
     // source: design §5.2 (unknown keys round-trip through Extensions and are written last)
     [Test]
     public void RuleSpec_UnknownKeys_RoundTripAfterKnownMembers()
@@ -157,7 +180,7 @@ public sealed class ThemeUnionConverterTests
         object[] values =
         [
             (TypeWeight)"bold", (TypeWeight)700, (TickDensity)"dense", (TickDensity)40, (ThemeLength)12, (ThemeLength)"40%", (LabelOverflow)new[] { "wrap" },
-            new RuleSpec { Presence = "full", Weight = 2 }, (LegendSwatchSpec)"circle", new LegendSwatchSpec { Bar = "square" }, new MinorGridSpec { Divisions = 2, On = ["category"] },
+            new RuleSpec { Presence = "full", Weight = 2 }, (LegendSwatchSpec)"circle", new LegendSwatchSpec { Bar = "square" }, (AxisEnds)"data", new AxisEnds { Lines = "guide" }, new MinorGridSpec { Divisions = 2, On = ["category"] },
         ];
         foreach (var value in values)
         {
@@ -176,6 +199,8 @@ public sealed class ThemeUnionConverterTests
     [TestCase(typeof(RuleSpec), "1")]
     [TestCase(typeof(LegendSwatchSpec), "1")]
     [TestCase(typeof(LegendSwatchSpec), "[]")]
+    [TestCase(typeof(AxisEnds), "[]")]
+    [TestCase(typeof(AxisEnds), "{\"bars\":true}")]
     [TestCase(typeof(MinorGridSpec), "[]")]
     public void Deserialize_OtherShapes_ThrowJsonException(Type type, string json)
     {

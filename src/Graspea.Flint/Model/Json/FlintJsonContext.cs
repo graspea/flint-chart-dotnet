@@ -10,6 +10,7 @@ namespace Graspea.Flint.Serialization;
 /// </summary>
 [JsonSourceGenerationOptions(DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, NumberHandling = JsonNumberHandling.Strict)]
 [JsonSerializable(typeof(AssistedTargetingDto))]
+[JsonSerializable(typeof(AxisEndsDto))]
 [JsonSerializable(typeof(ChartAssemblyInput))]
 [JsonSerializable(typeof(ChartChromeDto))]
 [JsonSerializable(typeof(ChartDataDto))]
