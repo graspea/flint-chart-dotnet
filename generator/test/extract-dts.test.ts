@@ -1,6 +1,6 @@
 import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extractTypes } from '../src/extract/dts.ts';
@@ -21,6 +21,17 @@ describe('extract/dts', () => {
   const props = (name: string): IrProp[] => propsOf(types, name);
   const committedNames = (name: string) => propsOf(committed, name).map((p) => `${p.name}${p.optional ? '?' : ''}`);
   const prop = (name: string, member: string): IrProp => props(name).find((p) => p.name === member)!;
+
+  // The AssembleOptions keys the installed d.ts leaves out of ThemeCompileDefaults: none on 1.1.1 (`extends
+  // Partial<AssembleOptions>`), `locale` on 1.2 (`extends Partial<Omit<AssembleOptions, 'locale'>>`).
+  const upstreamOmittedFromCompileDefaults = (): string[] => {
+    const dir = join(flintPackageDir(), 'dist');
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.d.ts'))) {
+      const m = /interface ThemeCompileDefaults extends Partial<(?:Omit<AssembleOptions,\s*([^>]+)>|AssembleOptions)>/.exec(readFileSync(join(dir, f), 'utf8'));
+      if (m) return [...(m[1] ?? '').matchAll(/'([^']+)'/g)].map((x) => x[1]);
+    }
+    throw new Error('ThemeCompileDefaults heritage not found in the installed d.ts');
+  };
 
   before(() => {
     types = extractTypes(flintPackageDir());
@@ -100,8 +111,9 @@ describe('extract/dts', () => {
     assert.deepEqual(prop('ThemeSpec', 'compileDefaults').type, { kind: 'ref', name: 'ThemeCompileDefaults' });
     const names = props('ThemeCompileDefaults').map((p) => p.name);
     assert.deepEqual(names, propsOf(committed, 'ThemeCompileDefaults').map((p) => p.name));
-    for (const p of props('AssembleOptions')) assert.ok(names.includes(p.name), p.name);
-    assert.ok(names.length > props('AssembleOptions').length);
+    const omitted = upstreamOmittedFromCompileDefaults();
+    for (const p of props('AssembleOptions')) assert.equal(names.includes(p.name), !omitted.includes(p.name), p.name);
+    assert.ok(names.length > props('AssembleOptions').length - omitted.length);
   });
 
   // source: T:1425-1431 (ThemeVariant.then: Partial<Omit<ThemeSpec, ...>> is a mapped type)
@@ -276,6 +288,20 @@ describe('extract/dts on a synthetic d.ts', () => {
     assert.deepEqual((types.ThemeCompileDefaults as { props: IrProp[] }).props.map((p) => `${p.name}${p.optional ? '?' : ''}`), [
       'baseSize?',
       'continuousMarkCrossSection?',
+    ]);
+  });
+
+  // source: flint-chart 1.2.0 d.ts ThemeCompileDefaults (`extends Partial<Omit<AssembleOptions, 'locale'>>`): the omitted
+  // key is not a member of the flattened object, the others and the own members are
+  it('flattens an interface that extends Partial<Omit<..>> without the omitted key', () => {
+    const types = extractTheme(
+      'compileDefaults?: ThemeCompileDefaults;',
+      'export interface Wide { locale?: string; keep?: number; }',
+      "export interface ThemeCompileDefaults extends Partial<Omit<Wide, 'locale'>> { baseSize?: number; }",
+    );
+    assert.deepEqual((types.ThemeCompileDefaults as { props: IrProp[] }).props.map((p) => `${p.name}${p.optional ? '?' : ''}`), [
+      'baseSize?',
+      'keep?',
     ]);
   });
 
