@@ -33,6 +33,7 @@ internal static class Accepts
         {
             "boundaries" => IsBoundaryFile(value),
             "mapStyle" => IsCustomMapStyle(value),
+            "projectionCenter" => IsLongitudeLatitude(value),
             _ => false,
         };
 
@@ -82,6 +83,15 @@ internal static class Accepts
         value is JsonObject style && style.Count > 0 && style.All(m => m.Key == "base"
             ? IsString(m.Value) && MapStyles.Contains(m.Value!.GetValue<string>(), StringComparer.Ordinal)
             : CustomColors.Contains(m.Key, StringComparer.Ordinal) && IsString(m.Value) && Js.Trim(m.Value!.GetValue<string>()).Length > 0);
+
+    /// <summary>
+    /// The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.0): an array of exactly
+    /// two JSON numbers that are finite (<c>1e400</c> reads as Infinity), the longitude within 180 and the latitude within 90.
+    /// </summary>
+    internal static bool IsLongitudeLatitude(JsonNode? value) =>
+        value is JsonArray { Count: 2 } pair
+        && pair.All(part => Js.Kind(part) == JsonValueKind.Number && double.IsFinite(Js.NumberOf(part!)))
+        && Math.Abs(Js.NumberOf(pair[0]!)) <= 180 && Math.Abs(Js.NumberOf(pair[1]!)) <= 90;
 
     /// <summary><c>isUrl</c> (src/chart-types/boundaries.ts:63): a string that is not blank after <c>trim()</c>.</summary>
     private static bool IsUrl(JsonNode? value, bool present) => present && IsString(value) && Js.Trim(value!.GetValue<string>()).Length > 0;

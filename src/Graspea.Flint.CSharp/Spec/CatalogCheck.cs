@@ -499,11 +499,12 @@ internal sealed class CatalogCheck
     /// <summary>The <c>accepts</c> predicates, as the validator's <c>Accepts.Keeps</c>
     /// (src/Graspea.Flint/Validation/Rules/Accepts.cs): only where the row carries the accepts label, by the predicate
     /// ported for its key.</summary>
-    private static bool AcceptsKeeps(CatalogPropertyRow property, JsonItem value) =>
+    internal static bool AcceptsKeeps(CatalogPropertyRow property, JsonItem value) =>
         property.AcceptsLabel is not null && property.Key switch
         {
             "boundaries" => IsBoundaryFile(value),
             "mapStyle" => IsCustomMapStyle(value),
+            "projectionCenter" => IsLongitudeLatitude(value),
             _ => false,
         };
 
@@ -552,6 +553,14 @@ internal sealed class CatalogCheck
         value.IsObject && value.Members.Count > 0 && value.Members.All(m => m.Key == "base"
             ? m.Value.IsString && Array.IndexOf(MapStyles, m.Value.Value) >= 0
             : Array.IndexOf(CustomColors, m.Key) >= 0 && m.Value.IsString && m.Value.Value!.Trim(JsWhiteSpace).Length > 0);
+
+    /// <summary>The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.0), as the
+    /// validator's <c>Accepts.IsLongitudeLatitude</c>: an array of exactly two JSON numbers that are finite (<c>1e400</c>
+    /// reads as Infinity, and may not parse at all), the longitude within 180 and the latitude within 90.</summary>
+    private static bool IsLongitudeLatitude(JsonItem value) =>
+        value.IsArray && value.Items.Count == 2
+        && value.Items.All(part => part.IsNumber && Number(part.Value!) is { } d && !double.IsNaN(d) && !double.IsInfinity(d))
+        && Math.Abs(Number(value.Items[0].Value!)!.Value) <= 180 && Math.Abs(Number(value.Items[1].Value!)!.Value) <= 90;
 
     /// <summary><c>isUrl</c> (src/chart-types/boundaries.ts:63): a string that is not blank after <c>trim()</c>; null for
     /// an absent member (<c>undefined</c>).</summary>

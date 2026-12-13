@@ -245,6 +245,39 @@ public sealed class CatalogCheckTests
         }
     }
 
+    // source: flint-chart 1.2.0 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
+    // finite numbers, |longitude| <= 180 and |latitude| <= 90); 1.1.1 has no accepts on it, so the predicate is applied to a
+    // hand-built row; the same cases as the validator's ChartValidatorTests.Accepts_ProjectionCenter_KeepsAnyLongitudeLatitudePairInRange
+    [TestCase("[15,0]", true)]
+    [TestCase("[180,-90]", true)]
+    [TestCase("[-180,90]", true)]
+    [TestCase("[15.5,-0.5]", true)]
+    [TestCase("[181,0]", false)]
+    [TestCase("[-181,0]", false)]
+    [TestCase("[0,91]", false)]
+    [TestCase("[0,-90.5]", false)]
+    [TestCase("[0,\"1\"]", false)]
+    [TestCase("[0,0,0]", false)]
+    [TestCase("[0]", false)]
+    [TestCase("[]", false)]
+    [TestCase("[null,0]", false)]
+    [TestCase("[0,true]", false)]
+    [TestCase("[1e400,0]", false)]
+    [TestCase("[0,-1e400]", false)]
+    [TestCase("{\"0\":15,\"1\":0,\"length\":2}", false)]
+    [TestCase("\"15,0\"", false)]
+    [TestCase("15", false)]
+    [TestCase("null", false)]
+    public void AcceptsKeeps_ProjectionCenter_KeepsAnyLongitudeLatitudePairInRange(string value, bool kept)
+    {
+        var withLabel = new CatalogPropertyRow("projectionCenter", CatalogPropertyKind.Discrete, null, null, null, null, "any [longitude, latitude] in degrees");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(CatalogCheck.AcceptsKeeps(withLabel, JsonReader.Parse(value)), Is.EqualTo(kept), value);
+            Assert.That(CatalogCheck.AcceptsKeeps(withLabel with { AcceptsLabel = null }, JsonReader.Parse(value)), Is.False, "a def without a predicate");
+        }
+    }
+
     // source: flint-chart 1.1.1 src/core/normalize-properties.ts:97 (", or <acceptsLabel>" after the options in the
     // invalid-option-value warning) and the acceptsLabel of the Vega-Lite Map boundaries in Catalog.g.cs; the validator's
     // message, as ValidationRun.PropertyChecks writes it

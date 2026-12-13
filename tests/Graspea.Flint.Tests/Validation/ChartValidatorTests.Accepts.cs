@@ -155,4 +155,38 @@ public sealed partial class ChartValidatorTests
             Assert.That(Accepts.Keeps(new PropertyRow("projection", PropertyKind.Discrete, AcceptsLabel: "a projection"), file), Is.False, "a key without a ported predicate");
         }
     }
+
+    // source: flint-chart 1.2.0 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
+    // finite numbers, |longitude| <= 180 and |latitude| <= 90; the label is "any [longitude, latitude] in degrees"); 1.1.1
+    // has no accepts on projectionCenter, so the predicate is applied to a hand-built row and never to the pinned catalog,
+    // where Keeps is false for a row without AcceptsLabel (src/Graspea.Flint/Validation/Rules/Accepts.cs)
+    [TestCase("[15,0]", true)]
+    [TestCase("[180,-90]", true)]
+    [TestCase("[-180,90]", true)]
+    [TestCase("[15.5,-0.5]", true)]
+    [TestCase("[181,0]", false)]
+    [TestCase("[-181,0]", false)]
+    [TestCase("[0,91]", false)]
+    [TestCase("[0,-90.5]", false)]
+    [TestCase("[0,\"1\"]", false)]
+    [TestCase("[0,0,0]", false)]
+    [TestCase("[0]", false)]
+    [TestCase("[]", false)]
+    [TestCase("[null,0]", false)]
+    [TestCase("[0,true]", false)]
+    [TestCase("[1e400,0]", false)]
+    [TestCase("[0,-1e400]", false)]
+    [TestCase("{\"0\":15,\"1\":0,\"length\":2}", false)]
+    [TestCase("\"15,0\"", false)]
+    [TestCase("15", false)]
+    [TestCase("null", false)]
+    public void Accepts_ProjectionCenter_KeepsAnyLongitudeLatitudePairInRange(string json, bool kept)
+    {
+        var row = new PropertyRow("projectionCenter", PropertyKind.Discrete, AcceptsLabel: "any [longitude, latitude] in degrees");
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Accepts.Keeps(row, JsonNode.Parse(json)!), Is.EqualTo(kept), json);
+            Assert.That(Accepts.Keeps(new PropertyRow("projectionCenter", PropertyKind.Discrete), JsonNode.Parse(json)!), Is.False, "a def without a predicate");
+        }
+    }
 }

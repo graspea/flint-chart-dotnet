@@ -123,7 +123,7 @@ The fix is always one reviewed line in `generator/overrides.json`, which is vali
 
 A `unions` entry applies only where the type mapping cannot map the construct; a member the mapping maps (a string-literal union, for example) keeps its mapped type, and the entry then matches nothing.
 
-`pending` lists the IR paths of entries written ahead for a `flint-chart` version that is not pinned yet. It is empty while every entry is used by the pin. Such an entry may match nothing; once the pin has a construct at the path that needs it, it applies like any other entry. So the upstream-sync bot never edits `overrides.json`: the entries for the next version are reviewed on `main` first. Remove a path from `pending` once the pin uses its entry.
+`pending` lists the IR paths of entries written ahead for a `flint-chart` version that is not pinned yet. It lists only the entries the pin does not use (it is empty when the pin uses them all). Such an entry may match nothing; once the pin has a construct at the path that needs it, it applies like any other entry. So the upstream-sync bot never edits `overrides.json`: the entries for the next version are reviewed on `main` first. Remove a path from `pending` once the pin uses its entry.
 
 IR paths:
 - `Type.member.member` for object members;
@@ -322,6 +322,7 @@ These entries were reviewed on `main` while 1.0.1 was pinned. Each path was list
 | `docs["ChartUpdateOp[set-annotation]"]` | | Upstream marks the op deprecated with a `@deprecated` tag on its `op` member. The class's summary does not carry the tag. flint-chart 1.1.0 deprecated `set-annotation`: it still reads it as `annotate-text` and reports a `deprecated_op` warning, and 2.0 removes it. The remark says to write `AnnotateTextOp` |
 | `imageChartsSource["src/image-charts/assemble.ts"]` = [1.0.1 value, `191dafb0cda1684b0cd9120ce7dabc6f9036b15377dec251f09e5018b10bef19`] | | The review of the 1.1.0 file, below. Not in `pending`: an extra reviewed value is accepted on any version |
 | `acceptsSource["boundaries"]`, `acceptsSource["mapStyle"]` | | The files the C# predicates are ported from, below. Both properties have an `accepts` predicate on 1.1.1, so neither is in `pending` |
+| `acceptsSource["projectionCenter"]`, `pending` `acceptsSource[projectionCenter]` | | The file the C# predicate of flint-chart 1.2 is ported from ([Accepting properties of 1.2](#accepting-properties-of-12)). 1.1.1 gives `projectionCenter` no `accepts` predicate, so the entry matches nothing there and `pending` lists it. `acceptsSource["mapStyle"]` also lists the 1.2.0 value of `map-style.ts` |
 
 ### Image-Charts review for 1.1.0
 
@@ -345,6 +346,12 @@ Each predicate reads only its own file, so each key has one fingerprint:
 | `mapStyle` | `src/vegalite/templates/map-style.ts` | `300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557` |
 
 The C# ports, `src/Graspea.Flint/Validation/Rules/Accepts.cs` and its mirror in `src/Graspea.Flint.CSharp/Spec/CatalogCheck.cs`, are read from these files of 1.1.1. The crafted cases in `probe-cases.jsonl` ([fixtures.md](fixtures.md)) record upstream accepting and rejecting such values, and the contract tests check the validator against them and the catalog checks against the validator.
+
+### Accepting properties of 1.2
+
+flint-chart 1.2.0 (1.2.1 ships the same files) adds an `accepts` predicate to `projectionCenter` on the Vega-Lite Map and Choropleth (`src/vegalite/templates/map.ts`). The label is `any [longitude, latitude] in degrees`: a value outside the preset options is kept when it is an array of exactly two finite numbers, the longitude within 180 and the latitude within 90. A string number, `null`, a third member and a number that reads as Infinity (`1e400`) are dropped. The predicate is ported to `Accepts.IsLongitudeLatitude` and mirrored in `CatalogCheck`, which must also compile for `netstandard2.0`, so it avoids `double.IsFinite`. On 1.1.1 the catalog rows of `projectionCenter` carry no `AcceptsLabel`, so `Keeps` is false and nothing changes; the tests apply the predicate to a hand-built row.
+
+The predicate reads `map.ts` alone, so `acceptsSource["projectionCenter"]` records its sha256, `e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5` (1.1.1 has `6d9a7751073e678b54e9472d387ba2499f68f943fe5be39c9e4714039e1f5de0`, without the predicate), and `pending` lists `acceptsSource[projectionCenter]` while the pin does not use it. Any later change to `map.ts` stops a sync until the predicate is reviewed again. The other two files were reviewed against 1.1.1 too: `boundaries.ts` is unchanged, and `map-style.ts` (sha256 `0015465971fea0ecf8052242477f12f960bd08484b04561a8be4af8fb3b8b280`) changed only in how a diverging choropleth field is classed (`SKEWED_CLASSES`, the `skew` option of `stepColorScale`); `MAP_STYLES`, `CUSTOM_COLORS` and `isCustomMapStyle` are as before, so the new value is listed beside the old one for `mapStyle`.
 
 ### Boolean property type (flint-chart 1.2)
 

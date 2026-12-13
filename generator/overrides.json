@@ -301,8 +301,16 @@
       "src/chart-types/boundaries.ts": "fa2f2d9121b9672369b2f89dbc595cf9189505fa2f583309660145f1fa12e3f0"
     },
     "mapStyle": {
-      "src/vegalite/templates/map-style.ts": "300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557"
+      "src/vegalite/templates/map-style.ts": [
+        "300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557",
+        "0015465971fea0ecf8052242477f12f960bd08484b04561a8be4af8fb3b8b280"
+      ]
+    },
+    "projectionCenter": {
+      "src/vegalite/templates/map.ts": "e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5"
     }
   },
-  "pending": []
+  "pending": [
+    "acceptsSource[projectionCenter]"
+  ]
 }
