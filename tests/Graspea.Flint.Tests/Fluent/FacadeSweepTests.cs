@@ -241,7 +241,7 @@ public sealed partial class FacadeSweepTests
                 {
                     var member = Enum.Parse(parameter, MemberName(template, property, option));
                     var written = Build(method.Invoke(builder, [member])!).ChartSpec.ChartProperties![property.Key];
-                    // An array value is written as its label: upstream matches arrays by reference only (normalize-properties.ts).
+                    // An array value is written as its label, the form the registry names (upstream coerces it; an equal array would be kept too).
                     var wire = option.Value is JsonArray ? JsonValue.Create(option.Label) : option.Value;
                     Assert.That(JsonNode.DeepEquals(written, wire), Is.True, $"{template.Name} {property.Key} {member}: {written?.ToJsonString()}");
                 }

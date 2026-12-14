@@ -18,9 +18,9 @@ function jsonExpression(value: WireValue): string {
 }
 
 /**
- * The JSON value a member writes; undefined for `Default` (omit the key). flint-chart accepts an array option only by
- * reference (`o.value === value`), so a parsed array never matches; the label is written instead, which upstream
- * coerces to the option (normalize-properties.ts, `coerced-option-label`).
+ * The JSON value a member writes; undefined for `Default` (omit the key). An array option is written as its label, the form the
+ * registry names, which upstream coerces to the option (normalize-properties.ts, `coerced-option-label`); flint-chart
+ * compares an array option by contents (`sameOptionValue`, :34-38), so an equal array would be kept too.
  */
 export function wireValue(m: FluentEnum['members'][number]): WireValue | undefined {
   return Array.isArray(m.value) ? m.options[0].label : m.value;

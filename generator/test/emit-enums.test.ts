@@ -96,8 +96,8 @@ internal static class LineChartInterpolateValues
 
   // source: design §7.4 (the enum is the union of the option values across backends; Validate(backend) reports
   // invalid_option_value for a member that backend lacks), §7.6 rule 4 (member names from string values or labels;
-  // "default" -> DefaultLiteral) and normalize-properties.ts (an array value is accepted only by reference, so the label
-  // is written, which upstream coerces to the option)
+  // "default" -> DefaultLiteral) and normalize-properties.ts (an array value is written as its label, the form the registry
+  // names, which upstream coerces to the option; an equal array would be kept too)
   it('takes the union across backends and names non-string values from their labels', () => {
     const content = emitEnums(mapIr(), emptyOverrides()).files[0].content;
     assert.equal(

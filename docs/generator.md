@@ -155,7 +155,7 @@ IR paths:
 
 ## Channel count: 26, 27 or 29
 
-All three numbers appear in upstream material. The generator takes the union, derives it at extraction time and never hard-codes it. The counts below are those of flint-chart 1.1.1.
+All three numbers appear in upstream material. The generator takes the union, derives it at extraction time and never hard-codes it. The counts below are those of flint-chart 1.2.1.
 
 | Set | Count | Difference |
 |---|---|---|
@@ -164,7 +164,7 @@ All three numbers appear in upstream material. The generator takes the union, de
 | Constant plus declared channels: **the IR `catalog.channels`** | **29** | the 26 plus `strokeWidth`, `text` and `theta` |
 | ...plus the members of `channelGroups` (`src/core/types.ts:40-46`) | 29 | adds nothing: `text`, the one group member outside the constant, is declared from 1.1.0 |
 
-`Channel` therefore has 29 constants on 1.1.1, including `Theta`, `StrokeWidth` and `Text` (27 on 0.5.1 to 1.0.1, where 25 channels are declared, the IR has 27 and `channelGroups` adds `text` as a 28th that is not emitted). The unit test `GeneratedConstantsTests.Channel_ConstantsEqualTheIrChannelUnion` and the generator test `extract-registry` compare the constants and the union with the committed IR.
+`Channel` therefore has 29 constants on 1.2.1, including `Theta`, `StrokeWidth` and `Text` (27 on 0.5.1 to 1.0.1, where 25 channels are declared, the IR has 27 and `channelGroups` adds `text` as a 28th that is not emitted). The unit test `GeneratedConstantsTests.Channel_ConstantsEqualTheIrChannelUnion` and the generator test `extract-registry` compare the constants and the union with the committed IR.
 
 ## Type mapping of the 0.5.1 d.ts
 
@@ -355,12 +355,12 @@ On 1.1.1 two keys declare `accepts`, both only on the Vega-Lite Map and Chorople
 
 Each predicate reads only its own file, so each key has one fingerprint:
 
-| Key | File | sha256 (1.1.0 = 1.1.1) |
+| Key | File | sha256 (1.1.0 = 1.1.1; 1.2.1 where it differs) |
 |---|---|---|
 | `boundaries` | `src/chart-types/boundaries.ts` | `fa2f2d9121b9672369b2f89dbc595cf9189505fa2f583309660145f1fa12e3f0` |
-| `mapStyle` | `src/vegalite/templates/map-style.ts` | `300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557` |
+| `mapStyle` | `src/vegalite/templates/map-style.ts` | `300132fa949f199326b6016bec90a6afc587862296c978cb6aeaa0209637e557` (1.2.1: `0015465971fea0ecf8052242477f12f960bd08484b04561a8be4af8fb3b8b280`, which adds the diverging-skew classing and leaves `isCustomMapStyle` and `MAP_STYLES` as they were) |
 
-The C# ports, `src/Graspea.Flint/Validation/Rules/Accepts.cs` and its mirror in `src/Graspea.Flint.CSharp/Spec/CatalogCheck.cs`, are read from these files of 1.1.1. The crafted cases in `probe-cases.jsonl` ([fixtures.md](fixtures.md)) record upstream accepting and rejecting such values, and the contract tests check the validator against them and the catalog checks against the validator.
+The C# ports, `src/Graspea.Flint/Validation/Rules/Accepts.cs` and its mirror in `src/Graspea.Flint.CSharp/Spec/CatalogCheck.cs`, are read from these files of 1.2.1. The crafted cases in `probe-cases.jsonl` ([fixtures.md](fixtures.md)) record upstream accepting and rejecting such values, and the contract tests check the validator against them and the catalog checks against the validator.
 
 ### Accepting properties of 1.2
 
@@ -415,7 +415,7 @@ Enum member names (design §7.6 rule 4) come from the raw value when it is a str
 | `MapProjectionCenter.WorldAtlantic`, `.WorldPacific`, `.China`, `.Usa`, `.Europe`, `.Japan`, `.India`, `.Brazil`, `.Australia`, `.Russia`, `.Africa`, `.MiddleEast`, `.SoutheastAsia`, `.SouthAmerica`, `.NorthAmerica`, `.Uk`, `.Germany`, `.France`, `.Korea` | `[lon, lat]` pairs, written as the label | "World (Atlantic) [0, 0]", …, "Korea [128, 36]" |
 | `SunburstChartLabelRotate.Horizontal` | `0` | "Horizontal" |
 
-An array value is written as its label, not as the array: flint-chart accepts an array option only when it is the same object as the registry's (`o.value === value` in `normalize-properties.ts`), which a parsed JSON array never is, so the array would be dropped with `invalid-option-value`. The label is coerced to the option (Info `coerced-option-label`). `test/enum-wire-values.test.ts` sends every emitted member through the installed flint-chart on each backend that offers it.
+An array value is written as its label, not as the array: a label is what the registry lists for the option, and it is coerced to the option (Info `coerced-option-label`). flint-chart compares an array option by contents (`sameOptionValue`, `src/core/normalize-properties.ts:34-38`, used at `:63`), so an equal array would be kept too; the label stays the form the registry names. `test/enum-wire-values.test.ts` sends every emitted member through the installed flint-chart on each backend that offers it.
 
 `GaugeChartShowProgress` and `TreemapBreadcrumb` are enums although their values are `true` and `false`: the IR declares both properties `discrete`, and the kind decides the type (discrete -> enum, binary -> `bool`), so `Gauge(...).ShowProgress(GaugeChartShowProgress.Hide)` sits next to `Line(...).ShowPoints(false)`. The enum keeps what a `bool` would lose: `Default` omits the key, and `Validate(backend)` checks the value against the declared options like every other discrete value. A caller who prefers a boolean writes `Property("showProgress", false)`.
 
@@ -530,7 +530,7 @@ The csharp-names emitter (`src/emit/csharp-names.ts`, design §12.7) writes `src
 for the conversion core of the `flint-cs` tool and the source generator: per chart type its `ChartType` constant, `Chart` entry, facade channel
 methods and property methods (kind `Bool`, `Double`, `Enum` or `Json`; for an enum its type and, per member, the JSON value
 the member writes, which is the label for an array option), the `Channel`, `SemanticType` (with the first `visEncodings`
-entry), `ThemePreset`, `EncodingType`, `Aggregate`, `SortOrder`, `Polarity`, `PercentScale` (empty before flint-chart 1.1.0), `UnitPlacement` (empty before flint-chart 1.2.0) and `SeriesCountAxis` constants, every generated options
+entry), `ThemePreset`, `EncodingType`, `Aggregate`, `SortOrder`, `Polarity`, `PercentScale` (empty before flint-chart 1.1.0), `UnitPlacement` (from flint-chart 1.2; empty before) and `SeriesCountAxis` constants, every generated options
 and theming class with its members (wire name, C# property, declared type, such as `Dictionary<int, string[]>` or `PointInk`),
 every open literal union struct with its literals (`StringUnions`), so the core writes a known literal as its property
 (`PointInk.Series`), any other string as a string, and an integer-keyed map as `new() { [2] = … }`, and every
@@ -567,7 +567,7 @@ Each property records its kind, its discrete option values as compact JSON (`nul
 
 `PercentScale` (`SemanticAnnotation.percentScale`, `'fraction' | 'percent'`, flint-chart 1.1.0+) is generated as `Polarity` is, from its IR member, but the member may be absent from the pinned version: then the constants emitter writes no `Constants/PercentScale.g.cs`, and the hand-written struct (`src/Graspea.Flint/Model/PercentScale.cs`, its `PercentScaleConverter`, the spec-to-C# list `PercentScales` and lookup `NameTables.PercentScale`) has no constants. A `percentScale` member that is not a string-literal union fails generation, as for the other literal structs. The generator owns the struct's constant lines in `PublicAPI` either way, so a version that drops the member removes them ([Removed public API](#removed-public-api)). A struct without constants gets no generated file. The row types and the set/map helpers are hand-written in `src/Graspea.Flint/Model/CatalogTables.cs`.
 
-`UnitPlacement` (`SemanticAnnotation.unitPlacement`, `'title' | 'ticks' | 'none'`, flint-chart 1.2.0+) is generated and hand-written the same way (`src/Graspea.Flint/Model/UnitPlacement.cs`, its `UnitPlacementConverter`, the spec-to-C# list `UnitPlacements` and lookup `NameTables.UnitPlacement`). On 1.1.1 the IR has no such member, so it has no constants; the `SemanticAnnotation` member comes with the sync.
+`UnitPlacement` (`SemanticAnnotation.unitPlacement`, `'title' | 'ticks' | 'none'`, from flint-chart 1.2) is generated and hand-written the same way (`src/Graspea.Flint/Model/UnitPlacement.cs`, its `UnitPlacementConverter`, the spec-to-C# list `UnitPlacements` and lookup `NameTables.UnitPlacement`). On flint-chart 1.1.1 the IR has no such member, so it has no constants; from 1.2 it has the member and the constants.
 
 `supportsFacets` is derived from the template's declared `column`/`row` channels. It is false for all 18 Excel templates and all 10 Image-Charts templates, because both assemblers throw on a bound facet. An Image-Charts template also carries its `IMAGE_CHARTS_TYPE_MAP` entry as `typeMapping`, so that a sync diff shows a change of its chart family.
 
