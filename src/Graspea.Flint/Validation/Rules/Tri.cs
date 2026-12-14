@@ -21,4 +21,8 @@ internal static class Tri
     /// <summary>Quantitative or temporal: the "continuous" of the Excel templates.</summary>
     internal static bool? IsContinuous(FieldType t) =>
         t is FieldType.Unknown or FieldType.TemporalOrOrdinal ? null : t is FieldType.Quantitative or FieldType.Temporal;
+
+    /// <summary>Neither quantitative nor temporal: the x of a native Excel XY chart (src/excel/templates/types.ts:24-28 of flint-chart 1.2.1).</summary>
+    internal static bool? NotContinuous(FieldType t) =>
+        t is FieldType.Unknown or FieldType.TemporalOrOrdinal ? null : t is not (FieldType.Quantitative or FieldType.Temporal);
 }

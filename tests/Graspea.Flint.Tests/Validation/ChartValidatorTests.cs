@@ -760,7 +760,7 @@ public sealed partial class ChartValidatorTests
             i.ChartSpec.ChartType = ChartType.ScatterPlot;
             i.SemanticTypes = new() { ["city"] = SemanticType.Category, ["revenue"] = SemanticType.Amount };
         });
-        Assert.That(Issues(scatter, FlintBackend.Excel, "excel_unsupported").Single().Message, Does.Contain("quantitative x and y"));
+        Assert.That(Issues(scatter, FlintBackend.Excel, "excel_unsupported").Single().Message, Does.Contain("quantitative or temporal x"));
 
         var line = Line(i =>
         {

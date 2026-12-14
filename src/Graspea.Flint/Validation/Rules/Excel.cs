@@ -12,9 +12,9 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// The throw conditions of <c>assembleExcel</c> in the pinned package (design §6 <c>excel_unsupported</c>): faceting,
 /// static series, each template's <c>validate()</c>, the category/measure resolution of the shared path, and the two
 /// throws inside <c>instantiate()</c> (histogram values, radar metrics). Hand-written from src/excel/assemble.ts and
-/// src/excel/templates/*.ts of flint-chart 1.0.0 and pinned to the recorded fixture outcomes. The templates read the rows
-/// after <c>convertTemporalData</c> (src/excel/assemble.ts:202, :217, :226; src/core/resolve-semantics.ts:440-501 of
-/// flint-chart 1.1.1), which writes every value of a temporal key of the first row as a string (a <c>YearMonth</c> 202501 is
+/// src/excel/templates/*.ts of flint-chart 1.0.0 (the XY axes rule of 1.2.1: src/excel/templates/types.ts:24-28) and pinned to the recorded fixture outcomes. The templates read the rows
+/// after <c>convertTemporalData</c> (src/excel/assemble.ts:202, :217, :226; src/core/resolve-semantics.ts:441-502 of
+/// flint-chart 1.2.1), which writes every value of a temporal key of the first row as a string (a <c>YearMonth</c> 202501 is
 /// "2025-01", a timestamp an ISO date-time, null "null"; since flint-chart 1.1.0 an ISO timestamp at midnight is its date
 /// under a calendar grain whatever its zone, and a zoneless one is written with seconds and <c>T</c>): a histogram's values,
 /// the radar metrics, the pyramid groups, the waterfall values and
@@ -32,6 +32,9 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// </summary>
 internal static class Excel
 {
+    /// <summary>requireQuantitativeAxes (src/excel/templates/types.ts:24-28 of flint-chart 1.2.1).</summary>
+    private const string XyAxes = "requires a quantitative or temporal x field and a quantitative y field for a native Excel XY chart";
+
     private static readonly HashSet<string> SharedPathTemplates = new(StringComparer.Ordinal)
     {
         "Area Chart", "Bar Chart", "Grouped Bar Chart", "Stacked Bar Chart", "Line Chart", "Scatter Plot", "Connected Scatter Plot", "Pie Chart", "Donut Chart",
@@ -91,18 +94,14 @@ internal static class Excel
                 Add(IsContinuous(T("color")), "does not support continuous color on a native Excel line chart", "color", !types.ContinuityDecided("color"));
                 break;
             case "Scatter Plot":
-                foreach (var axis in new[] { "x", "y" })
-                {
-                    Add(NotQuantitative(T(axis)), "requires quantitative x and y fields for a native Excel XY chart", axis, !types.SpecDecided(axis));
-                }
+                Add(NotContinuous(T("x")), XyAxes, "x", !types.ContinuityDecided("x"));
+                Add(NotQuantitative(T("y")), XyAxes, "y", !types.SpecDecided("y"));
                 Add(F("shape") is not null, "does not support a shape encoding in native Excel charts", "shape", false);
                 Add(IsContinuous(T("color")), "does not support continuous color in a native Excel Scatter or Bubble chart", "color", !types.ContinuityDecided("color"));
                 break;
             case "Connected Scatter Plot":
-                foreach (var axis in new[] { "x", "y" })
-                {
-                    Add(NotQuantitative(T(axis)), "requires quantitative x and y fields for a native Excel XY chart", axis, !types.SpecDecided(axis));
-                }
+                Add(NotContinuous(T("x")), XyAxes, "x", !types.ContinuityDecided("x"));
+                Add(NotQuantitative(T("y")), XyAxes, "y", !types.SpecDecided("y"));
                 Add(F("shape") is not null, "does not support a shape encoding in native Excel charts", "shape", false);
                 Add(F("order") is null, "requires an explicit order field for a native Excel connected scatter chart", "order", false);
                 Add(F("detail") is not null, "does not support an unlegended detail series in a native Excel connected scatter chart", "detail", false);

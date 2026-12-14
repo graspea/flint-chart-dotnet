@@ -39,7 +39,7 @@ public sealed partial class ChartValidatorTests
 
     private static IEnumerable<TestCaseData> SpecDecidedExcelRules()
     {
-        const string XyReason = "quantitative x and y fields for a native Excel XY chart";
+        const string XyReason = "a quantitative or temporal x field and a quantitative y field for a native Excel XY chart";
         const string LineColor = "continuous color on a native Excel line chart";
         const string OneMeasure = "one quantitative measure axis";
 
@@ -329,6 +329,59 @@ public sealed partial class ChartValidatorTests
             Assert.That(UnsupportedOnExcel(Scatter(i => { i.ChartSpec.Encodings["color"] = "city"; i.ChartSpec.Encodings["strokeDash"] = "city"; })),
                 Is.EqualTo(new[] { "chart_spec.encodings.strokeDash" }), "scatter with a series");
             Assert.That(Issues(Bar(i => i.ChartSpec.Encodings["strokeDash"] = "city"), null, "unsupported_channel"), Is.Empty, "no backend");
+        }
+    }
+
+    private static ChartAssemblyInput XyOverX(ChartType chartType, EncodingValue x, params string[] xRows)
+    {
+        var input = ExcelChart(chartType, ("x", x), ("y", "cost"), ("order", "cost"));
+        input.Data = ChartData.FromJson(new JsonArray([.. xRows.Select((v, n) => (JsonNode)new JsonObject { ["at"] = v, ["cost"] = n + 1 })]));
+        return input;
+    }
+
+    private static string[] ExcelErrorChannels(ChartAssemblyInput input) =>
+        Issues(input, FlintBackend.Excel, "excel_unsupported").Where(i => i.Severity == IssueSeverity.Error).Select(i => i.Channel?.Name ?? "").ToArray();
+
+    // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28, src/excel/templates/scatter.ts:11, :21
+    // (requireQuantitativeAxes takes a quantitative or temporal x on a Scatter and a Connected Scatter Plot)
+    [TestCase("Scatter Plot")]
+    [TestCase("Connected Scatter Plot")]
+    public void Excel_XyTemporalX_IsAccepted(string chartType)
+    {
+        var type = new ChartType(chartType);
+        string[] dates = ["2020-01-01", "2020-02-01", "2020-03-01"];
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ExcelErrorChannels(XyOverX(type, Tm("at"), dates)), Is.Empty, "typed temporal x");
+            Assert.That(ExcelErrorChannels(XyOverX(type, "at", dates)), Is.Empty, "ISO dates as x");
+        }
+    }
+
+    // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28, src/excel/templates/scatter.ts:11, :21
+    // (a Date x whose strings Date.parse may or may not read is temporal or ordinal, so undecided)
+    [TestCase("Scatter Plot")]
+    [TestCase("Connected Scatter Plot")]
+    public void Excel_XyUndecidedX_IsSkipped(string chartType)
+    {
+        var input = XyOverX(new ChartType(chartType), "at", "Jan 2020", "Feb 2020", "Mar 2020");
+        input.SemanticTypes = new() { ["at"] = SemanticType.Date };
+        Assert.That(ExcelErrorChannels(input), Is.Empty);
+    }
+
+    // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28, src/excel/templates/scatter.ts:11, :21
+    // (pin: an x that is neither quantitative nor temporal, and a temporal y, still throw)
+    [TestCase("Scatter Plot")]
+    [TestCase("Connected Scatter Plot")]
+    public void Excel_XyRejectedX_StillErrors(string chartType)
+    {
+        var type = new ChartType(chartType);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ExcelErrorChannels(XyOverX(type, "at", "1950s", "1960s", "1970s")), Is.EqualTo(new[] { "x" }), "decade words");
+            Assert.That(ExcelErrorChannels(XyOverX(type, "at", "15.01.2020", "16.01.2020", "17.01.2020")), Is.EqualTo(new[] { "x" }), "day-first dotted dates");
+            Assert.That(ExcelErrorChannels(XyOverX(type, "at", "Q1 2018", "Q2 2018", "Q3 2018")), Is.EqualTo(new[] { "x" }), "quarters");
+            Assert.That(ExcelErrorChannels(XyOverX(type, N("at"), "a", "b", "c")), Is.EqualTo(new[] { "x" }), "nominal x");
+            Assert.That(ExcelErrorChannels(ExcelChart(type, ("x", Q("cost")), ("y", Tm("at")), ("order", "cost"))), Is.EqualTo(new[] { "y" }), "temporal y");
         }
     }
 
