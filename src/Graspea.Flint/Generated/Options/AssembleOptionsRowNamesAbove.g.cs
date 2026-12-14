@@ -31,7 +31,11 @@ public sealed partial class AssembleOptionsRowNamesAbove
     public double? RetainedScale { get; set; }
 
     /// <summary>The <c>scale</c> member.</summary>
-    /// <remarks>Removed in flint-chart 1.2.1, which ignores the key; kept until the next breaking window. Reads and writes <c>RetainedScale</c>, which owns the key; never written as a member of its own.</remarks>
+    /// <remarks>
+    /// Removed in flint-chart 1.2.1, which ignores the key; kept until the next breaking window. Reads and writes <c>RetainedScale</c>, which owns the key; never written as a member of its own.
+    ///
+    /// flint-chart 1.2 replaced it with <c>room</c>, which adds px to the band step where <c>scale</c> multiplied it, so this member does not set <c>Room</c>.
+    /// </remarks>
     [JsonPropertyName("scale")]
     [JsonIgnore]
     [Obsolete("Removed in flint-chart 1.2.1; ignored upstream. Deleted in the next breaking window.", DiagnosticId = "FLINT0001", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]

@@ -337,7 +337,7 @@ These entries were reviewed on `main` while 1.0.1 was pinned. Each path was list
 | `docs["ChartUpdateOp[set-annotation]"]` | | Upstream marks the op deprecated with a `@deprecated` tag on its `op` member. The class's summary does not carry the tag. flint-chart 1.1.0 deprecated `set-annotation`: it still reads it as `annotate-text` and reports a `deprecated_op` warning, and 2.0 removes it. The remark says to write `AnnotateTextOp` |
 | `imageChartsSource["src/image-charts/assemble.ts"]` = [1.0.1 value, `191dafb0cda1684b0cd9120ce7dabc6f9036b15377dec251f09e5018b10bef19`] | | The review of the 1.1.0 file, below. Not in `pending`: an extra reviewed value is accepted on any version |
 | `acceptsSource["boundaries"]`, `acceptsSource["mapStyle"]` | | The files the C# predicates are ported from, below. Both properties have an `accepts` predicate on 1.1.1, so neither is in `pending` |
-| `acceptsSource["projectionCenter"]`, `pending` `acceptsSource[projectionCenter]` | | The file the C# predicate of flint-chart 1.2 is ported from ([Accepting properties of 1.2](#accepting-properties-of-12)). 1.1.1 gives `projectionCenter` no `accepts` predicate, so the entry matches nothing there and `pending` lists it. `acceptsSource["mapStyle"]` also lists the 1.2.0 value of `map-style.ts` |
+| `acceptsSource["projectionCenter"]`, `pending` `acceptsSource[projectionCenter]` | | The file the C# predicate of flint-chart 1.2 is ported from ([Accepting properties of 1.2](#accepting-properties-of-12)). 1.1.1 gives `projectionCenter` no `accepts` predicate, so the entry matched nothing there and `pending` listed it until the 1.2.1 sync. `acceptsSource["mapStyle"]` also lists the 1.2.0 value of `map-style.ts` |
 
 ### Image-Charts review for 1.1.0
 
@@ -366,7 +366,7 @@ The C# ports, `src/Graspea.Flint/Validation/Rules/Accepts.cs` and its mirror in 
 
 flint-chart 1.2.0 (1.2.1 ships the same files) adds an `accepts` predicate to `projectionCenter` on the Vega-Lite Map and Choropleth (`src/vegalite/templates/map.ts`). The label is `any [longitude, latitude] in degrees`: a value outside the preset options is kept when it is an array of exactly two finite numbers, the longitude within 180 and the latitude within 90. A string number, `null`, a third member and a number that reads as Infinity (`1e400`) are dropped. The predicate is ported to `Accepts.IsLongitudeLatitude` and mirrored in `CatalogCheck`, which must also compile for `netstandard2.0`, so it avoids `double.IsFinite`. On 1.1.1 the catalog rows of `projectionCenter` carry no `AcceptsLabel`, so `Keeps` is false and nothing changes; the tests apply the predicate to a hand-built row.
 
-The predicate reads `map.ts` alone, so `acceptsSource["projectionCenter"]` records its sha256, `e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5` (1.1.1 has `6d9a7751073e678b54e9472d387ba2499f68f943fe5be39c9e4714039e1f5de0`, without the predicate), and `pending` lists `acceptsSource[projectionCenter]` while the pin does not use it. Any later change to `map.ts` stops a sync until the predicate is reviewed again. The other two files were reviewed against 1.1.1 too: `boundaries.ts` is unchanged, and `map-style.ts` (sha256 `0015465971fea0ecf8052242477f12f960bd08484b04561a8be4af8fb3b8b280`) changed only in how a diverging choropleth field is classed (`SKEWED_CLASSES`, the `skew` option of `stepColorScale`); `MAP_STYLES`, `CUSTOM_COLORS` and `isCustomMapStyle` are as before, so the new value is listed beside the old one for `mapStyle`.
+The predicate reads `map.ts` alone, so `acceptsSource["projectionCenter"]` records its sha256, `e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5` (1.1.1 has `6d9a7751073e678b54e9472d387ba2499f68f943fe5be39c9e4714039e1f5de0`, without the predicate), and `pending` listed `acceptsSource[projectionCenter]` while the pin did not use it. Any later change to `map.ts` stops a sync until the predicate is reviewed again. The other two files were reviewed against 1.1.1 too: `boundaries.ts` is unchanged, and `map-style.ts` (sha256 `0015465971fea0ecf8052242477f12f960bd08484b04561a8be4af8fb3b8b280`) changed only in how a diverging choropleth field is classed (`SKEWED_CLASSES`, the `skew` option of `stepColorScale`); `MAP_STYLES`, `CUSTOM_COLORS` and `isCustomMapStyle` are as before, so the new value is listed beside the old one for `mapStyle`.
 
 ### Boolean property type (flint-chart 1.2)
 
@@ -374,7 +374,7 @@ flint-chart 1.2 declares `equalAxes` on the Vega-Lite Scatter Plot with `type: "
 
 ### Theme unions of flint-chart 1.2
 
-These entries were reviewed on `main` while 1.1.1 was pinned. Each path is listed in `pending`: on 1.1.1 `AxisRole.tickDensity` and `ThemeLegend.swatch` are string-literal unions, which keep `string?`, and the other paths are absent. flint-chart 1.2.0, and 1.2.1, which is identical, uses every one of them, so the sync that pins it removes them from `pending`.
+These entries were reviewed on `main` while 1.1.1 was pinned. Each path was listed in `pending`: on 1.1.1 `AxisRole.tickDensity` and `ThemeLegend.swatch` are string-literal unions, which keep `string?`, and the other paths are absent. flint-chart 1.2.0, and 1.2.1, which is identical, uses every one of them, and the 1.2.1 sync removed them from `pending`.
 
 | Entry | Type | 1.2 construct and reason |
 |---|---|---|
