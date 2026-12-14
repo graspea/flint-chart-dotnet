@@ -114,7 +114,7 @@ const inferenceProbes: Record<string, unknown[]> = {
 /**
  * ISO forms (parse), strings without a digit (never parse), and legacy forms V8 also reads ("Stage 1", "Jan 2024", "1");
  * the wider ISO forms of upstream's `ISO_DATE` (a space for `T`, an offset without a colon, a longer fraction) and its
- * US slash dates, each with components in and out of range.
+ * US slash dates, each with components in and out of range; dotted dates (V8 reads M.D.YYYY as M/D/YYYY) and decade words.
  */
 const dateParseProbes = [
   '1', '2024', '2024-01-15', '2024-01-15T10:30:00Z', '2024-02-30', '2024-13', 'East', 'Jan 2024', 'Mar-Apr', 'May',
@@ -122,6 +122,8 @@ const dateParseProbes = [
   '2024-00', '2024-01-00', '2024-01-32', '2024-01-15T24:00', '2024-01-15T25:00', '2024-01-15T10:60', '2024-01-15T10:00:60',
   '2024-01-15T10:00+0200', '2024-01-15T10:00:00.123456Z', '2024-01-15 10:00', '2024-01-15 10:00+0200', '2024-01-15 25:00',
   '2024-01-15 10:60', '1/15/2025', '2/30/2025', '12/31/2025', '0/15/2025', '1/0/2025', '13/1/2025', '12/32/2025', '13/45/2025',
+  '01.15.2020', '12.01.2020', '2.30.2020', '1.1.2020', '15.01.2020', '1.32.2020', '0.15.2020', '13.01.2020', '1950s', '2000s',
+  '01.01.20', '1950S', '50s', '0.1.0001', '99.12.0031', '0/1/0001',
 ];
 
 const months = (from: number, count: number, step = 1) =>

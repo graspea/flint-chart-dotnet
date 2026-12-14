@@ -235,11 +235,12 @@ internal static partial class Js
     private static readonly object Null = new();
 
     /// <summary>
-    /// Whether V8's <c>Date.parse</c> returns a number, as far as tests/fixtures/flint-chart@1.1.1/probes.json (<c>dateParse</c>,
-    /// unchanged since 1.0.0) records it: an ISO 8601 form of ECMA-262 §21.4.1.32, or the wider form of upstream's
+    /// Whether V8's <c>Date.parse</c> returns a number, as far as tests/fixtures/flint-chart@1.2.1/probes.json (<c>dateParse</c>)
+    /// records it: an ISO 8601 form of ECMA-262 §21.4.1.32, or the wider form of upstream's
     /// <c>ISO_DATE</c> (a space for <c>T</c>, an offset without a colon, a longer fraction), parses when its month, day and
     /// time of day are in range (<c>T24:00</c> too; a day past the month's end rolls over) and not when one is out of range; a
-    /// US slash date <c>M/D/YYYY</c> likewise; a string without an ASCII digit never parses. Null otherwise: V8's legacy parser
+    /// US slash date <c>M/D/YYYY</c> likewise, and so is a dotted date <c>M.D.YYYY</c> (V8's legacy parser reads it as the
+    /// slash date), except that a last component of 0001..0031 is left undecided, as V8 reads it as the day of a year-first date; a four-digit decade word such as <c>1950s</c> never parses; a string without an ASCII digit never parses. Null otherwise: V8's legacy parser
     /// accepts more, such as <c>"Stage 1"</c>.
     /// </summary>
     internal static bool? DateParses(string s)
@@ -265,10 +266,22 @@ internal static partial class Js
             return (hour < 24 || midnight) && offset.Item1 <= 23 && offset.Item2 <= 59 ? true : null;
         }
 
-        if (UsSlashDate().Match(t) is { Success: true } us)
+        // V8's legacy parser reads M.D.YYYY as it reads M/D/YYYY, and a four-digit decade ("1950s") never.
+        if (DecadeWord().IsMatch(t))
         {
-            var (month, day) = (int.Parse(us.Groups[1].Value, CultureInfo.InvariantCulture), int.Parse(us.Groups[2].Value, CultureInfo.InvariantCulture));
-            return month is >= 1 and <= 12 && day is >= 1 and <= 31;
+            return false;
+        }
+
+        if ((UsSlashDate().Match(t) is { Success: true } slash ? slash : DottedDate().Match(t)) is { Success: true } us)
+        {
+            var (month, day, year) = (int.Parse(us.Groups[1].Value, CultureInfo.InvariantCulture), int.Parse(us.Groups[2].Value, CultureInfo.InvariantCulture), int.Parse(us.Groups[3].Value, CultureInfo.InvariantCulture));
+            if (month is >= 1 and <= 12 && day is >= 1 and <= 31)
+            {
+                return true;
+            }
+
+            // V8 reads a last component of 0001..0031 as the day of a year-first date ("99.12.0031" is 31 December 1999).
+            return year is >= 1 and <= 31 ? null : false;
         }
 
         return t.Any(char.IsAsciiDigit) ? null : false;
@@ -341,8 +354,14 @@ internal static partial class Js
     internal static partial Regex WideIsoDate();
 
     /// <summary>Upstream's <c>US_SLASH_DATE</c> (src/core/semantic-types.ts:254 of flint-chart 1.1.1).</summary>
-    [GeneratedRegex(@"^([0-9]{1,2})/([0-9]{1,2})/[0-9]{4}\z", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})\z", RegexOptions.CultureInvariant)]
     private static partial Regex UsSlashDate();
+
+    [GeneratedRegex(@"^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{4})\z", RegexOptions.CultureInvariant)]
+    private static partial Regex DottedDate();
+
+    [GeneratedRegex(@"^[0-9]{4}s\z", RegexOptions.CultureInvariant)]
+    private static partial Regex DecadeWord();
 
     [GeneratedRegex(@"^(?<year>[0-9]{4})(-(?<month>[0-9]{2})(-(?<day>[0-9]{2})(T(?<hour>[0-9]{2}):(?<minute>[0-9]{2})(:(?<second>[0-9]{2})(\.(?<fraction>[0-9]{1,3}))?)?(?<offset>Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?$", RegexOptions.CultureInvariant)]
     private static partial Regex IsoDate();

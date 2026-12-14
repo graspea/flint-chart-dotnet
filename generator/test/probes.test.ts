@@ -299,6 +299,24 @@ describe('probes: temporal facts (flint-chart 1.0.1)', () => {
   });
 });
 
+// flint-chart 1.2.1 records the dotted dates and decade words the validator decides as V8 does.
+describe('probes: date facts (flint-chart 1.2.1)', () => {
+  let results: ProbeResults;
+
+  before(() => {
+    results = JSON.parse(readFileSync(record('1.2.1'), 'utf8')) as ProbeResults;
+  });
+
+  // source: V8's legacy parser reads M.D.YYYY as M/D/YYYY and never a decade word
+  it('records what Date.parse accepts of a dotted date and a decade word', () => {
+    const dotted = ['01.15.2020', '12.01.2020', '2.30.2020', '1.1.2020', '15.01.2020', '1.32.2020', '0.15.2020', '13.01.2020', '1950s', '2000s', '01.01.20', '1950S', '50s'];
+    assert.deepEqual(Object.fromEntries(dotted.map((v) => [v, results.dateParse[v]])), {
+      '01.15.2020': 'parses', '12.01.2020': 'parses', '2.30.2020': 'parses', '1.1.2020': 'parses', '01.01.20': 'parses',
+      '15.01.2020': 'NaN', '1.32.2020': 'NaN', '0.15.2020': 'NaN', '13.01.2020': 'NaN', '1950s': 'NaN', '2000s': 'NaN', '1950S': 'NaN', '50s': 'NaN',
+    });
+  });
+});
+
 // Image-Charts joined the SDK on flint-chart 1.0.1 (design part 9 §14.8.1); its facts are pinned to that record, which
 // docs/validation-codes.md cites.
 describe('probes: Image-Charts facts (flint-chart 1.0.1)', () => {
