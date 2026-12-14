@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Graspea.Flint.Serialization;
+using Graspea.Flint.Theming;
 using Graspea.Flint.Tests.Support;
 
 namespace Graspea.Flint.Tests.Parity;
@@ -108,6 +109,20 @@ public sealed class CoreParityTests
         return Wire(input)["options"]![member]!;
     }
 
+    private static JsonNode InThemeAxis(AxisEnds ends)
+    {
+        var input = Input();
+        input.ThemeSpec = new ThemeSpec { Structure = new() { Axis = new() { Measure = new() { Ends = ends } } } };
+        return Wire(input)["theme_spec"]!["structure"]!["axis"]!["measure"]!["ends"]!;
+    }
+
+    private static JsonNode InThemeLegend(LegendSwatchSpec swatch)
+    {
+        var input = Input();
+        input.ThemeSpec = new ThemeSpec { Legend = new() { SwatchValue = swatch } };
+        return Wire(input)["theme_spec"]!["legend"]!["swatch"]!;
+    }
+
     private static JsonNode InDefaults(InteractionDefaults defaults)
     {
         var input = Input();
@@ -172,6 +187,10 @@ public sealed class CoreParityTests
                 () => InOptions(new AssembleOptions { TitleWrap = new TitleWrap { Overhang = 0.1, Floor = 0.6, MinWidth = 240 } }, "titleWrap")),
             new("InteractionDefaults (object)", t => MemberType(t, "InteractionSpec", "defaults")["members"]![1]!,
                 () => InDefaults(new InteractionDefaults()), () => InDefaults(new InteractionDefaults { Legend = false, Tooltip = true })),
+            new("AxisEnds (object)", t => MemberType(t, "AxisRole", "ends")["members"]![2]!,
+                () => InThemeAxis(new AxisEnds()), () => InThemeAxis(new AxisEnds { Bars = "guide", Lines = "data" })),
+            new("LegendSwatchSpec (record)", t => MemberType(t, "ThemeLegend", "swatch")["members"]![2]!,
+                () => InThemeLegend(new LegendSwatchSpec()), () => InThemeLegend(new LegendSwatchSpec { Line = "square", Area = "auto", Bar = "circle", Point = "line", Arc = "roundedSquare" })),
             new("ContinuousMarkCrossSection (axes)", t => UnionMember(t, "ContinuousMarkCrossSection", 1), () => InCrossSection(ContinuousMarkCrossSection.Axes(1, 2)), () => InCrossSection(ContinuousMarkCrossSection.Axes(1, 2, 0.3, 1.5, SeriesCountAxis.Auto))),
         ];
         return forms.Select(f => new TestCaseData(f).SetName($"HandWrittenCore_MatchesIr({f.Name})"));
@@ -181,7 +200,8 @@ public sealed class CoreParityTests
     // SemanticAnnotation with the number form of its divergingNeutral union, ChartSize, ContinuousMarkCrossSection, the
     // AssistedTargetingOptions and TargetDetailsOptions that the hand-written AssistedTargeting and TargetDetails model, and the
     // object forms of the AssembleOptions.sparseFill, AssembleOptions.titleWrap and InteractionSpec.defaults unions that the
-    // hand-written SparseFill, TitleWrap and InteractionDefaults model): wire names, optionality and kinds; a trivial annotation
+    // hand-written SparseFill, TitleWrap and InteractionDefaults model, the object form of AxisRole.ends and the record form of
+    // ThemeLegend.swatch that the hand-written AxisEnds and LegendSwatchSpec model): wire names, optionality and kinds; a trivial annotation
     // is its string form (design §5.2)
     [TestCaseSource(nameof(Forms))]
     public void HandWrittenCore_MatchesIr(Form form)
@@ -189,6 +209,18 @@ public sealed class CoreParityTests
         var shape = form.IrShape(CommittedIr.Root["types"]!);
         var minimal = form.Minimal();
         var full = form.Full();
+
+        if (shape["kind"]!.GetValue<string>() == "record" && shape["keys"] is JsonArray recordKeys)
+        {
+            var keys = recordKeys.Select(k => k!.GetValue<string>()).ToArray();
+            Assert.That(Keys(full), Is.EquivalentTo(keys), "keys written when every key is set");
+            foreach (var key in keys)
+            {
+                Assert.That(full[key]!.GetValueKind(), Is.AnyOf(ExpectedKinds(shape["value"]!)), $"JSON kind of {key}");
+            }
+
+            return;
+        }
 
         if (shape["kind"]!.GetValue<string>() != "object")
         {
