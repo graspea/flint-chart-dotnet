@@ -57,6 +57,10 @@ public sealed partial class ChartValidatorTests
     [TestCase("{\"regions\":[{\"text\":\"Launch\",\"x\":\"\"}]}", null)]
     [TestCase("{\"enclosures\":[null]}", "options.enclosures[0]")]
     [TestCase("{\"enclosures\":[{\"targets\":\"Seattle\"}]}", "options.enclosures[0].targets")]
+    // source: flint-chart 1.2.1 src/vegalite/note-room.ts:321-330, src/vegalite/assemble.ts:726; probe "bar with a null reference label" records "Cannot read properties of null (reading 'axis')" on vegalite only
+    [TestCase("{\"referenceLabels\":[null]}", "options.referenceLabels[0]")]
+    [TestCase("{\"referenceLabels\":[{\"axis\":\"y\",\"text\":\"Target\"}]}", null)]
+    [TestCase("{\"referenceLabels\":[]}", null)]
     [TestCase("{\"enclosures\":[{\"targets\":5}]}", "options.enclosures[0].targets")]
     [TestCase("{\"enclosures\":[{\"targets\":true}]}", "options.enclosures[0].targets")]
     [TestCase("{\"enclosures\":[{\"targets\":{}}]}", "options.enclosures[0].targets")]
@@ -159,6 +163,18 @@ public sealed partial class ChartValidatorTests
             Assert.That(Issues(Annotated(null, theme: "{\"extends\":\"economist\",\"compileDefaults\":{\"enclosures\":[null]}}"), FlintBackend.VegaLite, Code).Select(i => i.Path),
                 Is.EqualTo(new[] { "theme_spec.compileDefaults.enclosures[0]" }), "a theme that extends a preset");
             Assert.That(Issues(Annotated(null, theme: "\"economist\""), FlintBackend.VegaLite, Code), Is.Empty, "a preset states no annotation options");
+            // source: flint-chart 1.2.1 src/vegalite/note-room.ts:330; probe "bar with a theme whose compile defaults hold a null reference label"
+            const string labels = "{\"compileDefaults\":{\"referenceLabels\":[null]}}";
+            Assert.That(Issues(Annotated(null, theme: labels), FlintBackend.VegaLite, Code).Select(i => $"{i.Severity} {i.Path}"),
+                Is.EqualTo(new[] { "Error theme_spec.compileDefaults.referenceLabels[0]" }));
+            Assert.That(Issues(Annotated("{\"referenceLabels\":[]}", theme: labels), FlintBackend.VegaLite, Code), Is.Empty, "the chart's own options stand");
+            Assert.That(Issues(Annotated("{\"referenceLabels\":[null]}", theme: "{\"compileDefaults\":{\"referenceLabels\":[{\"axis\":\"y\"}]}}"), FlintBackend.VegaLite, Code)
+                .Select(i => $"{i.Severity} {i.Path} {i.Message}"),
+                Is.EqualTo(new[] { "Error options.referenceLabels[0] options.referenceLabels[0] is null; Vega-Lite reads the axis of every reference label. Throws on vegalite." }));
+            Assert.That(Issues(Annotated(null, theme: labels), FlintBackend.ECharts, Code).Select(i => $"{i.Severity} {i.Message}"), Is.EqualTo(new[]
+            {
+                "Info theme_spec.compileDefaults.referenceLabels[0] is null; echarts does not read theme_spec.compileDefaults.referenceLabels, but Vega-Lite throws on it.",
+            }));
             Assert.That(Issues(Annotated(null, theme: theme), FlintBackend.ECharts, Code).Select(i => $"{i.Severity} {i.Message}"), Is.EqualTo(new[]
             {
                 "Info theme_spec.compileDefaults.notes[0] has no key; echarts does not read theme_spec.compileDefaults.notes, but Vega-Lite throws on it.",

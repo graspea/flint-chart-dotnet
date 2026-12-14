@@ -935,15 +935,15 @@ internal sealed partial class ValidationRun
         }
     }
 
-    /// <summary><c>invalid_annotation_option</c>: an entry of <c>notes</c>, <c>regions</c> or <c>enclosures</c> (of the
+    /// <summary><c>invalid_annotation_option</c>: an entry of <c>notes</c>, <c>regions</c>, <c>enclosures</c> or <c>referenceLabels</c> (of the
     /// options, or of the theme's compile defaults) that Vega-Lite throws on reading (<see cref="AnnotationOptions"/>); Info
     /// on the other backends, which do not read these options.</summary>
     private void AnnotationOptionChecks()
     {
         var a = input.Options;
         var d = input.ThemeSpec?.Spec?.CompileDefaults;
-        // Only notes, regions and enclosures are read, so a document without them is not serialised.
-        if (targets.Length == 0 || (a?.Notes is null && a?.Regions is null && a?.Enclosures is null && d?.Notes is null && d?.Regions is null && d?.Enclosures is null))
+        // Only notes, regions, enclosures and referenceLabels are read, so a document without them is not serialised.
+        if (targets.Length == 0 || (a?.Notes is null && a?.Regions is null && a?.Enclosures is null && d?.Notes is null && d?.Regions is null && d?.Enclosures is null && a?.ReferenceLabels is null && d?.ReferenceLabels is null))
         {
             return;
         }

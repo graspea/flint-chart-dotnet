@@ -720,11 +720,11 @@ internal sealed class CatalogCheck
         }
     }
 
-    private static readonly string[] AnnotationOptionMembers = ["notes", "regions", "enclosures"];
+    private static readonly string[] AnnotationOptionMembers = ["notes", "regions", "enclosures", "referenceLabels"];
 
     /// <summary>The validator's <c>AnnotationOptionChecks</c> and <c>AnnotationOptions.Evaluate</c>: an entry of
-    /// <c>notes</c>, <c>regions</c> or <c>enclosures</c> that the Vega-Lite compile throws on reading (src/vegalite/note-room.ts
-    /// and src/core/target-selector.ts of flint-chart 1.1.1), of <c>options</c> or, for a member the options leave out,
+    /// <c>notes</c>, <c>regions</c>, <c>enclosures</c> or <c>referenceLabels</c> that the Vega-Lite compile throws on reading (src/vegalite/note-room.ts
+    /// and src/core/target-selector.ts of flint-chart 1.2.1), of <c>options</c> or, for a member the options leave out,
     /// of <c>theme_spec.compileDefaults</c>; the first fault of each entry in upstream's order. An Error where the template
     /// is on Vega-Lite, an Info elsewhere. The validator reads the JSON the typed model writes, which leaves out a member
     /// that is <c>null</c> (an option, a compile default, a region's <c>placement</c>), so these read as absent here.</summary>
@@ -756,7 +756,9 @@ internal sealed class CatalogCheck
                 {
                     "notes" => NoteFault(at, entry),
                     "regions" => RegionFault(at, entry),
-                    _ => EnclosureFault(at, entry),
+                    "enclosures" => EnclosureFault(at, entry),
+                    "referenceLabels" => ReferenceLabelFault(at, entry),
+                    _ => throw new InvalidOperationException(member),
                 };
                 if (fault is { } f)
                 {
@@ -805,6 +807,9 @@ internal sealed class CatalogCheck
             ? ($"{at}.x", x, $"{at}.x is {JsonText.Compact(x)}, not an array", "Vega-Lite maps the stretch of a region captioned at the top")
             : null;
     }
+
+    private static (string Path, JsonItem Node, string Fact, string Reason)? ReferenceLabelFault(string at, JsonItem label) =>
+        label.IsNull ? (at, label, $"{at} is null", "Vega-Lite reads the axis of every reference label") : null;
 
     private static (string Path, JsonItem Node, string Fact, string Reason)? EnclosureFault(string at, JsonItem enclosure)
     {

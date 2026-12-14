@@ -25,6 +25,8 @@ All notable changes to this project are documented in this file. The format foll
 - `unsupported_channel` on Excel says "excel does not draw this channel; may affect layout or metadata" for an undeclared `x`, `y`, `color`, `group` or `detail` on a template that uses the shared layout, where flint-chart 1.2 reads it for the layout or the metadata only.
 - `unknown_chart_property` (Info) now says the key "is not declared by this backend's template; passed through" instead of "may have no effect": flint-chart 1.2 reads some undeclared keys, for example `equalAxes` on Vega-Lite chart types other than Scatter and Marginal Plot and, on Excel, `logScale_x`, `logScale_y` and `dodge`.
 - `option_overridden_by_backend` (Info) on Excel names only the options flint-chart 1.2 overwrites (`maxStretchX/Y`; `continuousMarkCrossSection` on Stacked Bar, Grouped Bar, Line and Area; `facetAspectRatioResistance` on Line and Area) and every option but `locale` on the templates that bypass the shared layout. Neither Excel nor Image-Charts reports `locale`, which both read.
+- `invalid_annotation_option` also covers a null entry of `referenceLabels` (`options` or the theme's `compileDefaults`), which the Vega-Lite assembler of flint-chart 1.2 throws on; `flint-cs to-csharp` and `Graspea.Flint.Generators` report it as `FLINT115`.
+- `referenceLabels` is a typed list: `FlintJson.Deserialize` refuses a `referenceLabels` that is not an array. flint-chart 1.2 throws on a non-empty string or an object with a truthy `length` there and assembles any other non-array.
 
 ### Deprecated
 

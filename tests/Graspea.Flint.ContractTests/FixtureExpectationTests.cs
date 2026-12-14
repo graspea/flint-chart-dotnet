@@ -47,7 +47,7 @@ public sealed class FixtureExpectationTests
         (new(@"^Cannot read properties of null \(reading 'id'\)"), ["update_null"]),
         // flint-chart 1.1.x vegalite: the notes, regions and enclosures of the options read without a guard
         // (src/vegalite/note-room.ts:177, :247, :255, :335-336; a null row reads a field of the same name)
-        (new(@"^Cannot read properties of null \(reading '(key|text|targets|length)'\)"), ["invalid_annotation_option", "row_not_object"]),
+        (new(@"^Cannot read properties of null \(reading '(key|text|targets|length|axis)'\)"), ["invalid_annotation_option", "row_not_object"]),
         (new(@"^Cannot read properties of undefined \(reading 'length'\)|^bounds\.map is not a function|^\(enclosure\.targets \?\? \[\]\)\.flatMap is not a function|^Cannot use 'in' operator to search for '(select|where|in)'"),
             ["invalid_annotation_option"]),
         (new(@"^Cannot read properties of null \(reading |^Cannot create property "), ["row_not_object"]),

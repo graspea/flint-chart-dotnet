@@ -5,7 +5,7 @@ namespace Graspea.Flint.Validation.Rules;
 
 /// <summary>
 /// The Vega-Lite throws of the pinned package (flint-chart 1.1.0+) on the annotation options a chart is drawn with from the
-/// start: <c>notes</c>, <c>regions</c> and <c>enclosures</c>, of <c>options</c> or, where <c>options</c> leaves the member
+/// start: <c>notes</c>, <c>regions</c>, <c>enclosures</c> and <c>referenceLabels</c>, of <c>options</c> or, where <c>options</c> leaves the member
 /// undefined, of <c>theme_spec.compileDefaults</c> (<c>resolveCompileDefaults</c>, src/core/theme/ground.ts:195-215 of
 /// flint-chart 1.1.1). Every Vega-Lite compile calls <c>vlReserveNoteRoom</c> and <c>vlReserveEnclosureRoom</c>
 /// (src/vegalite/assemble.ts:666-667), which read the entries without a guard (src/vegalite/note-room.ts):
@@ -19,6 +19,9 @@ namespace Graspea.Flint.Validation.Rules;
 /// compile its selector (:335-336): <c>'where' in select</c> and <c>Object.entries</c> of its <c>where</c> or
 /// <c>key</c> (src/core/target-selector.ts:12-16), then <c>'in' in</c> each where condition and
 /// <c>condition.in.map</c> or <c>condition.range[0]</c> (:59-67).</item>
+/// <item>the reference labels read <c>label.axis</c> of every entry, so a <c>null</c> entry throws
+/// (<c>vlReserveReferenceGutter</c>; source: flint-chart 1.2.1 src/vegalite/note-room.ts:321-330, called at
+/// src/vegalite/assemble.ts:726).</item>
 /// </list>
 /// Only Vega-Lite reads these options (src/vegalite/assemble.ts and interactive.ts). The rule reads the option values by
 /// upstream's declared type (<c>AssembleOptions</c>, src/core/types.ts:1597-1618), not the chart or the rows: Vega-Lite
@@ -33,7 +36,7 @@ internal static class AnnotationOptions
     /// and what Vega-Lite does with it.</summary>
     internal sealed record Violation(string Path, string Option, string Fact, string Reason);
 
-    private static readonly string[] Members = ["notes", "regions", "enclosures"];
+    private static readonly string[] Members = ["notes", "regions", "enclosures", "referenceLabels"];
 
     /// <summary>The entries of <paramref name="options"/>, and of <paramref name="compileDefaults"/> for each member the
     /// options leave undefined, that Vega-Lite throws on reading; the first fault of each entry, in the order upstream
@@ -58,7 +61,9 @@ internal static class AnnotationOptions
                 {
                     "notes" => Note(at, entries[i]),
                     "regions" => Region(at, entries[i]),
-                    _ => Enclosure(at, entries[i]),
+                    "enclosures" => Enclosure(at, entries[i]),
+                    "referenceLabels" => ReferenceLabel(at, entries[i]),
+                    _ => throw new InvalidOperationException(member),
                 };
                 if (fault is { } f)
                 {
@@ -101,6 +106,9 @@ internal static class AnnotationOptions
             ? ($"{at}.x", $"{at}.x is {x!.ToJsonString()}, not an array", "Vega-Lite maps the stretch of a region captioned at the top")
             : null;
     }
+
+    private static (string Path, string Fact, string Reason)? ReferenceLabel(string at, JsonNode? label) =>
+        label is null ? (at, $"{at} is null", "Vega-Lite reads the axis of every reference label") : null;
 
     private static (string Path, string Fact, string Reason)? Enclosure(string at, JsonNode? enclosure)
     {

@@ -363,6 +363,8 @@ public sealed class CatalogCheckTests
         "FLINT115 invalid_annotation_option Error options.regions[0].x @1:40")]
     [TestCase("{\"options\":{\"enclosures\":[{\"targets\":[{\"select\":{\"where\":{\"city\":{\"in\":\"x\"}}}}]}]}," + BarEncodings + "}",
         "FLINT115 invalid_annotation_option Error options.enclosures[0].targets[0].select.where.city.in @1:72")]
+    [TestCase("{\"options\":{\"referenceLabels\":[null]}," + BarEncodings + "}",
+        "FLINT115 invalid_annotation_option Error options.referenceLabels[0] @1:32")]
     [TestCase("{\"options\":{\"notes\":[{}]},\"chart_spec\":{\"chartType\":\"Funnel Chart\",\"encodings\":{}}}",
         "FLINT115 invalid_annotation_option Info options.notes[0].key @1:22")]
     public void Run_AnnotationOptionVegaLiteThrowsOn_IsFlint115(string json, string expected)
@@ -386,6 +388,7 @@ public sealed class CatalogCheckTests
         + "{\"targets\":[{\"select\":{\"where\":{\"city\":{\"range\":[1,2]}}}}]},{\"targets\":[{\"select\":{\"where\":{\"city\":[]}}}]},"
         + "{\"targets\":[{\"select\":{\"where\":\"ab\"}}]},{\"targets\":[{\"select\":{\"where\":\"\"}}]},{\"targets\":[{\"select\":{\"where\":5}}]},"
         + "{\"targets\":[{\"select\":{\"where\":[{\"in\":[]}]}}]},{\"targets\":[{\"select\":{\"where\":{\"a\":{\"in\":[]},\"b\":null}}}]}]")]
+    [TestCase("\"referenceLabels\":[null,{},{\"axis\":\"y\"},{\"axis\":\"x\",\"text\":\"t\"},{\"axis\":null}]")]
     public void Run_AnnotationOptionForms_EqualTheValidatorWithoutRows(string members)
     {
         foreach (var json in new[]
