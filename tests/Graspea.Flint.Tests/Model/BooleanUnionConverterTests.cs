@@ -3,11 +3,11 @@ using Graspea.Flint.Tests.Support;
 
 namespace Graspea.Flint.Tests.Model;
 
-// D: = the flint-chart 1.1.1 d.ts, dist/types-DFtJpR3x.d.ts. The members that hold these types (AssembleOptions and
+// D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts. The members that hold these types (AssembleOptions and
 // ThemeCompileDefaults sparseFill and titleWrap, InteractionSpec.defaults) are generated from flint-chart 1.1.1 on.
 public sealed class BooleanUnionConverterTests
 {
-    // source: D:5734-5744 (sparseFill?: boolean | {share?: number; barCap?: number; pointCap?: number})
+    // source: D:6102-6112 (sparseFill?: boolean | {share?: number; barCap?: number; pointCap?: number})
     [Test]
     public void SparseFill_BooleanAndObject_RoundTrip()
     {
@@ -25,7 +25,7 @@ public sealed class BooleanUnionConverterTests
         Assert.That(JsonSerializer.Serialize(JsonSerializer.Deserialize<SparseFill>("{}")), Is.EqualTo("{}"), "the object form stays an object");
     }
 
-    // source: D:5745-5755 (titleWrap?: boolean | {floor?: number; minWidth?: number; overhang?: number})
+    // source: D:6113-6123 (titleWrap?: boolean | {floor?: number; minWidth?: number; overhang?: number})
     [Test]
     public void TitleWrap_BooleanAndObject_RoundTrip()
     {
@@ -42,7 +42,7 @@ public sealed class BooleanUnionConverterTests
         Assert.That(JsonSerializer.Serialize(JsonSerializer.Deserialize<TitleWrap>("{}")), Is.EqualTo("{}"), "the object form stays an object");
     }
 
-    // source: D:3495-3506 (defaults?: InteractionDefaults; InteractionDefaults = boolean | {tooltip?: boolean; legend?: boolean})
+    // source: D:3690-3701 (defaults?: InteractionDefaults; InteractionDefaults = boolean | {tooltip?: boolean; legend?: boolean})
     [Test]
     public void InteractionDefaults_BooleanAndObject_RoundTrip()
     {
@@ -86,7 +86,7 @@ public sealed class BooleanUnionConverterTests
         }
     }
 
-    // source: D:5740-5755 (the tuning members are numbers), D:3503-3506 (the toggles are booleans) and design §5.1 (numbers
+    // source: D:6108-6123 (the tuning members are numbers), D:3698-3701 (the toggles are booleans) and design §5.1 (numbers
     // strict, whatever the caller's options allow)
     [TestCase(typeof(SparseFill), """{"share":"0.9"}""")]
     [TestCase(typeof(SparseFill), """{"barCap":true}""")]
@@ -100,8 +100,8 @@ public sealed class BooleanUnionConverterTests
         Assert.That((Action)(() => JsonSerializer.Deserialize(json, type, HostileOptions.Create())), Throws.InstanceOf<JsonException>());
     }
 
-    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:5740 and D:5751 (sparseFill and
-    // titleWrap of AssembleOptions and ThemeCompileDefaults, so the message names the member without a parent), D:3500
+    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:6108 and D:6119 (sparseFill and
+    // titleWrap of AssembleOptions and ThemeCompileDefaults, so the message names the member without a parent), D:3695
     // (interaction_spec.defaults); the wording is the converters' own, pinned here
     [TestCase(typeof(SparseFill), "1", "sparseFill must be a boolean or an object.")]
     [TestCase(typeof(SparseFill), "\"on\"", "sparseFill must be a boolean or an object.")]

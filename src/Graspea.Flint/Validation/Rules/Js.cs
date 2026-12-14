@@ -349,11 +349,11 @@ internal static partial class Js
     [GeneratedRegex(@"^[+-]?([0-9]+\.?[0-9]*([eE][+-]?[0-9]+)?|\.[0-9]+([eE][+-]?[0-9]+)?)$", RegexOptions.CultureInvariant)]
     private static partial Regex DecimalLiteral();
 
-    /// <summary>Upstream's <c>ISO_DATE</c> (src/core/semantic-types.ts:252 of flint-chart 1.1.1), with the groups of <see cref="IsoDate"/>.</summary>
+    /// <summary>Upstream's <c>ISO_DATE</c> (src/core/semantic-types.ts:255 of flint-chart 1.2.1), with the groups of <see cref="IsoDate"/>.</summary>
     [GeneratedRegex(@"^(?<year>[0-9]{4})-(?<month>[0-9]{2})(-(?<day>[0-9]{2})([T ](?<hour>[0-9]{2}):(?<minute>[0-9]{2})(:(?<second>[0-9]{2})(\.(?<fraction>[0-9]+))?)?(?<offset>Z|[+-][0-9]{2}:?[0-9]{2})?)?)?\z", RegexOptions.CultureInvariant)]
     internal static partial Regex WideIsoDate();
 
-    /// <summary>Upstream's <c>US_SLASH_DATE</c> (src/core/semantic-types.ts:254 of flint-chart 1.1.1).</summary>
+    /// <summary>Upstream's <c>US_SLASH_DATE</c> (src/core/semantic-types.ts:257 of flint-chart 1.2.1).</summary>
     [GeneratedRegex(@"^([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})\z", RegexOptions.CultureInvariant)]
     private static partial Regex UsSlashDate();
 

@@ -43,10 +43,10 @@ public sealed class FixtureExpectationTests
         (new("^Unknown theme"), ["unknown_theme_preset"]),
         (new(@"^Cannot read properties of (null|undefined) \(reading 'values'\)"), ["data_missing"]),
         (new(@"^Cannot read properties of null \(reading 'field'\)"), ["channel_null"]),
-        // flint-chart 1.1.1 src/core/spec-updates.ts:14: the id of a null entry of updates, on the four layout backends
+        // flint-chart 1.2.1 src/core/spec-updates.ts:14: the id of a null entry of updates, on the four layout backends
         (new(@"^Cannot read properties of null \(reading 'id'\)"), ["update_null"]),
         // flint-chart 1.1.x vegalite: the notes, regions and enclosures of the options read without a guard
-        // (src/vegalite/note-room.ts:177, :247, :255, :335-336; a null row reads a field of the same name)
+        // (src/vegalite/note-room.ts:179, :249, :257, :406-407; a null row reads a field of the same name)
         (new(@"^Cannot read properties of null \(reading '(key|text|targets|length|axis)'\)"), ["invalid_annotation_option", "row_not_object"]),
         (new(@"^Cannot read properties of undefined \(reading 'length'\)|^bounds\.map is not a function|^\(enclosure\.targets \?\? \[\]\)\.flatMap is not a function|^Cannot use 'in' operator to search for '(select|where|in)'"),
             ["invalid_annotation_option"]),

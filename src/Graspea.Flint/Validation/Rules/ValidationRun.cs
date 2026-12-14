@@ -469,7 +469,7 @@ internal sealed partial class ValidationRun
                 return (Codes.LargeInteger, $"\"{field}\" holds {v.ToJsonString()}, beyond 2^53; JavaScript reads it as the nearest double.");
             case JsonValue v when v.GetValueKind() == JsonValueKind.String && UnspecifiedDateTime().IsMatch(v.GetValue<string>()):
                 // Under a calendar grain a midnight is its date whatever its zone (readIsoTimestamp, src/core/temporal-parse.ts:87-106
-                // of flint-chart 1.1.1, since 1.1.0), so only a time of day is read in local time.
+                // of flint-chart 1.2.1, since 1.1.0), so only a time of day is read in local time.
                 var grain = calendarGrain(field);
                 if (grain is not null && TemporalParse.ReadIsoTimestamp(v, calendarGrain: true) is { Length: 10 })
                 {
@@ -650,7 +650,7 @@ internal sealed partial class ValidationRun
     private string? Retired(FlintBackend b, string member) =>
         CatalogTables.Retired.GetValueOrDefault($"catalog.chartTypes[{input.ChartSpec.ChartType.Name}].backends.{Id(b)}.{member}");
 
-    /// <summary><c>normalizeChartProperties</c> (src/core/normalize-properties.ts:55-84 of flint-chart 1.1.1): a value equal to
+    /// <summary><c>normalizeChartProperties</c> (src/core/normalize-properties.ts:55-84 of flint-chart 1.2.1): a value equal to
     /// an option value under <c>sameOptionValue</c> (===, or for two arrays the same length with every entry ===), a value the
     /// def's <c>accepts</c> predicate holds for (flint-chart 1.1.0+, <see cref="Rules.Accepts"/>), or a string equal to an
     /// option label ignoring case and surrounding whitespace.</summary>
@@ -728,8 +728,8 @@ internal sealed partial class ValidationRun
     /// <summary>
     /// The values of an annotation that flint-chart reads without a throw or a warning, but not as written: a
     /// <c>divergingNeutral</c> below 0, which reads as a break, because only a number of at least 0 is a half-width (flint-chart
-    /// 1.1.1 src/core/resolve-semantics.ts:737-739); a <c>polarity</c> or <c>percentScale</c> outside the literal set, which
-    /// upstream compares with its literals (resolve-semantics.ts:744, :746; src/core/field-semantics.ts:364-365). Each is an
+    /// 1.2.1 src/core/resolve-semantics.ts:738-740); a <c>polarity</c> or <c>percentScale</c> outside the literal set, which
+    /// upstream compares with its literals (resolve-semantics.ts:745, :747; src/core/field-semantics.ts:467-468). Each is an
     /// Info, in the annotation's declaration order.
     /// </summary>
     private void AnnotationChecks()
@@ -877,8 +877,8 @@ internal sealed partial class ValidationRun
     /// <c>map_width_without_routes</c>: <c>strokeWidth</c> on a Map sets the width of the legs that <c>order</c> joins the
     /// points into, and a map has no routes unless <c>order</c>, <c>longitude</c> and <c>latitude</c> resolve (a non-empty
     /// field or a <c>count</c> aggregate). Without routes the Vega-Lite Map deletes the encoding and warns
-    /// <c>map-width-without-routes</c> (src/vegalite/templates/map.ts:1042-1051, map-routes.ts:109-115 of flint-chart
-    /// 1.1.1), and the Plotly Map draws no route (src/plotly/templates/map.ts:190, :362-366), so the width has no effect.
+    /// <c>map-width-without-routes</c> (src/vegalite/templates/map.ts:1106-1115, map-routes.ts:109-115 of flint-chart
+    /// 1.2.1), and the Plotly Map draws no route (src/plotly/templates/map.ts:190, :362-366), so the width has no effect.
     /// Not covered: routes that the rows leave empty (fewer than two placed stops in a series), which Vega-Lite reports too.
     /// </summary>
     private void MapRouteChecks(FieldTypes types)
@@ -960,9 +960,9 @@ internal sealed partial class ValidationRun
     }
 
     /// <summary>
-    /// The four layout backends return their output through <c>noteSpecUpdates</c> (flint-chart 1.1.1
-    /// src/core/spec-updates.ts:8-21; src/vegalite/assemble.ts:952, src/echarts/assemble.ts:612, src/chartjs/assemble.ts:509,
-    /// src/plotly/assemble.ts:737), which reads the <c>id</c> of every entry of a non-empty <c>updates</c> (:9, :14), so a null
+    /// The four layout backends return their output through <c>noteSpecUpdates</c> (flint-chart 1.2.1
+    /// src/core/spec-updates.ts:8-21; src/vegalite/assemble.ts:1052, src/echarts/assemble.ts:622, src/chartjs/assemble.ts:514,
+    /// src/plotly/assemble.ts:743), which reads the <c>id</c> of every entry of a non-empty <c>updates</c> (:9, :14), so a null
     /// entry throws there. Excel and Image-Charts never read <c>updates</c>. A value of another shape cannot reach the typed
     /// model: <c>FlintJson</c> refuses it.
     /// </summary>

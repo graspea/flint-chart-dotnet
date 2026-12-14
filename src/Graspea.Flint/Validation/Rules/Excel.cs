@@ -13,7 +13,7 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// static series, each template's <c>validate()</c>, the category/measure resolution of the shared path, and the two
 /// throws inside <c>instantiate()</c> (histogram values, radar metrics). Hand-written from src/excel/assemble.ts and
 /// src/excel/templates/*.ts of flint-chart 1.0.0 (the XY axes rule of 1.2.1: src/excel/templates/types.ts:24-28) and pinned to the recorded fixture outcomes. The templates read the rows
-/// after <c>convertTemporalData</c> (src/excel/assemble.ts:202, :217, :226; src/core/resolve-semantics.ts:441-502 of
+/// after <c>convertTemporalData</c> (src/excel/assemble.ts:227, :242, :250-259 (call :251); src/core/resolve-semantics.ts:441-502 of
 /// flint-chart 1.2.1), which writes every value of a temporal key of the first row as a string (a <c>YearMonth</c> 202501 is
 /// "2025-01", a timestamp an ISO date-time, null "null"; since flint-chart 1.1.0 an ISO timestamp at midnight is its date
 /// under a calendar grain whatever its zone, and a zoneless one is written with seconds and <c>T</c>): a histogram's values,
@@ -27,7 +27,7 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// that reads row values is not.
 /// From flint-chart 1.1.0 the category pivot of the shared path combines the rows of one category and series by the
 /// measure encoding's <c>aggregate</c>, else the semantic type's default, else the mean (<c>resolvePivotAggregate</c>,
-/// src/excel/assemble.ts:452 in 1.1.1), where 1.0.1 ignored the <c>aggregate</c> and summed a measure without a default;
+/// src/excel/assemble.ts:496 in 1.2.1), where 1.0.1 ignored the <c>aggregate</c> and summed a measure without a default;
 /// that changes the values Excel writes, not when it throws, so no rule follows it.
 /// </summary>
 internal static class Excel

@@ -6,17 +6,17 @@ namespace Graspea.Flint.Validation.Rules;
 /// <summary>
 /// The Vega-Lite throws of the pinned package (flint-chart 1.1.0+) on the annotation options a chart is drawn with from the
 /// start: <c>notes</c>, <c>regions</c>, <c>enclosures</c> and <c>referenceLabels</c>, of <c>options</c> or, where <c>options</c> leaves the member
-/// undefined, of <c>theme_spec.compileDefaults</c> (<c>resolveCompileDefaults</c>, src/core/theme/ground.ts:195-215 of
-/// flint-chart 1.1.1). Every Vega-Lite compile calls <c>vlReserveNoteRoom</c> and <c>vlReserveEnclosureRoom</c>
-/// (src/vegalite/assemble.ts:666-667), which read the entries without a guard (src/vegalite/note-room.ts):
+/// undefined, of <c>theme_spec.compileDefaults</c> (<c>resolveCompileDefaults</c>, src/core/theme/ground.ts:210-231 of
+/// flint-chart 1.2.1). Every Vega-Lite compile calls <c>vlReserveNoteRoom</c> and <c>vlReserveEnclosureRoom</c>
+/// (src/vegalite/assemble.ts:724-725), which read the entries without a guard (src/vegalite/note-room.ts):
 /// <list type="bullet">
-/// <item>the regions filter reads <c>region.text</c> of every entry, on every chart (:177), and keeps a captioned stretch
+/// <item>the regions filter reads <c>region.text</c> of every entry, on every chart (:179), and keeps a captioned stretch
 /// of x at the top: a truthy <c>text</c>, an <c>x</c> with a truthy <c>length</c>, a <c>y</c> without one, and
 /// <c>placement</c> undefined or <c>'top'</c>; <c>stretchOf</c> then maps over its <c>x</c> (:128-153);</item>
-/// <item>the notes loop reads <c>Object.entries(note.key)</c> (:247) and, once a key field names a mark, measures
-/// <c>note.text</c> (:255, src/core/annotation/room.ts:25-35);</item>
+/// <item>the notes loop reads <c>Object.entries(note.key)</c> (:249) and, once a key field names a mark, measures
+/// <c>note.text</c> (:257, src/core/annotation/room.ts:25-35);</item>
 /// <item>the enclosures read <c>(enclosure.targets ?? []).flatMap</c>, test <c>'select' in</c> every truthy target and
-/// compile its selector (:335-336): <c>'where' in select</c> and <c>Object.entries</c> of its <c>where</c> or
+/// compile its selector (:406-407): <c>'where' in select</c> and <c>Object.entries</c> of its <c>where</c> or
 /// <c>key</c> (src/core/target-selector.ts:12-16), then <c>'in' in</c> each where condition and
 /// <c>condition.in.map</c> or <c>condition.range[0]</c> (:59-67).</item>
 /// <item>the reference labels read <c>label.axis</c> of every entry, so a <c>null</c> entry throws
@@ -24,10 +24,10 @@ namespace Graspea.Flint.Validation.Rules;
 /// src/vegalite/assemble.ts:726).</item>
 /// </list>
 /// Only Vega-Lite reads these options (src/vegalite/assemble.ts and interactive.ts). The rule reads the option values by
-/// upstream's declared type (<c>AssembleOptions</c>, src/core/types.ts:1597-1618), not the chart or the rows: Vega-Lite
+/// upstream's declared type (<c>AssembleOptions</c>, src/core/types.ts:1657-1685), not the chart or the rows: Vega-Lite
 /// reaches the notes and regions loops only for a single view whose <c>y</c> draws a quantitative measure of bars, points,
 /// lines or ticks with rows, the enclosures only for dots or lines, a note's text only when a key field names a row and a
-/// where condition only when every where field is a data key (note-room.ts:180-228, :320-329; target-selector.ts:60). So
+/// where condition only when every where field is a data key (note-room.ts:182-230, :391-400; target-selector.ts:60). So
 /// an entry is reported for every chart, also one whose compiled spec never reads it.
 /// </summary>
 internal static class AnnotationOptions

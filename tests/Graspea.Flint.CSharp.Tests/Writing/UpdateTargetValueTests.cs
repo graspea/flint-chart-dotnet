@@ -8,7 +8,7 @@ namespace Graspea.Flint.CSharp.Tests.Writing;
 
 /// <summary>The hand-written <c>UpdateTarget</c> of flint-chart 1.1.1 in the conversion core: the C# each JSON form is written as,
 /// the shape check against the library's converters, and the written C# compiled and serialised back. No generated member
-/// holds it before the 1.1.1 sync, so it is named here. D: = the flint-chart 1.1.1 d.ts, dist/types-DFtJpR3x.d.ts.</summary>
+/// holds it before the 1.1.1 sync, so it is named here. D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts.</summary>
 public sealed class UpdateTargetValueTests
 {
     private const string Target = "Graspea.Flint.UpdateTarget";
@@ -16,7 +16,7 @@ public sealed class UpdateTargetValueTests
     private static string? Write(string json) => new ValueWriter(new SortedSet<string>()).Typed(JsonReader.Parse(json), Target);
 
     // source: UpdateTarget.Key and UpdateTarget.Where for a selector with nothing else, the object initialisers of UpdateTarget,
-    // TargetVisual, SemanticElement, TargetSelector and FilterValue for every other shape; D:12-22, D:43-89, D:487-495
+    // TargetVisual, SemanticElement, TargetSelector and FilterValue for every other shape; D:12-22, D:43-89, D:509-517
     [TestCase("""{"select":{"key":{"region":"Asia","year":2024}}}""", """UpdateTarget.Key(new() { ["region"] = "Asia", ["year"] = 2024 })""")]
     [TestCase("""{"select":{"key":{"region":"Asia"},"visual":{"kind":"path"}}}""",
         """UpdateTarget.Key(new() { ["region"] = "Asia" }, new TargetVisual { Kind = "path" })""")]

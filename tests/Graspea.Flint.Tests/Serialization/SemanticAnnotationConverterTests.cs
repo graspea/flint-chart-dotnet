@@ -69,7 +69,7 @@ public sealed class SemanticAnnotationConverterTests
         Assert.That((Action)(() => Read(json)), Throws.InstanceOf<JsonException>());
     }
 
-    // source: flint-chart 1.1.1 src/core/field-semantics.ts:93 (divergingNeutral?: number | false) and :119
+    // source: flint-chart 1.2.1 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and :129
     // (percentScale?: 'fraction' | 'percent'), declared after divergingMidpoint and polarity; design §5.2 (fixed
     // declaration order)
     [Test]
@@ -107,7 +107,7 @@ public sealed class SemanticAnnotationConverterTests
             Is.EqualTo("""{"semanticType":"Profit","divergingNeutral":false}"""));
     }
 
-    // source: flint-chart 1.1.1 src/core/resolve-semantics.ts:737-739 (a number >= 0 is the neutral half-width, a test of
+    // source: flint-chart 1.2.1 src/core/resolve-semantics.ts:738-740 (a number >= 0 is the neutral half-width, a test of
     // `=== undefined` makes null a break like false) and the maintainer's decision (null reads as Break, which writes false;
     // a negative number is kept for the validator to report)
     [TestCase("false", null, true, "false")]
@@ -124,7 +124,7 @@ public sealed class SemanticAnnotationConverterTests
     }
 
     // source: design §5.1 (a value of another type is malformed input: JsonException, numbers strict); flint-chart 1.1.1
-    // src/core/field-semantics.ts:93, :119 declare only these types; CHANGELOG [Unreleased], Changed (modelling the members
+    // src/core/field-semantics.ts:103, :129 declare only these types; CHANGELOG [Unreleased], Changed (modelling the members
     // makes off-type values throw on read, where they were kept in Extensions)
     [TestCase("""{"semanticType":"Percentage","percentScale":1}""")]
     [TestCase("""{"semanticType":"Percentage","percentScale":""}""")]

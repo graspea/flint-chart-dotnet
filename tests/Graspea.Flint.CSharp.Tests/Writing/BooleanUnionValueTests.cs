@@ -5,7 +5,7 @@ namespace Graspea.Flint.CSharp.Tests.Writing;
 
 /// <summary>The hand-written <c>boolean | object</c> unions of flint-chart 1.1.1 in the conversion core: the C# each JSON form
 /// is written as, and the shape check against the library's converters. No generated member holds them before the 1.1.1
-/// sync, so they are named here. D: = the flint-chart 1.1.1 d.ts, dist/types-DFtJpR3x.d.ts.</summary>
+/// sync, so they are named here. D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts.</summary>
 public sealed class BooleanUnionValueTests
 {
     private const string Fill = "Graspea.Flint.SparseFill";
@@ -15,7 +15,7 @@ public sealed class BooleanUnionValueTests
     private static string? Write(string type, string json) => new ValueWriter(new SortedSet<string>()).Typed(JsonReader.Parse(json), type);
 
     // source: the implicit conversion from bool and the object initialiser of SparseFill, TitleWrap and InteractionDefaults;
-    // D:5734-5755 (sparseFill, titleWrap) and D:3495-3506 (InteractionDefaults)
+    // D:6102-6123 (sparseFill, titleWrap) and D:3690-3701 (InteractionDefaults)
     [TestCase(Fill, "true", "true")]
     [TestCase(Fill, "false", "false")]
     [TestCase(Fill, "{\"share\":0.9,\"barCap\":160}", "new SparseFill { Share = 0.9, BarCap = 160 }")]

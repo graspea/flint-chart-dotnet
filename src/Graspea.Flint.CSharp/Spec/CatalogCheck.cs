@@ -161,7 +161,7 @@ internal sealed class CatalogCheck
         }
     }
 
-    /// <summary>The templates of the Excel shared path (src/excel/assemble.ts:265-311 of flint-chart 1.1.1), as the validator's <c>Excel</c>.</summary>
+    /// <summary>The templates of the Excel shared path (src/excel/assemble.ts:310-360 of flint-chart 1.2.1), as the validator's <c>Excel</c>.</summary>
     private static readonly string[] ExcelSharedPath =
         ["Area Chart", "Bar Chart", "Grouped Bar Chart", "Stacked Bar Chart", "Line Chart", "Scatter Plot", "Connected Scatter Plot", "Pie Chart", "Donut Chart"];
 
@@ -474,7 +474,7 @@ internal sealed class CatalogCheck
     /// <summary>The version that retired a member of the template on a backend (<c>generator/retired.json</c>), or null.</summary>
     private string? Retired(BackendTemplateRow t, string member) => Catalog.RetiredIn($"catalog.chartTypes[{ChartTypeName}].backends.{t.Backend}.{member}");
 
-    /// <summary><c>normalizeChartProperties</c> (src/core/normalize-properties.ts:55-84 of flint-chart 1.1.1): a value equal to
+    /// <summary><c>normalizeChartProperties</c> (src/core/normalize-properties.ts:55-84 of flint-chart 1.2.1): a value equal to
     /// an option value under <c>sameOptionValue</c> (===, or for two arrays the same length with every entry ===), a value the
     /// def's <c>accepts</c> predicate holds for (flint-chart 1.1.0+, <see cref="AcceptsKeeps"/>), or a string equal to an
     /// option label ignoring case and surrounding whitespace.</summary>
@@ -518,7 +518,7 @@ internal sealed class CatalogCheck
     /// <summary><c>CUSTOM_COLORS</c> (src/vegalite/templates/map-style.ts:74).</summary>
     private static readonly string[] CustomColors = ["sea", "land", "coast", "border", "noData", "graticule", "disputed"];
 
-    /// <summary><c>isBoundaryFile</c> (src/chart-types/boundaries.ts:63-80 of flint-chart 1.1.1), as the validator's
+    /// <summary><c>isBoundaryFile</c> (src/chart-types/boundaries.ts:63-80 of flint-chart 1.2.1), as the validator's
     /// <c>Accepts.IsBoundaryFile</c>: a URL (a non-blank string, or an object with a non-blank <c>coarse</c> or
     /// <c>medium</c> and nothing else stated for the other) or an object <c>values</c>, not both, with <c>feature</c>,
     /// <c>ids</c>, <c>key</c>, <c>disputed</c> and <c>attribution</c> well-formed where present (<c>null</c> is
@@ -547,7 +547,7 @@ internal sealed class CatalogCheck
             && (value.Get("attribution") is not { } attribution || attribution.IsString || (attribution.IsObject && attribution.Get("text") is { IsString: true }));
     }
 
-    /// <summary><c>isCustomMapStyle</c> (src/vegalite/templates/map-style.ts:78-84 of flint-chart 1.1.1), as the
+    /// <summary><c>isCustomMapStyle</c> (src/vegalite/templates/map-style.ts:78-84 of flint-chart 1.2.1), as the
     /// validator's <c>Accepts.IsCustomMapStyle</c>: an object with at least one member, each <c>base</c> naming one of
     /// <c>MAP_STYLES</c> or a colour of <c>CUSTOM_COLORS</c> set to a non-blank string.</summary>
     private static bool IsCustomMapStyle(JsonItem value) =>
@@ -555,7 +555,7 @@ internal sealed class CatalogCheck
             ? m.Value.IsString && Array.IndexOf(MapStyles, m.Value.Value) >= 0
             : Array.IndexOf(CustomColors, m.Key) >= 0 && m.Value.IsString && m.Value.Value!.Trim(JsWhiteSpace).Length > 0);
 
-    /// <summary>The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.0), as the
+    /// <summary>The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.1), as the
     /// validator's <c>Accepts.IsLongitudeLatitude</c>: an array of exactly two JSON numbers that are finite (<c>1e400</c>
     /// reads as Infinity, and may not parse at all), the longitude within 180 and the latitude within 90.</summary>
     private static bool IsLongitudeLatitude(JsonItem value) =>

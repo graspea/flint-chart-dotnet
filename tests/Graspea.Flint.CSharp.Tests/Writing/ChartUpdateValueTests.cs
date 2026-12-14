@@ -8,15 +8,15 @@ namespace Graspea.Flint.CSharp.Tests.Writing;
 
 /// <summary>The generated discriminated unions of flint-chart 1.1.1 (<c>ChartUpdateOp</c>, <c>FreeformOverlayBody</c>) and the
 /// <c>ChartUpdate</c> that holds them, in the conversion core: the C# each JSON value is written as, the shape check against
-/// the library's converters, and the written C# compiled and serialised back. D: = the flint-chart 1.1.1 d.ts,
-/// dist/types-DFtJpR3x.d.ts (ChartUpdateOp at :331-386, ChartUpdate at :389-392).</summary>
+/// the library's converters, and the written C# compiled and serialised back. D: = the flint-chart 1.2.1 d.ts,
+/// dist/types-Cn5G_-_B.d.ts (ChartUpdateOp at :348-408, ChartUpdate at :411-414).</summary>
 public sealed class ChartUpdateValueTests
 {
     private static string? Write(string json, string type) => new ValueWriter(new SortedSet<string>()).Typed(JsonReader.Parse(json), type);
 
     // source: NameTables.Unions (the class each discriminator names, the unknown class for any other) and docs/generator.md
     // "Discriminated unions" (the derived class writes its discriminator itself; a required member whose type admits null is
-    // written as null when unset); D:331-392
+    // written as null when unset); D:348-414
     [TestCase("ChartUpdateOp", """{"op":"set-order","scope":"category","field":"region","values":["Africa","Asia"]}""",
         """"new SetOrderOp { Scope = "category", Field = "region", Values = JsonNode.Parse("""["Africa","Asia"]""") }"""")]
     [TestCase("ChartUpdateOp", """{"target":{"select":{"key":{"region":"Asia"}}},"op":"annotate-text","value":{"text":"Peak","style":{"fontWeight":600}}}""",

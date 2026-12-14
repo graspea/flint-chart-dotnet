@@ -86,7 +86,7 @@ public sealed partial class ChartValidatorTests
         yield return SpecCase("waterfall explicit last total", "Waterfall Chart", [("x", "city"), ("y", "revenue")], null, "cannot mark a final total", totals: "last"); // waterfall.ts:32-34
     }
 
-    // source: src/excel/templates/*.ts of flint-chart 1.1.1 (each case names its template line) and src/core/resolve-semantics.ts:565-582, :601-607, :700-707 (the spec decides the type)
+    // source: src/excel/templates/*.ts of flint-chart 1.2.1 (each case names its template line) and src/core/resolve-semantics.ts:566-583, :602-608, :701-708 (the spec decides the type)
     [TestCaseSource(nameof(SpecDecidedExcelRules))]
     public void Excel_SpecDecidedRule_IsReportedWithoutRows(Action<ChartAssemblyInput> spec, string? channel, string reason)
     {
@@ -110,7 +110,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: resolve-semantics.ts:575-582 of flint-chart 1.1.1 (ISO hack from quantitative only), :700-707 (aggregate), :565-573 (explicit type over the semantic type)
+    // source: resolve-semantics.ts:576-583 of flint-chart 1.2.1 (ISO hack from quantitative only), :701-708 (aggregate), :566-574 (explicit type over the semantic type)
     [Test]
     public void Excel_TypesTheRowsDecide_AreSkippedWithoutRows()
     {
@@ -327,8 +327,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/excel/assemble.ts:271-276 of flint-chart 1.1.1 (seriesCand = encodings.group ? 'group' : a categorical
-    // color: the series of every shared-path template but Pie and Donut, which read none, :278-282); the Excel Line template does not declare
+    // source: src/excel/assemble.ts:316-320 of flint-chart 1.2.1 (seriesCand = encodings.group ? 'group' : a categorical
+    // color: the series of every shared-path template but Pie and Donut, which read none, :322-326); the Excel Line template does not declare
     // group (src/excel/templates/line.ts:8); probes.json channelReads
     [Test]
     public void Excel_GroupOnALineChart_IsReadAsTheSeries()
@@ -345,8 +345,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/excel/assemble.ts:294 of flint-chart 1.1.1 (dashField = fieldOf('strokeDash')), :404-449 (the series
-    // descriptors and formats off the XY path) and :588-592 (the legend shows for a series or a dash field)
+    // source: src/excel/assemble.ts:338 of flint-chart 1.2.1 (dashField = fieldOf('strokeDash')), :448-493 (the series
+    // descriptors and formats off the XY path) and :697-699 (the legend shows for a series or a dash field)
     [Test]
     public void Excel_StrokeDashWithAField_IsRead()
     {
@@ -415,8 +415,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/excel/assemble.ts:295-296 and :321-378 of flint-chart 1.1.1 (size and order are read on the XY path: a
-    // Scatter or Connected Scatter Plot, mapping.xy, :283-284, and a Line Chart over quantitative x and y, numericXLine, :310-315)
+    // source: src/excel/assemble.ts:339-340 and :379-415 of flint-chart 1.2.1 (size and order are read on the XY path: a
+    // Scatter or Connected Scatter Plot, mapping.xy, :327-328, and a Line Chart over quantitative x and y, numericXLine, :353-364)
     [Test]
     public void Excel_SizeAndOrder_AreReadOnTheXyPath()
     {
@@ -466,7 +466,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/excel/assemble.ts:278-282 of flint-chart 1.1.1 (a Pie or Donut Chart takes color, else x, as the slice and size, else theta,
+    // source: src/excel/assemble.ts:322-326 of flint-chart 1.2.1 (a Pie or Donut Chart takes color, else x, as the slice and size, else theta,
     // else y, as the value; a bound encoding of any shape shadows the next) and src/excel/templates/histogram.ts:19, :25
     // (y is the value without an x field)
     [Test]
@@ -524,7 +524,7 @@ public sealed partial class ChartValidatorTests
     private static string[] ExcelErrors(ChartAssemblyInput input) =>
         Issues(input, FlintBackend.Excel, "excel_unsupported").Select(i => $"{i.Path}: {i.Message}").ToArray();
 
-    // source: src/excel/assemble.ts:202, :217, :226 of flint-chart 1.1.1 (the templates read convertedData) and src/core/resolve-semantics.ts:440-501
+    // source: src/excel/assemble.ts:227, :242, :250-259 (call :251) of flint-chart 1.2.1 (the templates read convertedData) and src/core/resolve-semantics.ts:441-502
     // (convertTemporalData writes every value of a temporal key of the first row as a string: a YearMonth 202501 is
     // "2025-01", a timestamp an ISO date-time, null "null"); src/excel/templates/histogram.ts:25-27 (Number of each value);
     // probe cases "histogram with an empty x field and a numeric empty key", "... a YearMonth empty key" and "histogram of
@@ -554,7 +554,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:440-501 of flint-chart 1.1.1 and src/excel/templates/radar.ts:45-47 (String of each converted metric):
+    // source: src/core/resolve-semantics.ts:441-502 of flint-chart 1.2.1 and src/excel/templates/radar.ts:45-47 (String of each converted metric):
     // three spellings of one YearMonth, or of one untyped date, are one metric; probe case "radar with one YearMonth metric
     // in three spellings"
     [Test]
@@ -576,8 +576,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:440-501 of flint-chart 1.1.1 and src/excel/templates/pyramid.ts:38-41 (the non-null distinct converted
-    // values): a null date is the string "null", a missing one "undefined", and 2024 and "2024" of a Year are one group, a two-digit Year string is its four-digit year (expandToFullYear, :424-431) and a fractional Year its floor (:475-476);
+    // source: src/core/resolve-semantics.ts:441-502 of flint-chart 1.2.1 and src/excel/templates/pyramid.ts:38-41 (the non-null distinct converted
+    // values): a null date is the string "null", a missing one "undefined", and 2024 and "2024" of a Year are one group, a two-digit Year string is its four-digit year (expandToFullYear, :425-432) and a fractional Year its floor (:476-477);
     // probe cases "pyramid with a date color and a null" and "pyramid with a Year color as numbers and strings"
     [Test]
     public void Excel_PyramidGroups_AreCountedAfterTheTemporalConversion()
@@ -600,7 +600,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:440-501 of flint-chart 1.1.1 and src/excel/templates/waterfall.ts:22, :32 (resolveTotalsMode over the
+    // source: src/core/resolve-semantics.ts:441-502 of flint-chart 1.2.1 and src/excel/templates/waterfall.ts:22, :32 (resolveTotalsMode over the
     // finite converted values): YearMonth values are strings, so no last value reconciles; probe case "waterfall of a
     // quantitative YearMonth y"
     [Test]
@@ -618,8 +618,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:440-501 of flint-chart 1.1.1 and src/excel/templates/candlestick.ts:40-53 (new Date of each converted
-    // x): a null date is "null", an invalid date; a Date 20250102 is "2025-01-02"; a month-name date is an ISO date; a seconds or a milliseconds timestamp is its ISO instant (isLikelyTimestamp and timestampToMs, :235-243, read at :477-478); probe
+    // source: src/core/resolve-semantics.ts:441-502 of flint-chart 1.2.1 and src/excel/templates/candlestick.ts:41-54 (new Date of each converted
+    // x): a null date is "null", an invalid date; a Date 20250102 is "2025-01-02"; a month-name date is an ISO date; a seconds or a milliseconds timestamp is its ISO instant (isLikelyTimestamp and timestampToMs, :236-244, read at :478-479); probe
     // cases "candlestick with a null first date" and "candlestick with month-name dates out of order"
     [Test]
     public void Excel_CandlestickRows_AreReadAfterTheTemporalConversion()
@@ -640,8 +640,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:466-470 of flint-chart 1.1.1 (readIsoTimestamp first, a calendar grain being
-    // SEMANTIC_LEVEL >= Date, :360-366), src/core/temporal-parse.ts:87-106 (a midnight under a calendar grain is its date
+    // source: src/core/resolve-semantics.ts:467-471 of flint-chart 1.2.1 (readIsoTimestamp first, a calendar grain being
+    // SEMANTIC_LEVEL >= Date, :361-367), src/core/temporal-parse.ts:87-106 (a midnight under a calendar grain is its date
     // whatever its zone; a zoneless time is written with seconds and T; a zoned time is kept) and src/excel/templates/radar.ts:45-47;
     // each outcome from assembleExcel of flint-chart 1.1.1 (TZ=UTC); probe cases "radar with one Date metric as midnights in
     // two zones and a date", "radar with DateTime midnights in two zones and a date" and "radar with an untyped time in two
@@ -679,8 +679,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/resolve-semantics.ts:466-470 and src/core/temporal-parse.ts:87-106 of flint-chart 1.1.1 (as above),
-    // src/excel/templates/pyramid.ts:38-41 (the distinct converted groups) and candlestick.ts:40-45 (new Date of each converted
+    // source: src/core/resolve-semantics.ts:467-471 and src/core/temporal-parse.ts:87-106 of flint-chart 1.2.1 (as above),
+    // src/excel/templates/pyramid.ts:38-41 (the distinct converted groups) and candlestick.ts:41-46 (new Date of each converted
     // x, strictly increasing); each outcome from assembleExcel of flint-chart 1.1.1 (TZ=UTC); probe cases "pyramid with a Date
     // color of one midnight as a timestamp and a date", "pyramid with an untyped color of one time in two spellings",
     // "candlestick with a Date midnight 12 hours behind UTC and a time that day", "candlestick with Date midnights in two zones
@@ -713,7 +713,7 @@ public sealed partial class ChartValidatorTests
     }
 
     // source: ECMA-262 Date.parse (a date-time without an offset is local time; a date, Z or an offset is one instant) and
-    // src/excel/templates/candlestick.ts:40-45 of flint-chart 1.1.1 (new Date of each converted x, strictly increasing);
+    // src/excel/templates/candlestick.ts:41-46 of flint-chart 1.2.1 (new Date of each converted x, strictly increasing);
     // assembleExcel of flint-chart 1.1.1: [13:00Z, 12:00] throws with TZ=UTC and Asia/Tokyo and assembles with
     // America/New_York, [12:00Z, 13:00] throws with Asia/Tokyo only, [13:00, 12:00] throws in all three
     [Test]
@@ -731,11 +731,11 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: src/core/decisions.ts:143-164 (dateCadence: whole months within 4 days whatever the day or time, else the least
+    // source: src/core/decisions.ts:145-166 (dateCadence: whole months within 4 days whatever the day or time, else the least
     // gap when it divides every gap, else gaps within a quarter of the usual one, else midnight dates at their common step),
-    // :198-205 and :216-223 (readsAsSnapshots: nine to fifty dates are snapshots when they fill under half the periods) of
-    // flint-chart 1.1.1, :343-345 (snapshots on a banded axis are ordinal) and src/excel/templates/boxplot.ts:12-13 (a
-    // temporal x throws); each outcome from assembleExcel of flint-chart 1.1.1
+    // :200-207 and :218-225 (readsAsSnapshots: nine to fifty dates are snapshots when they fill under half the periods) of
+    // flint-chart 1.2.1, :345-347 (snapshots on a banded axis are ordinal) and src/excel/templates/boxplot.ts:12-13 (a
+    // temporal x throws); each outcome from assembleExcel of flint-chart 1.2.1
     // (TZ=UTC); probe cases "boxplot x of …"
     [Test]
     public void Excel_BoxplotDates_ReadAsSnapshotsByTheirCadence()

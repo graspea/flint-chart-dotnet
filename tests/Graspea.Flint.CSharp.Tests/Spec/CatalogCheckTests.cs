@@ -159,7 +159,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.1.1 src/core/normalize-properties.ts:63-65 (a value the def's accepts holds for is kept) with
+    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:63-65 (a value the def's accepts holds for is kept) with
     // isBoundaryFile (src/chart-types/boundaries.ts:63-80) for boundaries and isCustomMapStyle
     // (src/vegalite/templates/map-style.ts:55, :74, :78-84) for mapStyle, which only the Vega-Lite Map and Choropleth declare;
     // the same cases as the validator's ChartValidatorTests.Warnings_InvalidOptionValue_KeepsWhatAnAcceptsPredicateTakes, and
@@ -246,7 +246,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.2.0 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
+    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
     // finite numbers, |longitude| <= 180 and |latitude| <= 90); 1.1.1 has no accepts on it, so the predicate is applied to a
     // hand-built row; the same cases as the validator's ChartValidatorTests.Accepts_ProjectionCenter_KeepsAnyLongitudeLatitudePairInRange
     [TestCase("[15,0]", true)]
@@ -279,7 +279,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.1.1 src/core/normalize-properties.ts:97 (", or <acceptsLabel>" after the options in the
+    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:97 (", or <acceptsLabel>" after the options in the
     // invalid-option-value warning) and the acceptsLabel of the Vega-Lite Map boundaries in Catalog.g.cs; the validator's
     // message, as ValidationRun.PropertyChecks writes it
     [Test]
@@ -506,7 +506,7 @@ public sealed class CatalogCheckTests
         Assert.That(issues[0].End, Is.EqualTo(19));
 
         // source: flint-chart 1.0.0 d.ts (interaction_spec; chart_spec label, source and chrome are modelled) and flint-chart
-        // 1.1.1 src/core/types.ts:1456 (updates, modelled as ChartAssemblyInput.Updates)
+        // 1.2.1 src/core/types.ts:1491 (updates, modelled as ChartAssemblyInput.Updates)
         var modelled = Check("{\"interaction_spec\":{},\"updates\":[],\"chart_spec\":{\"chartType\":\"Line Chart\",\"label\":\"L\",\"source\":\"S\",\"chrome\":false,\"encodings\":{\"x\":\"a\",\"y\":\"b\"}}}");
         Assert.That(modelled.Where(i => i.Code == "unknown_key").Select(Describe), Is.Empty);
     }

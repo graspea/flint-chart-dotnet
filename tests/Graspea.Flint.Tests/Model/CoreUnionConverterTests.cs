@@ -47,7 +47,7 @@ public sealed class CoreUnionConverterTests
         Assert.That(none!.Text, Is.Null);
     }
 
-    // source: flint-chart 1.2.0 src/core/types.ts (bins?: number | 'auto')
+    // source: flint-chart 1.2.1 src/core/types.ts (bins?: number | 'auto')
     [Test]
     public void ColorBins_CountAndAuto_RoundTrip()
     {
@@ -230,8 +230,8 @@ public sealed class CoreUnionConverterTests
         Assert.That(JsonSerializer.Deserialize<PercentScale?>("null"), Is.Null);
     }
 
-    // source: flint-chart 1.1.1 src/core/field-semantics.ts:93 (divergingNeutral?: number | false) and
-    // src/core/resolve-semantics.ts:737-739 (a number >= 0 is the half-width; null, like false, is a break, since only
+    // source: flint-chart 1.2.1 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and
+    // src/core/resolve-semantics.ts:738-740 (a number >= 0 is the half-width; null, like false, is a break, since only
     // `=== undefined` means unset); the maintainer's decision (DivergingNeutral: implicit from double, Break written as false,
     // null read as Break, a negative number kept)
     [Test]
@@ -293,7 +293,7 @@ public sealed class CoreUnionConverterTests
 
     // source: design §5.1 (a value of another shape is malformed input: JsonException); D:2168 (chrome is false or an
     // object, never true), D:4831 (the object form of source requires text); flint-chart 1.1.1
-    // src/core/field-semantics.ts:93 (divergingNeutral is a number or false, never true, a string or an object)
+    // src/core/field-semantics.ts:103 (divergingNeutral is a number or false, never true, a string or an object)
     [TestCase(typeof(ChartChrome), "true")]
     [TestCase(typeof(ChartChrome), "\"none\"")]
     [TestCase(typeof(ChartSource), "1")]

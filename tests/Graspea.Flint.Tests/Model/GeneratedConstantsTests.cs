@@ -28,8 +28,8 @@ public sealed class GeneratedConstantsTests
 
     // source: ir/flint-ir.json catalog.channels (the union of the core constant and the declared channels: 29 on
     // flint-chart 1.1.1, with theta from the Excel and Image-Charts Pie and Donut Chart, and strokeWidth and text from the
-    // Vega-Lite and Plotly Map, src/vegalite/templates/map.ts:974 and src/plotly/templates/map.ts:181, text also from their
-    // Choropleth, src/vegalite/templates/map.ts:1362 and src/plotly/templates/choropleth.ts:75)
+    // Vega-Lite and Plotly Map, src/vegalite/templates/map.ts:1038 and src/plotly/templates/map.ts:181, text also from their
+    // Choropleth, src/vegalite/templates/map.ts:1436 and src/plotly/templates/choropleth.ts:75)
     // (with the obsolete generator/retired.json entries, which keep their constant: design §7.8)
     [Test]
     public void Channel_ConstantsEqualTheIrChannelUnion()

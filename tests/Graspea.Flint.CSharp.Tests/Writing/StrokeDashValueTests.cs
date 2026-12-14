@@ -5,14 +5,14 @@ namespace Graspea.Flint.CSharp.Tests.Writing;
 
 /// <summary>The hand-written <c>StrokeDash</c> of flint-chart 1.1.1 in the conversion core: the C# each JSON form is written as,
 /// and the shape check against the library's converter. No generated member holds it before the 1.1.1 sync, so it is named
-/// here. D: = the flint-chart 1.1.1 d.ts, dist/types-DFtJpR3x.d.ts.</summary>
+/// here. D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts.</summary>
 public sealed class StrokeDashValueTests
 {
     private const string Dash = "Graspea.Flint.StrokeDash";
 
     private static string? Write(string json) => new ValueWriter(new SortedSet<string>()).Typed(JsonReader.Parse(json), Dash);
 
-    // source: the implicit conversions of StrokeDash (string, double[]); D:246-247 (strokeDash?: readonly number[] | 'dash' |
+    // source: the implicit conversions of StrokeDash (string, double[]); D:263-264 (strokeDash?: readonly number[] | 'dash' |
     // 'dashed' | 'dot' | 'dotted')
     [TestCase("\"dot\"", "\"dot\"")]
     [TestCase("\"dashed\"", "\"dashed\"")]

@@ -725,7 +725,7 @@ public sealed partial class ChartValidatorTests
         Assert.That((issue.Path, issue.Field), Is.EqualTo(("data.values[1].v", "v")));
     }
 
-    // source: src/core/temporal-parse.ts:87-106 and src/core/resolve-semantics.ts:452-457, :466-470 of flint-chart 1.1.1
+    // source: src/core/temporal-parse.ts:87-106 and src/core/resolve-semantics.ts:453-458, :467-471 of flint-chart 1.2.1
     // (every backend converts the rows: a zoneless midnight in a temporal key of the first row whose semantic type is a
     // calendar grain is its date, a time of day stays zoneless and is read in the viewer's time); convertTemporalData of
     // flint-chart 1.1.1 on each case; the catalog's Month is ordinal, so a Month key is temporal only when its values read
@@ -842,9 +842,9 @@ public sealed partial class ChartValidatorTests
         Assert.That(Issues(Grouped(13), FlintBackend.Excel, "excel_unsupported").Single().Channel, Is.EqualTo(new Channel("group")));
     }
 
-    // source: resolveTemporalEncoding (src/core/decisions.ts:318-347 of flint-chart 1.1.1, as of 1.0.0: a temporal x or y on
-    // a banded chart type such as Boxplot is ordinal when readsAsSnapshots, :343-345, and up to eight distinct dates are
-    // snapshots, :219) and boxplot.ts:12-13 (a temporal x throws); design §6 (an undecidable type reports no Error)
+    // source: resolveTemporalEncoding (src/core/decisions.ts:320-349 of flint-chart 1.2.1, as of 1.0.0: a temporal x or y on
+    // a banded chart type such as Boxplot is ordinal when readsAsSnapshots, :345-347, and up to eight distinct dates are
+    // snapshots, :221) and boxplot.ts:12-13 (a temporal x throws); design §6 (an undecidable type reports no Error)
     [Test]
     public void Excel_BoxplotDateX_ReportsNoErrorWhileSnapshotsAreUndecided()
     {
