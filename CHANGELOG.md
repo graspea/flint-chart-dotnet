@@ -4,15 +4,29 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no release tracks it ([docs/versioning.md](docs/versioning.md)), so this entry covers 1.2.0 and 1.2.1 against 1.1.1, and names 1.2.0 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
+
+<details>
+<summary>IR diff, flint-chart 1.1.1 → 1.2.1 (from the sync pull request; BREAKING 35 · behavioural 113 · additive 86 · cosmetic 17)</summary>
+
+The release pull request copies the table from the sync pull request here.
+
+</details>
+
 ### Added
 
+- The `flint-chart` 1.2.1 catalog: the Vega-Lite properties `zeroLine_x` and `zeroLine_y` on Boxplot, Bump Chart, Candlestick Chart, Connected Scatter Plot, ECDF Plot, Gantt Chart, Line Chart, Marginal Plot, Radar Chart, Ranged Dot Plot, Regression, Scatter Plot, Slope Chart, Sparkline and Strip Plot, `equalAxes` on Scatter Plot and Marginal Plot, `showPoints` on Slope Chart and `opacity` on Map; and the semantic type `IndexNumber` (`SemanticType.IndexNumber`).
+- The options of `flint-chart` 1.2 on `AssembleOptions`, and the same members on `ThemeCompileDefaults`: `BoxAspect`, `EqualAxes`, `LayoutSearch`, `LayoutSearchTry`, `PlotAspect`, `ReferenceLabels`, `ShapeHold` and `ShortenValueLabels`; `Locale` on `AssembleOptions` only. `Room` on `AssembleOptionsRowNamesAbove` and `Theming.ThemeCompileDefaultsRowNamesAbove` adds px to the band step.
+- The theme members of `flint-chart` 1.2: `AxisRole.Guides`, `AxisRole.Restep` and `AxisRole.Steps`; `CanvasTreatment.Columns`; `FillOpacity` and `VertexFill` on `PointGeometry` and `ThemeMarksPoint`; `ThemeAnnotation.UnitPlacement`; `ThemeLabels.TimeContext`; `ThemeLegend.Frame` and `ThemeLegend.SwatchSize`; `ThemeMarks.StackOrder`; and `ThemeStructureAxis.CrossMeasure` (`AxisRole`).
+- New accepted values of existing `string?` members: `tint` for `PointGeometry.Fill` and `ThemeMarksPoint.Fill`, and `readily` and `sparingly` for `ThemeAnnotationNumberFormatCompact.Show`.
+- The update op `AnnotateReferenceOp` (`annotate-reference`) with `ReferenceAnnotationSpec`: a reference line whose text stands in a gutter past the plot.
 - `Theming.TickDensity`, the `tickDensity` of an axis role from flint-chart 1.2: `sparse`, `normal`, `dense` or a gap in px, assigned as a string or a number, with its converter `Serialization.TickDensityConverter`.
 - `Theming.LegendSwatchSpec`, the `swatch` of a legend from flint-chart 1.2: one symbol for every mark, assigned as a string, or a symbol per mark family (`arc`, `area`, `bar`, `line`, `point`), with its converter `Serialization.LegendSwatchSpecConverter`.
 - `Theming.AxisEnds`, the `ends` of an axis role from flint-chart 1.2: `guide` or `data`, assigned as a string, or per mark kind (`Bars`, `Lines`), with its converter `Serialization.AxisEndsConverter`.
 - `ColorBins`, the `bins` of a colour encoding from flint-chart 1.2: a count of classes or `auto`, assigned as a number or a string, with its converter `Serialization.ColorBinsConverter`.
 - `ChartEncoding.BinsValue` (`ColorBins`), which owns the `bins` key and also holds `auto`.
 - `ChartEncoding.Axis` and `ChartEncoding.Labels` (`axis`, `labels`, flint-chart 1.2): `false` hides the encoding's axis, or only its labels, on Vega-Lite.
-- `SemanticAnnotation.UnitPlacement` (`unitPlacement`, flint-chart 1.2): where the unit is drawn, `title`, `ticks` or `none`.
+- `SemanticAnnotation.UnitPlacement` (`UnitPlacement`; `unitPlacement`, flint-chart 1.2): where the unit is drawn, `Title`, `Ticks` or `None`, or another string through its constructor, with its converter `Serialization.UnitPlacementConverter`.
 - `Theming.AxisRole.TickDensityValue` (`TickDensity`), `Theming.ThemeLegend.SwatchValue` (`LegendSwatchSpec`), `Theming.AxisRole.Ends` (`AxisEnds`) and `Theming.ThemeStructureGrid.CrossMeasure` (`RuleSpec`).
 - `RetainedScale` on `AssembleOptionsRowNamesAbove` and `Theming.ThemeCompileDefaultsRowNamesAbove`, hidden from IntelliSense. It owns the `scale` key that flint-chart 1.2 removed, so that generated code and source-generated contexts reach it without a warning. It is deleted with `Scale`.
 
@@ -29,6 +43,7 @@ All notable changes to this project are documented in this file. The format foll
 - `option_overridden_by_backend` (Info) on Excel names only the options flint-chart 1.2 overwrites (`maxStretchX/Y`; `continuousMarkCrossSection` on Stacked Bar, Grouped Bar, Line and Area; `facetAspectRatioResistance` on Line and Area) and every option but `locale` on the templates that bypass the shared layout. Neither Excel nor Image-Charts reports `locale`, which both read.
 - `invalid_annotation_option` also covers a null entry of `referenceLabels` (`options` or the theme's `compileDefaults`), which the Vega-Lite assembler of flint-chart 1.2 throws on; `flint-cs to-csharp` and `Graspea.Flint.Generators` report it as `FLINT115`.
 - `referenceLabels` is a typed list: `FlintJson.Deserialize` refuses a `referenceLabels` that is not an array. flint-chart 1.2 throws on a non-empty string or an object with a truthy `length` there and assembles any other non-array.
+- `FlintUpstream.Version` is `1.2.1`.
 
 ### Deprecated
 
