@@ -66,6 +66,8 @@ Graspea.Flint.CandlestickChartBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Fli
 Graspea.Flint.CandlestickChartBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.CandlestickChartBuilder<TRow>!
 Graspea.Flint.CanvasTreatment.Columns.get -> double?
 Graspea.Flint.CanvasTreatment.Columns.set -> void
+Graspea.Flint.ChartEncoding.BinsValue.get -> Graspea.Flint.ColorBins?
+Graspea.Flint.ChartEncoding.BinsValue.set -> void
 Graspea.Flint.ColorBins
 Graspea.Flint.ColorBins.Count.get -> double?
 Graspea.Flint.ColorBins.Keyword.get -> string?

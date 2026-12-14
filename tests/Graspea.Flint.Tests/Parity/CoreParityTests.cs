@@ -56,7 +56,7 @@ public sealed class CoreParityTests
         Reverse = true,
         Mid = 0,
         Domain = [-10, 10],
-        Bins = 5,
+        BinsValue = 5,
         Colors = new() { ["Win"] = "#2a9d8f" },
     };
 
@@ -225,6 +225,37 @@ public sealed class CoreParityTests
         Assert.That(members[1]!["element"]!["kind"]!.GetValue<string>(), Is.EqualTo("string"));
         foreach (var json in new[] { """{"scheme":"viridis"}""", """{"scheme":["#000","#fff"]}""" })
         {
+            Assert.That(JsonSerializer.Serialize(JsonSerializer.Deserialize<ChartEncoding>(json)), Is.EqualTo(json));
+        }
+    }
+
+    // source: generator/ir/flint-ir.json types.ChartEncoding.props[bins] (number | 'auto', flint-chart 1.2.1 src/core/types.ts:74)
+    [Test]
+    public void ChartEncodingBins_IrFormsAreNumberOrAuto_LibraryAcceptsAndWritesEach()
+    {
+        var bins = CommittedIr.Root["types"]!["ChartEncoding"]!["props"]!.AsArray().First(p => p!["name"]!.GetValue<string>() == "bins")!["type"]!;
+        var members = bins["kind"]!.GetValue<string>() == "union" ? bins["members"]!.AsArray().Select(m => m!).ToArray() : [bins];
+        var forms = new List<string>();
+        foreach (var member in members)
+        {
+            switch (member["kind"]!.GetValue<string>())
+            {
+                case "number":
+                    forms.Add("5");
+                    break;
+                case "literal" when member["value"]?.ToString() == "auto":
+                    forms.Add("\"auto\"");
+                    break;
+                default:
+                    Assert.Fail($"The IR has a bins form the library does not model: {member.ToJsonString()}");
+                    break;
+            }
+        }
+
+        Assert.That(forms, Is.Not.Empty);
+        foreach (var form in forms)
+        {
+            var json = $$"""{"bins":{{form}}}""";
             Assert.That(JsonSerializer.Serialize(JsonSerializer.Deserialize<ChartEncoding>(json)), Is.EqualTo(json));
         }
     }

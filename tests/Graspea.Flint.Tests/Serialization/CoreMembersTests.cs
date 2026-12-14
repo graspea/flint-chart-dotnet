@@ -24,7 +24,7 @@ public sealed class CoreMembersTests
             Encodings =
             {
                 ["x"] = new ChartEncoding { Field = "region", Title = ChannelTitle.None },
-                ["color"] = new ChartEncoding { Field = "margin", ColorScheme = new[] { "#c0392b", "#f2f2f2", "#2e75b6" }, Title = "Margin", Reverse = true, Mid = 0, Domain = [-10, 10], Bins = 5, Colors = new() { ["Win"] = "#2a9d8f" } },
+                ["color"] = new ChartEncoding { Field = "margin", ColorScheme = new[] { "#c0392b", "#f2f2f2", "#2e75b6" }, Title = "Margin", Reverse = true, Mid = 0, Domain = [-10, 10], BinsValue = 5, Colors = new() { ["Win"] = "#2a9d8f" } },
             },
             Source = new ChartSource { Text = "Open data", Href = "https://example.com/data" },
             Chrome = ChartChrome.None,

@@ -68,10 +68,21 @@ public sealed partial class ChartEncoding
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double[]? Domain { get; set; }
 
-    /// <summary>The <c>bins</c> member, colour channel: quantize a continuous measure into this many bins; <c>0</c> keeps the ramp continuous.</summary>
+    /// <summary>The <c>bins</c> member, colour channel: step a continuous measure into about this many classes (<c>0</c> keeps
+    /// the ramp continuous), or <c>auto</c>, with which flint-chart 1.2 and later choose; flint-chart 1.1 ignores <c>auto</c>.</summary>
     [JsonPropertyName("bins")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public double? Bins { get; set; }
+    public ColorBins? BinsValue { get; set; }
+
+    /// <summary>The count of <see cref="BinsValue"/>; null when it holds <c>auto</c>. Never written as a member of its own.</summary>
+    [JsonPropertyName("bins")]
+    [JsonIgnore]
+    [Obsolete("Use ChartEncoding.BinsValue, which also holds \"auto\"; this member reads null for it.", DiagnosticId = "FLINT0002", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]
+    public double? Bins
+    {
+        get => BinsValue?.Count;
+        set => BinsValue = value is null ? null : (ColorBins)value.Value;
+    }
 
     /// <summary>The <c>colors</c> member, colour channel: colours bound to values, for this chart (the field's <c>colors</c>), such as <c>{ "Win": "#2a9d8f" }</c>.</summary>
     [JsonPropertyName("colors")]

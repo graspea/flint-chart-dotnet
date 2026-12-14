@@ -177,12 +177,18 @@ internal static class SpecShape
                 continue;
             }
 
+            if (member.Key == "bins")
+            {
+                Require(member.Value.IsNull || member.Value.IsNumber || member.Value.IsString, member.Value, $"{path}.bins", $"{path}.bins must be a number or a string.");
+                continue;
+            }
+
             var type = member.Key switch
             {
                 "field" or "sortBy" or "title" => "string",
                 "type" or "aggregate" or "sortOrder" => Literal,
                 "reverse" => "bool",
-                "mid" or "bins" => "double",
+                "mid" => "double",
                 "domain" => "double[]",
                 "colors" => "Dictionary<string, string>",
                 _ => null,

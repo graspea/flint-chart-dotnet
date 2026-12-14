@@ -10,10 +10,15 @@ All notable changes to this project are documented in this file. The format foll
 - `Theming.LegendSwatchSpec`, the `swatch` of a legend from flint-chart 1.2: one symbol for every mark, assigned as a string, or a symbol per mark family (`arc`, `area`, `bar`, `line`, `point`), with its converter `Serialization.LegendSwatchSpecConverter`.
 - `Theming.AxisEnds`, the `ends` of an axis role from flint-chart 1.2: `guide` or `data`, assigned as a string, or per mark kind (`Bars`, `Lines`), with its converter `Serialization.AxisEndsConverter`.
 - `ColorBins`, the `bins` of a colour encoding from flint-chart 1.2: a count of classes or `auto`, assigned as a number or a string, with its converter `Serialization.ColorBinsConverter`.
+- `ChartEncoding.BinsValue` (`ColorBins`), which owns the `bins` key and also holds `auto`.
 
 ### Changed
 
 - The package carries a `net10.0` build beside `net8.0` (`lib/net8.0/` and `lib/net10.0/`). The public API and the JSON output are identical on both; .NET 8 consumers are unaffected and keep the same floor (C# 12, `net8.0`).
+
+### Deprecated
+
+- `ChartEncoding.Bins` (`FLINT0002`): use `ChartEncoding.BinsValue`. `Bins` still sets the count and reads null when the value is `auto` ([docs/deprecations.md](docs/deprecations.md#FLINT0002)).
 
 ### Fixed
 

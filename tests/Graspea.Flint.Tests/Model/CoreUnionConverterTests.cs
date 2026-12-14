@@ -1,4 +1,6 @@
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Graspea.Flint.Serialization;
 using Graspea.Flint.Tests.Support;
 
 namespace Graspea.Flint.Tests.Model;
@@ -106,6 +108,38 @@ public sealed class CoreUnionConverterTests
         Assert.That(encoding.ColorScheme, Is.Null);
         Assert.That(JsonSerializer.Serialize(encoding), Is.EqualTo("{}"));
 #pragma warning restore FLINT0002
+    }
+
+    // source: flint-chart 1.2.1 src/core/types.ts:74 (bins?: number | 'auto'); docs/deprecations.md FLINT0002
+    [Test]
+    public void ChartEncoding_BinsBridge_ReadsCountAndIsNeverWritten()
+    {
+#pragma warning disable FLINT0002
+        var encoding = new ChartEncoding { Bins = 5 };
+        Assert.That(JsonSerializer.Serialize(encoding), Is.EqualTo("""{"bins":5}"""));
+        Assert.That(encoding.BinsValue!.Count, Is.EqualTo(5));
+        encoding.BinsValue = "auto";
+        Assert.That(encoding.Bins, Is.Null);
+        Assert.That(JsonSerializer.Serialize(encoding), Is.EqualTo("""{"bins":"auto"}"""));
+        encoding.Bins = null;
+        Assert.That(encoding.BinsValue, Is.Null);
+        Assert.That(JsonSerializer.Serialize(encoding), Is.EqualTo("{}"));
+#pragma warning restore FLINT0002
+    }
+
+    // source: System.Text.Json (an ignored property claims its CLR name unless it has an explicit name)
+    [Test]
+    public void ChartEncoding_UnknownBinsKey_StaysInExtensions()
+    {
+        const string json = """{"bins":5,"Bins":7}""";
+        var options = new JsonSerializerOptions { TypeInfoResolver = new DefaultJsonTypeInfoResolver() };
+        var read = JsonSerializer.Deserialize<ChartEncoding>(json, options)!;
+        Assert.That(read.BinsValue!.Count, Is.EqualTo(5));
+        Assert.That(read.Extensions!["Bins"].GetDouble(), Is.EqualTo(7));
+        JsonAssert.Equal(json, JsonSerializer.Serialize(read, options));
+
+        const string document = """{"data":{"values":[]},"chart_spec":{"chartType":"Bar Chart","encodings":{"color":{"field":"b","bins":5,"Bins":7}}}}""";
+        JsonAssert.Equal(document, FlintJson.Serialize(FlintJson.Deserialize(document)!));
     }
 
     // source: D:3644 and design §5.2 (absent members are omitted): an unset title is omitted, ChannelTitle.None is written

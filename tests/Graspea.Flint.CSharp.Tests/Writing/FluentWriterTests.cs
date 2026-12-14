@@ -222,6 +222,14 @@ public sealed class FluentWriterTests
     // InteractionPresetOptions["navigate"] = NavigateOptions; ChartEncoding title, reverse, mid,
     // domain, bins, colors; SemanticAnnotation colors, polarity) and design §12.4.1 (a member the builder has a method for
     // is written with it; a value holding a null is assigned in Configure, because the builder copies through JSON)
+    // source: flint-chart 1.2.1 src/core/types.ts:74 (bins?: number | 'auto')
+    [Test]
+    public void Convert_EncodingBinsAuto_IsBinsValue()
+    {
+        var chain = Chain(Convert(Doc("Bar Chart", "{\"x\":{\"field\":\"a\",\"bins\":\"auto\"}}")));
+        Assert.That(chain, Does.Contain(".X(new ChartEncoding { Field = \"a\", BinsValue = \"auto\" })"));
+    }
+
     [Test]
     public void Convert_Upstream100CoreMembers()
     {
@@ -234,7 +242,7 @@ public sealed class FluentWriterTests
         Assert.That(chain, Is.EqualTo(new[]
         {
             "Chart.Bar(Rows)",
-            ".X(new ChartEncoding { Field = \"a\", Title = \"A\", Reverse = true, Mid = 0, Domain = [0, 1], Bins = 4, Colors = new() { [\"x\"] = \"#000\" } })",
+            ".X(new ChartEncoding { Field = \"a\", Title = \"A\", Reverse = true, Mid = 0, Domain = [0, 1], BinsValue = 4, Colors = new() { [\"x\"] = \"#000\" } })",
             ".Label(\"Figure 2\")",
             ".Source(new ChartSource { Text = \"Open data\", Href = \"https://example.com\" })",
             ".Chrome(ChartChrome.None)",
