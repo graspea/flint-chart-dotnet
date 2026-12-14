@@ -176,6 +176,9 @@ describe('extract/fixtures', () => {
       for (const backend of all) assert.deepEqual(outcome(title)[backend], { throws: false, warnings: [] }, `${title} on ${backend}`);
     }
     for (const backend of all) assert.deepEqual(outcome('bar with an invalid locale')[backend], { throws: false, warnings: ['unknown-locale'] }, `bar with an invalid locale on ${backend}`);
+    // source: flint-chart 1.2.1 src/vegalite/note-room.ts:330 (the reference labels of the options, or of the theme's compile defaults, are read for their axis)
+    assert.deepEqual(throwing('bar with a null reference label'), ['vegalite']);
+    assert.deepEqual(throwing('bar with a theme whose compile defaults hold a null reference label'), ['vegalite']);
     // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28 (requireQuantitativeAxes takes a temporal x), src/excel/templates/scatter.ts:11, :21; src/image-charts/assemble.ts still requires quantitative x and y
     assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, false);
     assert.deepEqual(throwing('scatter with a typed temporal x'), ['image-charts']);

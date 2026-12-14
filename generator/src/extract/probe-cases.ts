@@ -276,7 +276,7 @@ const cases: Array<[string, Doc, true?]> = [
   ['bar with an invalid locale', bar((i) => (i.options = { locale: 'xx-invalid' }))],
   ['bar with a German locale', bar((i) => (i.options = { locale: 'de' }))],
   ['bar with a null reference label', bar((i) => (i.options = { referenceLabels: [null] }))],
-  ['bar with reference labels that are not an array', bar((i) => (i.options = { referenceLabels: 'Target' }))],
+  ['bar with a theme whose compile defaults hold a null reference label', bar((i) => (i.theme_spec = { compileDefaults: { referenceLabels: [null] } }))],
   ['scatter with a typed temporal x', datedScatter('Scatter Plot', { field: 'day', type: 'temporal' })],
   ['scatter with ISO dates as x', datedScatter('Scatter Plot', { field: 'day' })],
   ['connected scatter with a typed temporal x', datedScatter('Connected Scatter Plot', { field: 'day', type: 'temporal' }, { order: { field: 'day' } })],
