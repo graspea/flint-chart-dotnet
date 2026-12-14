@@ -40,6 +40,7 @@ public sealed partial class ChartEncoding
 
     /// <summary>The scheme name of <see cref="ColorScheme"/>; null when the scheme is a list of colour stops. Never written
     /// as a member of its own.</summary>
+    [JsonPropertyName("scheme")]
     [JsonIgnore]
     [Obsolete("Use ChartEncoding.ColorScheme, which also holds an array of colour stops.", DiagnosticId = "FLINT0002", UrlFormat = "https://github.com/graspea/flint-chart-dotnet/blob/main/docs/deprecations.md#{0}")]
     public string? Scheme

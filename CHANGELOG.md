@@ -25,6 +25,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- An encoding key spelled exactly `Scheme` was dropped on read; it is now kept in `Extensions` like any other unknown key.
 - A Native AOT app on `net9.0` or later no longer throws "There is no metadata token available for the given member" when a row selector such as `r => r.Month` is resolved against a source-generated `JsonTypeInfo`. The Native AOT sample is now published and run for an app on `net8.0` and on `net10.0`.
 
 ## [1.1.1.1-preview.1] - 2026-11-22

@@ -142,6 +142,21 @@ public sealed class CoreUnionConverterTests
         JsonAssert.Equal(document, FlintJson.Serialize(FlintJson.Deserialize(document)!));
     }
 
+    // source: System.Text.Json (an ignored property claims its CLR name unless it has an explicit name); ChartEncoding.Bins, the same fix
+    [Test]
+    public void ChartEncoding_UnknownSchemeKey_StaysInExtensions()
+    {
+        const string json = """{"scheme":"blues","Scheme":"x"}""";
+        var options = new JsonSerializerOptions { TypeInfoResolver = new DefaultJsonTypeInfoResolver() };
+        var read = JsonSerializer.Deserialize<ChartEncoding>(json, options)!;
+        Assert.That(read.ColorScheme!.Name, Is.EqualTo("blues"));
+        Assert.That(read.Extensions!["Scheme"].GetString(), Is.EqualTo("x"));
+        JsonAssert.Equal(json, JsonSerializer.Serialize(read, options));
+
+        const string document = """{"data":{"values":[]},"chart_spec":{"chartType":"Bar Chart","encodings":{"color":{"field":"b","scheme":"blues","Scheme":"x"}}}}""";
+        JsonAssert.Equal(document, FlintJson.Serialize(FlintJson.Deserialize(document)!));
+    }
+
     // source: flint-chart 1.2.1 src/core/types.ts:86 (axis?: boolean), :88 (labels?: boolean)
     [Test]
     public void ChartEncoding_AxisAndLabels_RoundTrip()
