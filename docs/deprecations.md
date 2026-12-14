@@ -16,6 +16,8 @@ Both diagnostics are warnings, never errors. To silence one for a member you sti
 
 | Member | IR path | Removed in flint-chart | Replacement | Deleted in |
 |---|---|---|---|---|
+| `AssembleOptionsRowNamesAbove.Scale` | `types.AssembleOptions.props[rowNamesAbove].type.props[scale]` | 1.2.0 | none: `Room` adds px where `scale` multiplied the band step | the next breaking window (flint-chart 2.0) |
+| `Theming.ThemeCompileDefaultsRowNamesAbove.Scale` | `types.ThemeCompileDefaults.props[rowNamesAbove].type.props[scale]` | 1.2.0 | none: as above | the next breaking window (flint-chart 2.0) |
 
 The generator emits the attribute from `generator/retired.json` ([generator.md](generator.md#retired-members)): a member upstream retires is kept under FLINT0001 while the pin is in the breaking line that retired it, and removed when the pin enters the next one. The sync pull request lists each retired member and what the SDK does with it under "Retired members"; the maintainer adds a row here for each one it keeps.
 
@@ -31,3 +33,5 @@ No member is deprecated under FLINT0001 in the flint-chart 0.5.1 and 1.0.0 lines
 |---|---|---|---|
 | `ChartEncoding.Scheme` | `ChartEncoding.ColorScheme` | `1.0.1.1-preview.2` | the release after it |
 | `ChartEncoding.Bins` | `ChartEncoding.BinsValue` | `1.2.1.1-preview.1` | the release after it |
+| `Theming.AxisRole.TickDensity` | `Theming.AxisRole.TickDensityValue` | `1.2.1.1-preview.1` | the release after it |
+| `Theming.ThemeLegend.Swatch` | `Theming.ThemeLegend.SwatchValue` | `1.2.1.1-preview.1` | the release after it |
