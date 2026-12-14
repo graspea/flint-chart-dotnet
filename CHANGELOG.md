@@ -15,6 +15,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Changed
 
 - The package carries a `net10.0` build beside `net8.0` (`lib/net8.0/` and `lib/net10.0/`). The public API and the JSON output are identical on both; .NET 8 consumers are unaffected and keep the same floor (C# 12, `net8.0`).
+- `invalid_option_value` is no longer reported for a Vega-Lite Map or Choropleth `projectionCenter` that is a `[longitude, latitude]` pair in range: flint-chart 1.2 keeps it. Plotly still takes the presets only.
 
 ### Deprecated
 

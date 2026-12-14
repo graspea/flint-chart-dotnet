@@ -168,18 +168,17 @@ describe('extract/fixtures', () => {
     assert.deepEqual(Object.keys(outcome('chart type unknown')), all);
     assert.deepEqual(throwing('static series with one entry'), all);
     assert.deepEqual(outcome('option array value').vegalite, { throws: false, warnings: [] });
-    // source: flint-chart 1.2.0 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts any [longitude, latitude]
-    // pair in range, so 1.2 keeps [15, 0]; the 1.1.1 options are presets only, so the pinned folder records the drop as
-    // invalid-option-value on Vega-Lite) and src/core/types.ts AssembleOptions.locale (1.1.1 reads no locale: an empty, an
-    // invalid and a valid tag all record the outcome of the same bar chart on every backend)
-    assert.deepEqual(outcome('map with a projection centre of its own').vegalite, { throws: false, warnings: ['invalid-option-value'] });
+    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:245-248 (projectionCenter accepts any [longitude, latitude] in range) and src/plotly/templates/map.ts:60-80 (presets only); src/core/calendar-names.ts:145-160 (localeWarnings: none for undefined, null or "", unknown-locale for a tag Intl does not resolve, read by every backend)
+    assert.deepEqual(outcome('map with a projection centre of its own').vegalite, { throws: false, warnings: [] });
+    assert.deepEqual((outcome('map with a projection centre of its own') as Record<string, unknown>).plotly, { throws: false, warnings: ['invalid-option-value'] });
     assert.deepEqual(outcome('choropleth with a projection centre out of range').vegalite, { throws: false, warnings: ['invalid-option-value'] });
-    for (const title of ['bar with an empty locale', 'bar with an invalid locale', 'bar with a German locale']) {
-      for (const backend of ['vegalite', 'echarts', 'chartjs', 'plotly']) assert.deepEqual(outcome(title)[backend], { throws: false, warnings: [] }, `${title} on ${backend}`);
+    for (const title of ['bar with an empty locale', 'bar with a German locale']) {
+      for (const backend of all) assert.deepEqual(outcome(title)[backend], { throws: false, warnings: [] }, `${title} on ${backend}`);
     }
-    // source: flint-chart 1.2.0 src/excel/templates/types.ts:24-28 (a temporal x is taken by Scatter and Connected Scatter)
-    // and src/excel/templates/scatter.ts:11, :21; the pinned 1.1.1 Excel requires quantitative x and y and throws
-    assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, true);
+    for (const backend of all) assert.deepEqual(outcome('bar with an invalid locale')[backend], { throws: false, warnings: ['unknown-locale'] }, `bar with an invalid locale on ${backend}`);
+    // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28 (requireQuantitativeAxes takes a temporal x), src/excel/templates/scatter.ts:11, :21; src/image-charts/assemble.ts still requires quantitative x and y
+    assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, false);
+    assert.deepEqual(throwing('scatter with a typed temporal x'), ['image-charts']);
     // source: src/image-charts/assemble.ts (faceting and the category/measure throw on every chart type; the slice and
     // value fall through color, else x, and size, else theta, else y; no radar metric count)
     assert.deepEqual(throwing('sparkline faceted on column'), ['image-charts']);

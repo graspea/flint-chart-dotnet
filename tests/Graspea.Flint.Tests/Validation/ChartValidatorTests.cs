@@ -362,7 +362,8 @@ public sealed partial class ChartValidatorTests
     // source: flint-chart 1.0.0 src/core/normalize-properties.ts sameOptionValue (an array equals an array option of the
     // same length whose entries are each ===; any other value is compared with ===), probe "option array value" of
     // tests/fixtures/flint-chart@1.0.0 (Map projectionCenter [10,50] is kept on vegalite and plotly) and the Map options
-    // of ir/flint-ir.json
+    // of ir/flint-ir.json; flint-chart 1.2.1 src/vegalite/templates/map.ts:245-248 keeps any in-range [longitude, latitude]
+    // pair on Vega-Lite and src/plotly/templates/map.ts:60-80 takes the presets only
     [Test]
     public void Warnings_InvalidOptionValue_ComparesArraysEntryByEntry()
     {
@@ -379,7 +380,8 @@ public sealed partial class ChartValidatorTests
 
         AssertNone(Map(new JsonArray(10, 50)), FlintBackend.VegaLite, "invalid_option_value");
         AssertNone(Map(new JsonArray(10.0, 50)), FlintBackend.Plotly, "invalid_option_value");
-        AssertOne(Map(new JsonArray(10, 52)), FlintBackend.VegaLite, "invalid_option_value", IssueSeverity.Warning);
+        AssertNone(Map(new JsonArray(10, 52)), FlintBackend.VegaLite, "invalid_option_value");
+        AssertOne(Map(new JsonArray(10, 52)), FlintBackend.Plotly, "invalid_option_value", IssueSeverity.Warning);
         AssertOne(Map(new JsonArray(10, "50")), FlintBackend.VegaLite, "invalid_option_value", IssueSeverity.Warning);
         AssertOne(Map(new JsonArray(10, 50, 0)), FlintBackend.VegaLite, "invalid_option_value", IssueSeverity.Warning);
         AssertOne(Map(new JsonArray(new JsonArray(10), 50)), FlintBackend.VegaLite, "invalid_option_value", IssueSeverity.Warning);
