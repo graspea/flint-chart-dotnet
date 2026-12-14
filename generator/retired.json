@@ -50,7 +50,7 @@
   {
     "lastSeenIn": "1.1.1",
     "path": "types.AssembleOptions.props[rowNamesAbove].type.props[scale]",
-    "retiredIn": "1.2.1",
+    "retiredIn": "1.2.0",
     "was": {
       "name": "scale",
       "optional": false,
@@ -62,7 +62,7 @@
   {
     "lastSeenIn": "1.1.1",
     "path": "types.ThemeCompileDefaults.props[rowNamesAbove].type.props[scale]",
-    "retiredIn": "1.2.1",
+    "retiredIn": "1.2.0",
     "was": {
       "name": "scale",
       "optional": false,
