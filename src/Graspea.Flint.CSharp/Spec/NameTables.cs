@@ -190,9 +190,10 @@ internal static partial class NameTables
     /// </summary>
     internal static readonly NullWrittenMember[] WrittenWhenNull =
     [
-        new("Graspea.Flint.AnnotateEnclosureOp", "value"), new("Graspea.Flint.AnnotateRegionOp", "value"),
-        new("Graspea.Flint.AnnotateTextOp", "value"), new("Graspea.Flint.SetAnnotationOp", "value"),
-        new("Graspea.Flint.SetFreeformOverlayOp", "value"), new("Graspea.Flint.SetOverlayOp", "value"),
+        new("Graspea.Flint.AnnotateEnclosureOp", "value"), new("Graspea.Flint.AnnotateReferenceOp", "value"),
+        new("Graspea.Flint.AnnotateRegionOp", "value"), new("Graspea.Flint.AnnotateTextOp", "value"),
+        new("Graspea.Flint.SetAnnotationOp", "value"), new("Graspea.Flint.SetFreeformOverlayOp", "value"),
+        new("Graspea.Flint.SetOverlayOp", "value"),
     ];
 
     /// <summary>Whether the generated class writes the member as <c>null</c> when it is unset.</summary>
