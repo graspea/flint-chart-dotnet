@@ -11,6 +11,7 @@ using Graspea.Flint;
 using Graspea.Flint.Delivery;
 using Graspea.Flint.Samples.Aot;
 using Graspea.Flint.Serialization;
+using Graspea.Flint.Theming;
 using Graspea.Flint.Validation;
 
 Reading[] readings =
@@ -47,6 +48,24 @@ ChartAssemblyInput[] documents =
         Data = ChartData.FromRows(readings, typeInfo),
         SemanticTypes = new() { ["temperatureC"] = SemanticType.Temperature },
         ChartSpec = new ChartSpec { ChartType = ChartType.Histogram, Encodings = { ["x"] = "temperatureC" } },
+    },
+
+    // flint-chart 1.2 forms: the union-typed theme members, an object swatch, bins auto and the kept scale key.
+    new ChartAssemblyInput
+    {
+        Data = ChartData.FromRows(readings, typeInfo),
+        SemanticTypes = new() { ["station"] = SemanticType.Category, ["temperatureC"] = SemanticType.Temperature },
+        ChartSpec = new ChartSpec
+        {
+            ChartType = ChartType.BarChart,
+            Encodings = { ["x"] = "station", ["y"] = "temperatureC", ["color"] = new ChartEncoding { Field = "temperatureC", BinsValue = "auto" } },
+        },
+        ThemeSpec = new ThemeSpec
+        {
+            Structure = new() { Axis = new() { Measure = new() { TickDensityValue = 40, Ends = new AxisEnds { Bars = "guide", Lines = "data" } } } },
+            Legend = new() { SwatchValue = new LegendSwatchSpec { Line = "square", Bar = "auto" } },
+        },
+        Options = new AssembleOptions { RowNamesAbove = new() { MinStep = 4, Room = 8, RetainedScale = 1.5 } },
     },
 ];
 
