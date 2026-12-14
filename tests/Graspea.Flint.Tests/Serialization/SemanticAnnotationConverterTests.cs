@@ -83,6 +83,20 @@ public sealed class SemanticAnnotationConverterTests
         Assert.That(JsonSerializer.Serialize(annotation), Is.EqualTo(json));
     }
 
+    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement); the object form is kept
+    // when only the type and a placement are set
+    [Test]
+    public void UnitPlacement_RoundTrips()
+    {
+        const string json = """{"semanticType":"Amount","unit":"EUR","unitPlacement":"ticks"}""";
+        var annotation = Read(json);
+        Assert.That(annotation.UnitPlacement, Is.EqualTo(UnitPlacement.Ticks));
+        Assert.That(annotation.Extensions, Is.Null);
+        Assert.That(JsonSerializer.Serialize(annotation), Is.EqualTo(json));
+        Assert.That(JsonSerializer.Serialize(new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = UnitPlacement.None }),
+            Is.EqualTo("""{"semanticType":"Amount","unitPlacement":"none"}"""));
+    }
+
     // source: design §5.2 (the string form only when nothing but the type is set): each 1.1.1 member alone keeps the object form
     [Test]
     public void Write_Only111Member_IsTheObjectForm()

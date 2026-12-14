@@ -750,6 +750,7 @@ internal sealed partial class ValidationRun
 
             Literal(annotation.Polarity?.Name, Polarity.Literals, $"{path}.polarity", null, field);
             Literal(annotation.PercentScale?.Name, PercentScale.Literals, $"{path}.percentScale", null, field);
+            Literal(annotation.UnitPlacement?.Name, UnitPlacement.Literals, $"{path}.unitPlacement", null, field);
         }
     }
 

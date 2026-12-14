@@ -123,6 +123,8 @@ public sealed class SpecShapeTests
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"polarity\":\"\"}},\"chart_spec\":{\"chartType\":\"X\"}}", true),
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"polarity\":null,\"colors\":{\"a\":\"#000\"}}},\"chart_spec\":{\"chartType\":\"X\"}}", false),
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"percentScale\":\"\"}},\"chart_spec\":{\"chartType\":\"X\"}}", true),
+        ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"unitPlacement\":\"ticks\"}},\"chart_spec\":{\"chartType\":\"X\"}}", false),
+        ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"unitPlacement\":1}},\"chart_spec\":{\"chartType\":\"X\"}}", true),
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"percentScale\":1}},\"chart_spec\":{\"chartType\":\"X\"}}", true),
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"percentScale\":null,\"divergingNeutral\":null}},\"chart_spec\":{\"chartType\":\"X\"}}", false),
         ("{\"semantic_types\":{\"a\":{\"semanticType\":\"T\",\"percentScale\":\"basis-points\",\"divergingNeutral\":-1}},\"chart_spec\":{\"chartType\":\"X\"}}", false),

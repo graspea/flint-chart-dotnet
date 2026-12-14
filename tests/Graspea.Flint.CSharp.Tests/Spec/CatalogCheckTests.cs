@@ -464,6 +464,20 @@ public sealed class CatalogCheckTests
         }));
     }
 
+    // source: ValidationRun.AnnotationChecks (invalid_literal for a unitPlacement outside title, ticks and none), Info
+    [Test]
+    public void Run_UnitPlacement_IsFlint116()
+    {
+        var json = "{\"semantic_types\":{\"b\":{\"semanticType\":\"Amount\",\"unitPlacement\":\"zzz\"},"
+            + "\"a\":{\"semanticType\":\"Amount\",\"unitPlacement\":\"ticks\"}},"
+            + "\"chart_spec\":{\"chartType\":\"Bar Chart\",\"encodings\":{\"x\":\"a\",\"y\":\"b\"}}}";
+
+        Assert.That(Check(json).Select(i => $"{i.Id} {i.Code} {i.Severity} {i.Path}"), Is.EqualTo(new[]
+        {
+            "FLINT116 invalid_literal Info semantic_types.b.unitPlacement",
+        }));
+    }
+
     // source: design §12.6.7 (FLINT140, Info: unknown keys are passed through Extensions, at each key) and the tool's
     // findings (top-level and chart_spec keys)
     [Test]

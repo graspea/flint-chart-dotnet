@@ -92,6 +92,19 @@ public sealed class ModelWriterTests
         Assert.That(untyped, Does.Contain("[\"source\"] = Json(\"\"\"{\"text\":null}\"\"\"),"));
     }
 
+    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (unitPlacement): a known literal is a constant, another string is kept
+    [Test]
+    public void Convert_UnitPlacement()
+    {
+        var code = Model(Doc(
+            "Bar Chart",
+            "{\"x\":\"a\",\"y\":\"b\"}",
+            extra: "\"semantic_types\":{\"b\":{\"semanticType\":\"Amount\",\"unit\":\"EUR\",\"unitPlacement\":\"ticks\"},\"c\":{\"semanticType\":\"Amount\",\"unitPlacement\":\"zzz\"}},"));
+
+        Assert.That(code, Does.Contain("[\"b\"] = new SemanticAnnotation { Type = SemanticType.Amount, Unit = \"EUR\", UnitPlacement = UnitPlacement.Ticks },"));
+        Assert.That(code, Does.Contain("[\"c\"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = new UnitPlacement(\"zzz\") },"));
+    }
+
     // source: flint-chart 1.1.1 src/core/types.ts:1456 (updates), src/core/field-semantics.ts:93, :119 (divergingNeutral,
     // percentScale) and design §12.4.2 (each member typed where the model writes it exactly, otherwise in Extensions)
     [Test]

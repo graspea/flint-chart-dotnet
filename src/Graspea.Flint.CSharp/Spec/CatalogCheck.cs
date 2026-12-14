@@ -628,6 +628,7 @@ internal sealed class CatalogCheck
 
             Literal(member.Value.Get("polarity"), NameTables.Polarity, $"{path}.polarity", NameTables.Polarities);
             Literal(member.Value.Get("percentScale"), NameTables.PercentScale, $"{path}.percentScale", NameTables.PercentScales);
+            Literal(member.Value.Get("unitPlacement"), NameTables.UnitPlacement, $"{path}.unitPlacement", NameTables.UnitPlacements);
         }
     }
 

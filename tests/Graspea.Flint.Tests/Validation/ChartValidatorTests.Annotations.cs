@@ -28,6 +28,23 @@ public sealed partial class ChartValidatorTests
         Assert.That(ChartValidator.Validate(input).IsValid, Is.True);
     }
 
+    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement), :385 (UnitPlacement = 'title' | 'ticks' | 'none'); no assembler throws on another string
+    [Test]
+    public void Infos_InvalidLiteral_UnitPlacement()
+    {
+        var input = Bar(i => i.SemanticTypes = new()
+        {
+            ["revenue"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = new UnitPlacement("zzz") },
+            ["a"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = UnitPlacement.Ticks },
+            ["b"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = UnitPlacement.Title },
+            ["c"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = UnitPlacement.None },
+        });
+
+        var issue = Issues(input, null, "invalid_literal").Single();
+        Assert.That((issue.Severity, issue.Path, issue.Field), Is.EqualTo((IssueSeverity.Info, "semantic_types.revenue.unitPlacement", "revenue")));
+        Assert.That(ChartValidator.Validate(input).IsValid, Is.True);
+    }
+
     // source: flint-chart 1.1.1 src/core/resolve-semantics.ts:737-739 (a number below 0 fails `>= 0` and, not being
     // undefined, gives no neutral class, so the midpoint is a break as with false; 0 passes and leaves no class; nothing
     // throws or warns)

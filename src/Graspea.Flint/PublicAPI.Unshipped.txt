@@ -110,6 +110,8 @@ Graspea.Flint.RegressionBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.Reg
 Graspea.Flint.ScatterPlotBuilder<TRow>.EqualAxes(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
 Graspea.Flint.ScatterPlotBuilder<TRow>.ZeroLineX(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
 Graspea.Flint.ScatterPlotBuilder<TRow>.ZeroLineY(bool value) -> Graspea.Flint.ScatterPlotBuilder<TRow>!
+Graspea.Flint.SemanticAnnotation.UnitPlacement.get -> Graspea.Flint.UnitPlacement?
+Graspea.Flint.SemanticAnnotation.UnitPlacement.set -> void
 Graspea.Flint.Serialization.AxisEndsConverter
 Graspea.Flint.Serialization.AxisEndsConverter.AxisEndsConverter() -> void
 Graspea.Flint.Serialization.ColorBinsConverter

@@ -23,6 +23,7 @@ public sealed class SemanticAnnotationConverter : JsonConverter<SemanticAnnotati
             Type = dto.SemanticType,
             IntrinsicDomain = dto.IntrinsicDomain,
             Unit = dto.Unit,
+            UnitPlacement = dto.UnitPlacement,
             DivergingMidpoint = dto.DivergingMidpoint,
             DivergingNeutral = dto.DivergingNeutral,
             SortOrder = dto.SortOrder,
@@ -36,7 +37,7 @@ public sealed class SemanticAnnotationConverter : JsonConverter<SemanticAnnotati
     /// <inheritdoc/>
     public override void Write(Utf8JsonWriter writer, SemanticAnnotation value, JsonSerializerOptions options)
     {
-        if (value is { IntrinsicDomain: null, Unit: null, DivergingMidpoint: null, DivergingNeutral: null, SortOrder: null, Colors: null, Polarity: null, PercentScale: null }
+        if (value is { IntrinsicDomain: null, Unit: null, UnitPlacement: null, DivergingMidpoint: null, DivergingNeutral: null, SortOrder: null, Colors: null, Polarity: null, PercentScale: null }
             && value.Extensions is not { Count: > 0 })
         {
             StringBacked.Write<SemanticType>(writer, value.Type.Name);
@@ -48,6 +49,7 @@ public sealed class SemanticAnnotationConverter : JsonConverter<SemanticAnnotati
             SemanticType = value.Type,
             IntrinsicDomain = value.IntrinsicDomain,
             Unit = value.Unit,
+            UnitPlacement = value.UnitPlacement,
             DivergingMidpoint = value.DivergingMidpoint,
             DivergingNeutral = value.DivergingNeutral,
             SortOrder = value.SortOrder,
@@ -74,6 +76,10 @@ internal sealed class SemanticAnnotationDto
     [JsonPropertyName("unit")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Unit { get; set; }
+
+    [JsonPropertyName("unitPlacement")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public UnitPlacement? UnitPlacement { get; set; }
 
     [JsonPropertyName("divergingMidpoint")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

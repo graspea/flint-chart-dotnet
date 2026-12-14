@@ -224,7 +224,7 @@ internal static class SpecShape
                 "divergingMidpoint" => "double",
                 "sortOrder" => "string[]",
                 "colors" => "Dictionary<string, string>",
-                "polarity" or "percentScale" => Literal,
+                "polarity" or "percentScale" or "unitPlacement" => Literal,
                 "divergingNeutral" => "Graspea.Flint.DivergingNeutral",
                 _ => null,
             };

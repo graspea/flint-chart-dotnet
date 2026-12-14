@@ -215,7 +215,7 @@ internal static class CSharpText
             "Graspea", "System",
             "Aggregate", "AssistedTargeting", "Channel", "ChannelTitle", "Chart", "ChartAssemblyInput", "ChartChrome", "ChartData", "ChartEncoding",
             "ChartSource", "ChartSpec", "ChartTemplate", "ChartType", "DivergingNeutral", "EncodingType", "EncodingValue", "FlintBackend", "FlintJson",
-            "PercentScale", "Polarity",
+            "PercentScale", "Polarity", "UnitPlacement",
             "RowOptions", "SemanticAnnotation", "SemanticType", "SeriesCountAxis", "SortOrder", "TargetDetails", "ThemePreset", "ValidationResult",
             "JsonArray", "JsonDocument", "JsonElement", "JsonNode", "JsonPropertyName", "JsonTypeInfo",
             "RequiresDynamicCode", "RequiresUnreferencedCode", "LazyInitializer",

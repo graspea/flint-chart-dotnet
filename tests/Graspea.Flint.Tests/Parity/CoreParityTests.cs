@@ -147,6 +147,7 @@ public sealed class CoreParityTests
                 Polarity = Polarity.LowerIsBetter,
                 DivergingNeutral = 5,
                 PercentScale = PercentScale.Percent,
+                UnitPlacement = UnitPlacement.Ticks,
             })),
             new("DivergingNeutral (number)", t => MemberType(t, "SemanticAnnotation", "divergingNeutral")["members"]![0]!,
                 () => InAnnotation(new SemanticAnnotation { Type = SemanticType.Correlation, DivergingNeutral = 0.1 })["divergingNeutral"]!,

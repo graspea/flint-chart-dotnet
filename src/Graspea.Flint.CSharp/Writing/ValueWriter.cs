@@ -520,6 +520,7 @@ internal sealed class ValueWriter
                 "colors" => Typed(member.Value, "Dictionary<string, string>") is { } colors ? $"Colors = {colors}" : null,
                 "polarity" => member.Value.IsString ? $"Polarity = {Constant("Polarity", member.Value.Value!, NameTables.Polarity(member.Value.Value!))}" : null,
                 "percentScale" => member.Value.IsString ? $"PercentScale = {Constant("PercentScale", member.Value.Value!, NameTables.PercentScale(member.Value.Value!))}" : null,
+                "unitPlacement" => member.Value.IsString ? $"UnitPlacement = {Constant("UnitPlacement", member.Value.Value!, NameTables.UnitPlacement(member.Value.Value!))}" : null,
                 "divergingNeutral" => Typed(member.Value, "Graspea.Flint.DivergingNeutral") is { } neutral ? $"DivergingNeutral = {neutral}" : null,
                 _ => null,
             };
