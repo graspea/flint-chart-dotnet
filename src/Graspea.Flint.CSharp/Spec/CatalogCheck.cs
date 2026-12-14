@@ -169,7 +169,7 @@ internal sealed class CatalogCheck
     /// <c>Excel.ReadsUndeclared</c> without rows (a template): <c>color</c> with a field of a Grouped Bar Chart with no
     /// <c>group</c> bound; <c>group</c> off Pie and Donut with a field or beside a <c>color</c> with a field and no aggregate; <c>strokeDash</c> with a field
     /// (on a Scatter or Connected Scatter Plot only without a series field); <c>size</c> with a field on a Connected
-    /// Scatter Plot and <c>order</c> with a field on a Scatter Plot, both on a Line Chart unless the spec makes <c>x</c> or
+    /// Scatter Plot and <c>order</c> with a field on a Scatter Plot, both on a Line Chart unless the spec makes <c>x</c> neither quantitative nor temporal, or
     /// <c>y</c> not quantitative; <c>x</c> and <c>y</c> of a Pie or Donut Chart as the slice and value fallbacks; <c>y</c>
     /// of a Histogram without an <c>x</c> field. Bound is any non-null value (a Grouped Bar Chart <c>color</c> also needs a field); a field is a non-empty one of a single
     /// encoding.</summary>
@@ -190,7 +190,8 @@ internal sealed class CatalogCheck
 
         string? Agg(string ch) => encodings.Get(ch) is { IsObject: true } o && o.Get("aggregate") is { IsString: true } a && a.Value is { Length: > 0 } s ? s : null;
         var pie = name is "Pie Chart" or "Donut Chart";
-        bool NumericLine() => name == "Line Chart" && !NotQuantitativeBySpec(encodings, "x") && !NotQuantitativeBySpec(encodings, "y");
+        bool TemporalBySpec(string ch) => Field(ch) is not null && encodings.Get(ch) is { IsObject: true } o && o.Get("type") is { IsString: true } ty && ty.Value == "temporal";
+        bool NumericLine() => name == "Line Chart" && (!NotQuantitativeBySpec(encodings, "x") || TemporalBySpec("x")) && !NotQuantitativeBySpec(encodings, "y");
         return channel switch
         {
             "color" => name == "Grouped Bar Chart" && !Bound("group") && Field("color") is not null,

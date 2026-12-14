@@ -211,15 +211,15 @@ internal static class Excel
 
     /// <summary>
     /// Whether Excel reads <paramref name="channel"/> though its template does not declare it (src/excel/assemble.ts of
-    /// flint-chart 1.1.1, probes.json <c>channelReads</c>). On the shared path: <c>color</c> of a Grouped Bar Chart with
+    /// flint-chart 1.2.1, probes.json <c>channelReads</c>). On the shared path: <c>color</c> of a Grouped Bar Chart with
     /// no <c>group</c> bound and a <c>color</c> with a field, the group (<see cref="GroupedSeriesChannel"/>); off Pie and Donut, <c>group</c> with a field,
-    /// the series, or without a field beside a <c>color</c> with a field that is not quantitative, a categorical series it displaces (:271-276); <c>strokeDash</c> with a
-    /// field (:294), which splits the series (:404-449), and on a Scatter or Connected Scatter Plot without a series field
-    /// only shows the legend (:588-592); <c>size</c> and <c>order</c> with a field on the XY path (:295-296, :321-378): a
+    /// the series, or without a field beside a <c>color</c> with a field that is not quantitative, a categorical series it displaces (:316-320); <c>strokeDash</c> with a
+    /// field (:338), which splits the series (:448-493), and on a Scatter or Connected Scatter Plot without a series field
+    /// only shows the legend (:697-699); <c>size</c> and <c>order</c> with a field on the XY path (:339-340, :378-424): a
     /// Connected Scatter Plot reads <c>size</c>, a Scatter Plot <c>order</c>, and a Line Chart both when <c>x</c> and
-    /// <c>y</c> are quantitative (:310-315), assumed while the rows that decide it are not known; on a Pie or Donut Chart
+    /// <c>y</c> are quantitative or <c>x</c> holds times of day (:353-364), assumed while the rows that decide it are not known; on a Pie or Donut Chart
     /// <c>x</c> while no <c>color</c> is bound (the slice) and <c>y</c> while neither <c>size</c> nor <c>theta</c> is (the
-    /// value, :278-282). A Histogram reads <c>y</c> as the value without an <c>x</c> field (templates/histogram.ts:19, :25).
+    /// value, :322-326). A Histogram reads <c>y</c> as the value without an <c>x</c> field (templates/histogram.ts:19, :25).
     /// Bound is any non-null value (the normalized encodings are truthy objects; a Grouped Bar Chart <c>color</c> also needs a field); a field is a non-empty one of a single
     /// encoding. <c>CatalogCheck</c> of Graspea.Flint.CSharp mirrors this for a template.
     /// </summary>
@@ -233,7 +233,59 @@ internal static class Excel
 
         bool Bound(string ch) => input.ChartSpec.Encodings.TryGetValue(ch, out var v) && v is not null;
         bool? Measure(string axis) => rowsKnown || types.SpecDecided(axis) ? IsQuantitative(types.Of(axis)) : null;
-        bool NumericLine() => chartType == "Line Chart" && And(Measure("x"), Measure("y")) != false;
+        // flint-chart 1.2.1 src/excel/assemble.ts:353-364: a line over times of day is drawn on a numeric x axis.
+        bool? TimeOfDayX()
+        {
+            if (!rowsKnown && !types.SpecDecided("x"))
+            {
+                return null;
+            }
+
+            switch (types.Of("x"))
+            {
+                case FieldType.Temporal:
+                    break;
+                case FieldType.Unknown or FieldType.TemporalOrOrdinal:
+                    return null;
+                default:
+                    return false;
+            }
+
+            if (!rowsKnown || types.FieldOf("x") is not { } field || types.TableValues(field) is not { } values)
+            {
+                return null;
+            }
+
+            bool? result = false;
+            foreach (var (value, present) in values)
+            {
+                if (!present || value is null || (Js.Kind(value) == JsonValueKind.String && Js.Trim(value.GetValue<string>()).Length == 0))
+                {
+                    continue;
+                }
+
+                if (Js.Kind(value) == JsonValueKind.String && Js.IsoTime(value.GetValue<string>()) is { } t)
+                {
+                    if (t % 86_400_000 != 0)
+                    {
+                        return true;
+                    }
+
+                    continue;
+                }
+
+                if (Js.Kind(value) == JsonValueKind.String && !value.GetValue<string>().Any(char.IsAsciiDigit))
+                {
+                    continue; // "null" (the converted table's null), "undefined" and words are NaN upstream and leave the grain alone
+                }
+
+                result = null; // only ISO values decide; any other spelling leaves it undecided, so nothing is reported
+            }
+
+            return result;
+        }
+
+        bool NumericLine() => chartType == "Line Chart" && And(Or(Measure("x"), TimeOfDayX()), Measure("y")) != false;
         var pie = chartType is "Pie Chart" or "Donut Chart";
         return channel switch
         {

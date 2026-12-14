@@ -86,7 +86,7 @@ public sealed class CatalogCheckTests
 
     // source: ValidationRun.UnsupportedChannel and Excel.ReadsUndeclared (flint-chart 1.0.1 src/excel/assemble.ts: the
     // series group, :270-275; the dash field, :293; size and order on the XY path, a Line Chart only over quantitative x
-    // and y, :294-295, :309-314; src/excel/templates/histogram.ts:19, :25, y without an x field), where no other backend's
+    // and y, :294-295, :309-314, and from 1.2.1 over a temporal x (src/excel/assemble.ts:353-364); src/excel/templates/histogram.ts:19, :25, y without an x field), where no other backend's
     // template declares the channel; the core and the validator without a backend agree
     [TestCase("Bar Chart", "{\"x\":\"a\",\"y\":\"b\",\"strokeDash\":\"c\"}", "")]
     [TestCase("Bar Chart", "{\"x\":\"a\",\"y\":\"b\",\"strokeDash\":\"\"}", "chart_spec.encodings.strokeDash")]
@@ -95,6 +95,7 @@ public sealed class CatalogCheckTests
     [TestCase("Line Chart", "{\"x\":\"a\",\"y\":\"b\",\"order\":\"c\"}", "")]
     [TestCase("Line Chart", "{\"x\":{\"field\":\"a\",\"type\":\"nominal\"},\"y\":\"b\",\"order\":\"c\"}", "chart_spec.encodings.order")]
     [TestCase("Line Chart", "{\"x\":{\"field\":\"a\",\"type\":\"nominal\",\"aggregate\":\"sum\"},\"y\":\"b\",\"order\":\"c\"}", "")]
+    [TestCase("Line Chart", "{\"x\":{\"field\":\"t\",\"type\":\"temporal\"},\"y\":\"b\",\"order\":\"c\"}", "")]
     [TestCase("Scatter Plot", "{\"x\":\"a\",\"y\":\"b\",\"order\":\"c\"}", "")]
     [TestCase("Connected Scatter Plot", "{\"x\":\"a\",\"y\":\"b\",\"order\":\"c\",\"size\":\"d\"}", "")]
     [TestCase("Histogram", "{\"y\":\"a\"}", "")]

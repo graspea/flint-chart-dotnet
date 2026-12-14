@@ -406,6 +406,36 @@ public sealed partial class ChartValidatorTests
         }
     }
 
+    // source: flint-chart 1.2.1 src/excel/assemble.ts:353-364 (numericXLine: a temporal category at time grain), src/excel/date-axis.ts:30-49, :59-61
+    // (excelWallClock, temporalGrain); only ISO values decide, as :41 is the zoned ISO branch, :42 the zoneless ISO branch and
+    // :44-48 the local-time branch for other spellings
+    [Test]
+    public void Excel_SizeAndOrder_AreReadOnALineOverTimesOfDay()
+    {
+        ChartAssemblyInput Line(EncodingValue x, params string[] xRows)
+        {
+            var input = ExcelChart(ChartType.LineChart, ("x", x), ("y", "cost"), ("size", "cost"), ("order", "cost"));
+            input.Data = ChartData.FromJson(new JsonArray([.. xRows.Select((v, n) => (JsonNode)new JsonObject { ["at"] = v, ["cost"] = n + 1 })]));
+            return input;
+        }
+
+        string[] times = ["2020-01-01T08:00:00", "2020-01-01T09:30:00", "2020-01-01T11:00:00"];
+        string[] days = ["2020-01-01", "2020-01-02", "2020-01-03"];
+        string[] both = ["chart_spec.encodings.size", "chart_spec.encodings.order"];
+        var typedWithoutRows = ExcelChart(ChartType.LineChart, ("x", Tm("at")), ("y", "cost"), ("size", "cost"), ("order", "cost"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(UnsupportedOnExcel(Line("at", times)), Is.Empty, "untyped times of day");
+            Assert.That(UnsupportedOnExcel(Line(Tm("at"), times)), Is.Empty, "typed times of day");
+            Assert.That(UnsupportedOnExcel(Line("at", days)), Is.EquivalentTo(both), "untyped whole days");
+            Assert.That(UnsupportedOnExcel(Line(Tm("at"), days)), Is.EquivalentTo(both), "typed whole days");
+            Assert.That(UnsupportedOnExcel(Line("at", ["2020-01-01", null!, "2020-01-03"])), Is.EquivalentTo(both), "whole days with a null x");
+            Assert.That(UnsupportedOnExcel(Line(Tm("at"), ["2020-01-01", "n/a", "2020-01-03"])), Is.EquivalentTo(both), "whole days with a word");
+            Assert.That(UnsupportedOnExcel(Line(Tm("at"), ["2020-01-01", "2020-01-02T25:00:00", "2020-01-03"])), Is.Empty, "an out-of-range ISO time rolls over upstream and stays undecided");
+            Assert.That(ChartTemplate.Create<JsonObject>(typedWithoutRows).Validate(FlintBackend.Excel).Issues.Where(i => i.Code == "unsupported_channel"), Is.Empty, "template: a typed temporal x without rows");
+        }
+    }
+
     // source: src/excel/assemble.ts:278-282 of flint-chart 1.1.1 (a Pie or Donut Chart takes color, else x, as the slice and size, else theta,
     // else y, as the value; a bound encoding of any shape shadows the next) and src/excel/templates/histogram.ts:19, :25
     // (y is the value without an x field)
