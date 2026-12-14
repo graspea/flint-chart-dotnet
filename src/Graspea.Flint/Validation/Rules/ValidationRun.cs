@@ -270,6 +270,7 @@ internal sealed partial class ValidationRun
                 var chart = input.ChartSpec.ChartType.Name;
                 var effect = LayoutBackends.Contains(b)
                     ? LayoutReads.BrokenFacet(b, input, types, channel) ?? $"{Id(b)} does not draw it, though it may still affect the output"
+                    : b == FlintBackend.Excel && Excel.LayoutReadable(chart, channel) ? $"{Id(b)} does not draw this channel; may affect layout or metadata"
                     : $"{Id(b)} ignores it";
                 Add(IssueSeverity.Warning, Codes.UnsupportedChannel, path, $"The {Id(b)} template of \"{chart}\" does not declare \"{channel}\"; {effect}.", channel);
             }

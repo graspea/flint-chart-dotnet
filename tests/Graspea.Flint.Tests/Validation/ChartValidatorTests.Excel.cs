@@ -297,6 +297,36 @@ public sealed partial class ChartValidatorTests
     private static string[] UnsupportedOnExcel(ChartAssemblyInput input) =>
         Issues(input, FlintBackend.Excel, "unsupported_channel").Select(i => i.Path).ToArray();
 
+    private static IEnumerable<TestCaseData> LayoutOnlyChannels()
+    {
+        yield return new TestCaseData(ChartType.LineChart, new (string, EncodingValue)[] { ("x", "city"), ("y", "revenue"), ("detail", "city") }, "detail").SetArgDisplayNames("line detail");
+        yield return new TestCaseData(ChartType.AreaChart, new (string, EncodingValue)[] { ("x", "city"), ("y", "revenue"), ("detail", "city") }, "detail").SetArgDisplayNames("area detail");
+        yield return new TestCaseData(ChartType.PieChart, new (string, EncodingValue)[] { ("color", "city"), ("size", "revenue"), ("x", "city"), ("y", "revenue") }, "x").SetArgDisplayNames("pie x");
+        yield return new TestCaseData(ChartType.PieChart, new (string, EncodingValue)[] { ("color", "city"), ("size", "revenue"), ("x", "city"), ("y", "revenue") }, "y").SetArgDisplayNames("pie y");
+        yield return new TestCaseData(ChartType.PieChart, new (string, EncodingValue)[] { ("color", "city"), ("size", "revenue"), ("group", "city") }, "group").SetArgDisplayNames("pie group");
+        yield return new TestCaseData(ChartType.GroupedBarChart, new (string, EncodingValue)[] { ("x", "city"), ("y", "revenue"), ("group", N("city")), ("color", Q("cost")) }, "color").SetArgDisplayNames("grouped bar color");
+    }
+
+    // source: flint-chart 1.2.1 src/excel/assemble.ts:250-260 (bypass templates), src/excel/layout.ts:47-86; tests/fixtures/flint-chart@1.2.1/probes.json channelReads.effects
+    [TestCaseSource(nameof(LayoutOnlyChannels))]
+    public void Excel_LayoutOnlyChannels_AreReportedQualified(ChartType chartType, (string Channel, EncodingValue Value)[] encodings, string channel)
+    {
+        var issue = Issues(ExcelChart(chartType, encodings), FlintBackend.Excel, "unsupported_channel").Single(i => i.Channel?.Name == channel);
+        Assert.That(issue.Message, Does.EndWith("excel does not draw this channel; may affect layout or metadata."));
+    }
+
+    // source: flint-chart 1.2.1 src/excel/assemble.ts:250-260 (bypass templates), src/excel/layout.ts:47-86; tests/fixtures/flint-chart@1.2.1/probes.json channelReads.effects
+    [Test]
+    public void Excel_IgnoredChannels_KeepIgnoresIt()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Issues(Bar(i => i.ChartSpec.Encodings["opacity"] = "revenue"), FlintBackend.Excel, "unsupported_channel").Single().Message, Does.EndWith("excel ignores it."), "bar opacity");
+            Assert.That(Issues(ExcelChart(ChartType.Boxplot, ("x", "city"), ("y", "revenue"), ("detail", "city")), FlintBackend.Excel, "unsupported_channel").Single(i => i.Channel == Channel.Detail).Message, Does.EndWith("excel ignores it."), "boxplot detail");
+            Assert.That(Issues(ExcelChart(ChartType.FunnelChart, ("x", "city"), ("y", "revenue"), ("color", "city")), FlintBackend.Excel, "unsupported_channel").Single(i => i.Channel == Channel.Color).Message, Does.EndWith("excel ignores it."), "funnel color");
+        }
+    }
+
     // source: src/excel/assemble.ts:271-276 of flint-chart 1.1.1 (seriesCand = encodings.group ? 'group' : a categorical
     // color: the series of every shared-path template but Pie and Donut, which read none, :278-282); the Excel Line template does not declare
     // group (src/excel/templates/line.ts:8); probes.json channelReads

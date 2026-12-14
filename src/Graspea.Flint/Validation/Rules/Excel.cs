@@ -40,6 +40,13 @@ internal static class Excel
         "Area Chart", "Bar Chart", "Grouped Bar Chart", "Stacked Bar Chart", "Line Chart", "Scatter Plot", "Connected Scatter Plot", "Pie Chart", "Donut Chart",
     };
 
+    /// <summary>
+    /// Whether the shared layout path reads an undeclared channel for the layout or the metadata, though it draws nothing from it
+    /// (src/excel/layout.ts:47-86, src/excel/assemble.ts:270-279 of flint-chart 1.2.1).
+    /// </summary>
+    internal static bool LayoutReadable(string chartType, string channel) =>
+        SharedPathTemplates.Contains(chartType) && channel is "x" or "y" or "color" or "group" or "detail";
+
     private static readonly string[] PriceChannels = ["open", "high", "low", "close"];
 
     internal static List<ThrowReason> Evaluate(ChartAssemblyInput input, FieldTypes types, TemplateRow template)

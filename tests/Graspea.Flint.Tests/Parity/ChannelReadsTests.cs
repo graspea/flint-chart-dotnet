@@ -195,8 +195,15 @@ public sealed class ChannelReadsTests
                     continue;
                 }
 
-                Assert.That(Has("unsupported_channel"), Is.EqualTo(!read.Contains(channel)),
-                    read.Contains(channel) ? $"{channel} is read here, so it is not unsupported_channel" : $"{channel} is ignored here, so it is unsupported_channel");
+                // a read that changes only the layout or the metadata draws nothing, so it is still reported, qualified
+                var effect = Record["effects"]?[backend]?[chartType]?[baseName]?[channel]?.GetValue<string>();
+                var drawn = read.Contains(channel) && effect is null or "data";
+                Assert.That(Has("unsupported_channel"), Is.EqualTo(!drawn),
+                    drawn ? $"{channel} is drawn here, so it is not unsupported_channel" : $"{channel} is not drawn here, so it is unsupported_channel");
+                if (effect is "layout" or "metadata")
+                {
+                    Assert.That(issues.Single(i => i.Code == "unsupported_channel" && i.Channel?.Name == channel).Message, Does.EndWith("may affect layout or metadata."));
+                }
             }
         }
     }

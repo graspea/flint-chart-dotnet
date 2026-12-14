@@ -22,6 +22,7 @@ All notable changes to this project are documented in this file. The format foll
 - `invalid_literal` (Info) also covers `unitPlacement`. A `unitPlacement` that is not a string no longer deserialises; before, it was kept as an unknown member.
 - Validation decides `Date.parse` for a dotted date (`1.15.2020` parses, `15.01.2020` does not) and a decade word (`1950s` does not), as V8 does.
 - `excel_unsupported` is no longer reported for a temporal `x` on a Scatter or Connected Scatter Plot: flint-chart 1.2 draws it on a date axis. The message now reads "requires a quantitative or temporal x field and a quantitative y field for a native Excel XY chart".
+- `unsupported_channel` on Excel says "excel does not draw this channel; may affect layout or metadata" for an undeclared `x`, `y`, `color`, `group` or `detail` on a template that uses the shared layout, where flint-chart 1.2 reads it for the layout or the metadata only.
 
 ### Deprecated
 
