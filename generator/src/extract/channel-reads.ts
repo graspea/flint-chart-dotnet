@@ -95,6 +95,10 @@ export interface ChannelReads {
   /** Layout backend -> chart type -> base -> the channels the template does not declare whose binding (or removal)
    * changes the artifact or the throw, sorted; every other undeclared channel is ignored under that base. */
   layoutReads: Record<string, Record<string, Record<string, string[]>>>;
+  /** Backend -> chart type -> base -> channel -> what a read channel changes when it changes no drawn data: `layout`
+   * (size, fonts, bar gaps, axis bounds and ticks) or `metadata` (`_flint`). Excel only. A read channel absent here
+   * changes drawn data or the throw. */
+  effects: { excel: Record<string, Record<string, Record<string, 'layout' | 'metadata'>>> };
   rows: typeof SYNTHETIC_ROWS;
 }
 
@@ -210,6 +214,75 @@ export function probeReads(
   }
 }
 
+const META = /^_flint(\.|$)/;
+const LAYOUT = /^((width|height|gapWidth|overlap)$|fontSizes(\.|$)|(categoryAxis|valueAxis)\.(minimumScale|maximumScale|majorUnit|labelFontSize|tickLabelSpacing)$)/;
+const EFFECT_RANK = { metadata: 0, layout: 1, data: 2 } as const;
+
+/** The dotted paths where two artifacts differ: plain objects are walked, arrays and scalars are leaves. */
+function diffPaths(a: unknown, b: unknown, path = '', out: string[] = []): string[] {
+  if (JSON.stringify(a) === JSON.stringify(b)) return out;
+  if (isPlainObject(a) && isPlainObject(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) diffPaths(a[k], b[k], path === '' ? k : `${path}.${k}`, out);
+    return out;
+  }
+  out.push(path);
+  return out;
+}
+
+/**
+ * Per chart type, base and read channel of `reads`, what the read changes when it changes neither a drawn member nor the
+ * throw: `layout` when only the size, fonts, bar gaps, axis bounds or ticks differ, `metadata` when only `_flint`
+ * differs. The variants are those of probeReads; the class of a channel is the highest over its variants (metadata,
+ * layout, data), and a difference in the throw is data. Channels that change data are left out, and so are empty bases
+ * and chart types. Excel only: the other backends' reads are not classified.
+ */
+export function readEffects(
+  assemble: Assemble,
+  reads: Record<string, Record<string, string[]>>,
+  basesOf: (chartType: string) => ReadBase[],
+): Record<string, Record<string, Record<string, 'layout' | 'metadata'>>> {
+  const warn = console.warn;
+  const random = Math.random;
+  console.warn = () => {};
+  try {
+    const effects: Record<string, Record<string, Record<string, 'layout' | 'metadata'>>> = {};
+    for (const chartType of Object.keys(reads).sort(ordinal)) {
+      for (const base of basesOf(chartType)) {
+        const channels = reads[chartType][base.name];
+        const input = withProbeFields(base.input);
+        if (channels === undefined || input === null) continue;
+        const before = outcome(assemble, input);
+        const encodings = encodingsOf(input) as Record<string, unknown>;
+        const spec = input.chart_spec as Record<string, unknown>;
+        const perBase: Record<string, 'layout' | 'metadata'> = {};
+        for (const channel of channels) {
+          const variants: Record<string, unknown>[] = Object.hasOwn(encodings, channel)
+            ? [Object.fromEntries(Object.entries(encodings).filter(([c]) => c !== channel))]
+            : Object.keys(PROBE_VALUES).map((field) => ({ ...encodings, [channel]: { field } }));
+          let kind: keyof typeof EFFECT_RANK = 'metadata';
+          for (const variant of variants) {
+            const after = outcome(assemble, { ...input, chart_spec: { ...spec, encodings: variant } });
+            if (after === before) continue;
+            let found: keyof typeof EFFECT_RANK;
+            if (before.startsWith('throws ') || after.startsWith('throws ')) found = 'data';
+            else {
+              const paths = diffPaths(JSON.parse(before.slice(3)), JSON.parse(after.slice(3)));
+              found = paths.some((p) => !META.test(p) && !LAYOUT.test(p)) ? 'data' : paths.some((p) => LAYOUT.test(p)) ? 'layout' : 'metadata';
+            }
+            if (EFFECT_RANK[found] > EFFECT_RANK[kind]) kind = found;
+          }
+          if (kind !== 'data') perBase[channel] = kind;
+        }
+        if (Object.keys(perBase).length > 0) ((effects[chartType] ??= {})[base.name] = perBase);
+      }
+    }
+    return effects;
+  } finally {
+    console.warn = warn;
+    Math.random = random;
+  }
+}
+
 /** The assembler and the chart types of a native backend in the installed package. */
 export function nativeAssembler(flint: Record<string, unknown>, backend: ReadBackend): { assemble: Assemble; chartTypes: string[] } {
   if (backend === 'excel') {
@@ -243,9 +316,11 @@ export function probeChannelReads(flint: Record<string, unknown>, cases: readonl
   const channels = catalogChannels(flint);
   const basesOf = (assemble: Assemble) => (chartType: string) => [...fixtureBases(assemble, chartType, cases), ...syntheticBases(chartType)];
   const reads: ChannelReads['reads'] = {};
+  let excelEffects: ChannelReads['effects']['excel'] = {};
   for (const backend of READ_BACKENDS) {
     const { assemble, chartTypes } = nativeAssembler(flint, backend);
     reads[backend] = probeReads(assemble, chartTypes, basesOf(assemble), channels);
+    if (backend === 'excel') excelEffects = readEffects(assemble, reads[backend], basesOf(assemble));
   }
   const layoutReads: ChannelReads['layoutReads'] = {};
   for (const backend of Object.keys(LAYOUT_READ_BACKENDS) as (keyof typeof LAYOUT_READ_BACKENDS)[]) {
@@ -260,7 +335,7 @@ export function probeChannelReads(flint: Record<string, unknown>, cases: readonl
   );
   const bases: ChannelReads['bases'] = {};
   for (const name of [...names].sort(ordinal)) bases[name] = Object.hasOwn(SYNTHETIC_BASES, name) ? { encodings: SYNTHETIC_BASES[name] } : { case: name };
-  return { bases, layoutReads, probe: PROBE_VALUES, reads, rows: SYNTHETIC_ROWS };
+  return { bases, effects: { excel: excelEffects }, layoutReads, probe: PROBE_VALUES, reads, rows: SYNTHETIC_ROWS };
 }
 
 /** Per chart type, the channels read under any base, sorted. */

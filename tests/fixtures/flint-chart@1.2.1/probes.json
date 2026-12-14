@@ -505,6 +505,46 @@
         }
       }
     },
+    "effects": {
+      "excel": {
+        "Donut Chart": {
+          "Donut Chart|#4": {
+            "x": "metadata",
+            "y": "metadata"
+          },
+          "slice and value": {
+            "x": "metadata",
+            "y": "metadata"
+          }
+        },
+        "Grouped Bar Chart": {
+          "Omni: Grouped Bar|#0": {
+            "detail": "layout"
+          }
+        },
+        "Line Chart": {
+          "Line Chart|#16": {
+            "detail": "layout"
+          },
+          "Line Chart|#17": {
+            "detail": "layout"
+          }
+        },
+        "Pie Chart": {
+          "Gallery: Pie|#0": {
+            "x": "metadata",
+            "y": "metadata"
+          },
+          "Probe|#142": {
+            "x": "metadata"
+          },
+          "slice and value": {
+            "x": "metadata",
+            "y": "metadata"
+          }
+        }
+      }
+    },
     "layoutReads": {
       "chartjs": {
         "Area Chart": {

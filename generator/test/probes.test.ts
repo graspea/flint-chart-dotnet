@@ -317,6 +317,25 @@ describe('probes: date facts (flint-chart 1.2.1)', () => {
   });
 });
 
+// flint-chart 1.2.1 reads some Excel channels for the layout or the metadata only, and draws nothing from them.
+describe('probes: Excel read effects (flint-chart 1.2.1)', () => {
+  let results: ProbeResults;
+
+  before(() => {
+    results = JSON.parse(readFileSync(record('1.2.1'), 'utf8')) as ProbeResults;
+  });
+
+  // source: tests/fixtures/flint-chart@1.2.1/probes.json channelReads.effects (src/extract/channel-reads.ts readEffects over flint-chart 1.2.1 assembleExcel)
+  it('records the Excel reads that change only the layout or the metadata', () => {
+    assert.deepEqual(results.channelReads.effects, { excel: {
+      'Donut Chart': { 'Donut Chart|#4': { x: 'metadata', y: 'metadata' }, 'slice and value': { x: 'metadata', y: 'metadata' } },
+      'Grouped Bar Chart': { 'Omni: Grouped Bar|#0': { detail: 'layout' } },
+      'Line Chart': { 'Line Chart|#16': { detail: 'layout' }, 'Line Chart|#17': { detail: 'layout' } },
+      'Pie Chart': { 'Gallery: Pie|#0': { x: 'metadata', y: 'metadata' }, 'Probe|#142': { x: 'metadata' }, 'slice and value': { x: 'metadata', y: 'metadata' } },
+    } });
+  });
+});
+
 // Image-Charts joined the SDK on flint-chart 1.0.1 (design part 9 §14.8.1); its facts are pinned to that record, which
 // docs/validation-codes.md cites.
 describe('probes: Image-Charts facts (flint-chart 1.0.1)', () => {
