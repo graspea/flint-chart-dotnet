@@ -13,6 +13,8 @@ All notable changes to this project are documented in this file. The format foll
 - `ChartEncoding.BinsValue` (`ColorBins`), which owns the `bins` key and also holds `auto`.
 - `ChartEncoding.Axis` and `ChartEncoding.Labels` (`axis`, `labels`, flint-chart 1.2): `false` hides the encoding's axis, or only its labels, on Vega-Lite.
 - `SemanticAnnotation.UnitPlacement` (`unitPlacement`, flint-chart 1.2): where the unit is drawn, `title`, `ticks` or `none`.
+- `Theming.AxisRole.TickDensityValue` (`TickDensity`), `Theming.ThemeLegend.SwatchValue` (`LegendSwatchSpec`), `Theming.AxisRole.Ends` (`AxisEnds`) and `Theming.ThemeStructureGrid.CrossMeasure` (`RuleSpec`).
+- `RetainedScale` on `AssembleOptionsRowNamesAbove` and `Theming.ThemeCompileDefaultsRowNamesAbove`, hidden from IntelliSense. It owns the `scale` key that flint-chart 1.2 removed, so that generated code and source-generated contexts reach it without a warning. It is deleted with `Scale`.
 
 ### Changed
 
@@ -31,6 +33,8 @@ All notable changes to this project are documented in this file. The format foll
 ### Deprecated
 
 - `ChartEncoding.Bins` (`FLINT0002`): use `ChartEncoding.BinsValue`. `Bins` still sets the count and reads null when the value is `auto` ([docs/deprecations.md](docs/deprecations.md#FLINT0002)).
+- `Theming.AxisRole.TickDensity` and `Theming.ThemeLegend.Swatch` (FLINT0002): use `TickDensityValue` and `SwatchValue`, which also hold the forms flint-chart 1.2 added; the old members read null for them.
+- `AssembleOptionsRowNamesAbove.Scale` and `Theming.ThemeCompileDefaultsRowNamesAbove.Scale` (FLINT0001): flint-chart 1.2 removed `scale` and ignores it. `Room` adds px to the band step where `scale` multiplied it, so `Scale` does not set `Room`. The key is read and written as before.
 
 ### Fixed
 
