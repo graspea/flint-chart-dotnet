@@ -454,7 +454,7 @@ internal sealed class CatalogCheck
                 else
                 {
                     Add("unknown_chart_property", SpecSeverity.Info, path, value,
-                        $"The {string.Join(", ", undeclaredOn)} template of \"{ChartTypeName}\" does not declare \"{key}\"; it is passed through and may have no effect.");
+                        $"{string.Join(", ", undeclaredOn)}: chart property \"{key}\" of \"{ChartTypeName}\" is not declared by this backend's template; passed through.");
                 }
             }
 

@@ -585,6 +585,29 @@ public sealed partial class ChartValidatorTests
         }
     }
 
+    // source: flint-chart 1.2.1 src/core/plan.ts:2572 (the Vega-Lite layout plan reads chartProperties.equalAxes whatever the template declares),
+    // src/excel/assemble.ts:263-268 (Excel reads logScale_x/y, which no Excel template declares); generator/ir/flint-ir.json (equalAxes on vegalite Scatter Plot and Marginal Plot)
+    [TestCase("Scatter Plot", "equalAxes", FlintBackend.ECharts, true)]
+    [TestCase("Scatter Plot", "equalAxes", FlintBackend.VegaLite, false)]
+    [TestCase("Connected Scatter Plot", "equalAxes", FlintBackend.VegaLite, true)]
+    [TestCase("Scatter Plot", "logScale_x", FlintBackend.Excel, true)]
+    public void Infos_UnknownChartProperty_SaysPassedThrough(string chartType, string key, FlintBackend backend, bool reported)
+    {
+        var input = Scatter(i =>
+        {
+            i.ChartSpec.ChartType = new ChartType(chartType);
+            i.ChartSpec.ChartProperties = new() { [key] = true };
+        });
+        if (!reported)
+        {
+            AssertNone(input, backend, "unknown_chart_property");
+            return;
+        }
+
+        AssertOne(input, backend, "unknown_chart_property", IssueSeverity.Info);
+        Assert.That(Issues(input, backend, "unknown_chart_property").Single().Message, Does.Contain("not declared by this backend's template; passed through"));
+    }
+
     // source: generator/retired.json (flint-chart 1.0.0 retired includeZero_x of KPI Card on vegalite; plotly never declared
     // it) and design part 3 §8.4 (retired_member, Warning, names the removing version; the key is still written)
     [Test]

@@ -623,7 +623,7 @@ internal sealed partial class ValidationRun
                 else
                 {
                     Add(IssueSeverity.Info, Codes.UnknownChartProperty, path,
-                        $"The {string.Join(", ", undeclaredOn.Select(Id))} template of \"{input.ChartSpec.ChartType.Name}\" does not declare \"{key}\"; it is passed through and may have no effect.");
+                        $"{string.Join(", ", undeclaredOn.Select(Id))}: chart property \"{key}\" of \"{input.ChartSpec.ChartType.Name}\" is not declared by this backend's template; passed through.");
                 }
             }
 

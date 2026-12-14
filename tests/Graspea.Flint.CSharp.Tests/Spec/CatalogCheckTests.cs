@@ -418,6 +418,15 @@ public sealed class CatalogCheckTests
         Assert.That(issues.Select(i => $"{i.Id} {i.Code} {i.Severity} {i.Path}"), Is.EqualTo(expected is null ? Array.Empty<string>() : new[] { expected }));
     }
 
+    // source: ValidationRun.PropertyChecks (the unknown_chart_property message, passed through and not "no effect": flint-chart 1.2.1 reads some undeclared keys)
+    [Test]
+    public void Run_UnknownChartProperty_SaysPassedThrough()
+    {
+        var issue = Check(Doc("Bar Chart", "{\"x\":\"a\",\"y\":\"b\"}", specExtra: "\"chartProperties\":{\"glow\":true},")).Single();
+
+        Assert.That(issue.Message, Does.Contain("not declared by this backend's template; passed through"));
+    }
+
     // source: generator/retired.json (flint-chart 1.0.0 retired includeZero_x of KPI Card on vegalite) and
     // ValidationRun.PropertyChecks (retired_member, Warning, in place of unknown_chart_property), as FLINT117
     [Test]
