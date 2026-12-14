@@ -58,6 +58,8 @@ public sealed class CoreParityTests
         Domain = [-10, 10],
         BinsValue = 5,
         Colors = new() { ["Win"] = "#2a9d8f" },
+        Axis = false,
+        Labels = false,
     };
 
     private static JsonNode InEncoding(ChartEncoding e)

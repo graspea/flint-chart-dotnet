@@ -447,6 +447,8 @@ internal sealed class ValueWriter
                 ("title", { } v) => $"Title = {CSharpText.StringLiteral(v)}",
                 ("title", null) when member.Value.IsNull => $"Title = {Flint("ChannelTitle")}.None",
                 ("reverse", null) => Typed(member.Value, "bool") is { } reverse ? $"Reverse = {reverse}" : null,
+                ("axis", null) => Typed(member.Value, "bool") is { } axis ? $"Axis = {axis}" : null,
+                ("labels", null) => Typed(member.Value, "bool") is { } labels ? $"Labels = {labels}" : null,
                 ("mid", null) => Number(member.Value) is { } mid ? $"Mid = {mid}" : null,
                 ("bins", { } v) => $"BinsValue = {CSharpText.StringLiteral(v)}",
                 ("bins", null) => Number(member.Value) is { } bins ? $"BinsValue = {bins}" : null,

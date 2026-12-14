@@ -11,11 +11,13 @@ All notable changes to this project are documented in this file. The format foll
 - `Theming.AxisEnds`, the `ends` of an axis role from flint-chart 1.2: `guide` or `data`, assigned as a string, or per mark kind (`Bars`, `Lines`), with its converter `Serialization.AxisEndsConverter`.
 - `ColorBins`, the `bins` of a colour encoding from flint-chart 1.2: a count of classes or `auto`, assigned as a number or a string, with its converter `Serialization.ColorBinsConverter`.
 - `ChartEncoding.BinsValue` (`ColorBins`), which owns the `bins` key and also holds `auto`.
+- `ChartEncoding.Axis` and `ChartEncoding.Labels` (`axis`, `labels`, flint-chart 1.2): `false` hides the encoding's axis, or only its labels, on Vega-Lite.
 
 ### Changed
 
 - The package carries a `net10.0` build beside `net8.0` (`lib/net8.0/` and `lib/net10.0/`). The public API and the JSON output are identical on both; .NET 8 consumers are unaffected and keep the same floor (C# 12, `net8.0`).
 - `invalid_option_value` is no longer reported for a Vega-Lite Map or Choropleth `projectionCenter` that is a `[longitude, latitude]` pair in range: flint-chart 1.2 keeps it. Plotly still takes the presets only.
+- An encoding's `axis` or `labels` that is not a boolean no longer deserialises; before, it was kept in `Extensions`. `flint-cs to-csharp` rejects it.
 
 ### Deprecated
 

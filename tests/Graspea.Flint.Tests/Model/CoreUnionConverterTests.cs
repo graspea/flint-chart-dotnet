@@ -142,6 +142,18 @@ public sealed class CoreUnionConverterTests
         JsonAssert.Equal(document, FlintJson.Serialize(FlintJson.Deserialize(document)!));
     }
 
+    // source: flint-chart 1.2.1 src/core/types.ts:86 (axis?: boolean), :88 (labels?: boolean)
+    [Test]
+    public void ChartEncoding_AxisAndLabels_RoundTrip()
+    {
+        const string json = """{"field":"a","axis":false,"labels":false}""";
+        var read = JsonSerializer.Deserialize<ChartEncoding>(json)!;
+        Assert.That((read.Axis, read.Labels), Is.EqualTo(((bool?)false, (bool?)false)));
+        Assert.That(read.Extensions, Is.Null);
+        JsonAssert.Equal(json, JsonSerializer.Serialize(read));
+        Assert.That(JsonSerializer.Serialize(new ChartEncoding { Field = "a" }), Is.EqualTo("""{"field":"a"}"""));
+    }
+
     // source: D:3644 and design §5.2 (absent members are omitted): an unset title is omitted, ChannelTitle.None is written
     // as null, and both read back as they were
     [Test]

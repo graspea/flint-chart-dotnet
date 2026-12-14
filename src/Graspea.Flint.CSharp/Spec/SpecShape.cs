@@ -187,7 +187,7 @@ internal static class SpecShape
             {
                 "field" or "sortBy" or "title" => "string",
                 "type" or "aggregate" or "sortOrder" => Literal,
-                "reverse" => "bool",
+                "reverse" or "axis" or "labels" => "bool",
                 "mid" => "double",
                 "domain" => "double[]",
                 "colors" => "Dictionary<string, string>",
