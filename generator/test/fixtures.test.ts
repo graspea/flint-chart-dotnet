@@ -92,7 +92,7 @@ describe('extract/fixtures', () => {
   });
 
   // source: design §10.3 fixture formats (manifest: case counts, integrity, seed 42, UTC, the upstream version),
-  // package.json (the pin), package-lock.json, src/extract/probe-cases.ts (144 crafted cases) and the committed
+  // package.json (the pin), package-lock.json, src/extract/probe-cases.ts (147 crafted cases) and the committed
   // tests/fixtures/flint-chart@<version>/manifest.json (the TestCases of the installed version; 934 on 0.5.1, part 01 §2)
   it('records the manifest', () => {
     const manifest = JSON.parse(readFileSync(join(folder, 'manifest.json'), 'utf8'));
@@ -102,7 +102,7 @@ describe('extract/fixtures', () => {
       cases: committedManifest.cases,
       excludedNondeterministic: [],
       integrity: lock.packages['node_modules/flint-chart'].integrity,
-      probeCases: 144,
+      probeCases: 147,
       seed: 42,
       tz: 'UTC',
       upstream: version,
@@ -158,7 +158,7 @@ describe('extract/fixtures', () => {
   it('records the crafted cases on every backend that has the template', () => {
     const cases = lines('probe-cases.jsonl');
     const expectations = lines('probe-expectations.jsonl');
-    assert.equal(cases.length, 144);
+    assert.equal(cases.length, 147);
     assert.deepEqual(expectations.map((e) => e.id), cases.map((c) => c.id));
     assert.equal(new Set(cases.map((c) => c.title)).size, cases.length);
     assert.ok(cases.every((c, i) => c.id === `Probe|#${i}`));
@@ -179,6 +179,10 @@ describe('extract/fixtures', () => {
     // source: flint-chart 1.2.1 src/vegalite/note-room.ts:330 (the reference labels of the options, or of the theme's compile defaults, are read for their axis)
     assert.deepEqual(throwing('bar with a null reference label'), ['vegalite']);
     assert.deepEqual(throwing('bar with a theme whose compile defaults hold a null reference label'), ['vegalite']);
+    // source: flint-chart 1.2.1 src/core/types.ts:74 (ChartEncoding.bins), src/core/theme/types.ts:115 (AxisRole.tickDensity), :689 (ThemeLegend.swatch)
+    assert.deepEqual(throwing('bar coloured by binned revenue with bins auto'), []);
+    assert.deepEqual(throwing('bar with a numeric measure tick density'), []);
+    assert.deepEqual(throwing('bar with a legend swatch per mark'), []);
     // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28 (requireQuantitativeAxes takes a temporal x), src/excel/templates/scatter.ts:11, :21; src/image-charts/assemble.ts still requires quantitative x and y
     assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, false);
     assert.deepEqual(throwing('scatter with a typed temporal x'), ['image-charts']);

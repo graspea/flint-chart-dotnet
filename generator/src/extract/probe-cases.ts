@@ -283,6 +283,9 @@ const cases: Array<[string, Doc, true?]> = [
   ['connected scatter with ISO dates as x', datedScatter('Connected Scatter Plot', { field: 'day' }, { order: { field: 'day' } })],
   ['pie with color, size, x and y bound', chart('Pie Chart', (i) => (i.chart_spec.encodings = { color: { field: 'city' }, size: { field: 'revenue' }, x: { field: 'city' }, y: { field: 'cost' } }))],
   ['line with a detail channel', line((i) => (i.chart_spec.encodings.detail = { field: 'city' }))],
+  ['bar coloured by binned revenue with bins auto', bar((i) => (i.chart_spec.encodings.color = { field: 'revenue', type: 'quantitative', bins: 'auto' }))],
+  ['bar with a numeric measure tick density', bar((i) => (i.theme_spec = { structure: { axis: { measure: { tickDensity: 40 } } } }))],
+  ['bar with a legend swatch per mark', bar((i) => (i.theme_spec = { legend: { swatch: { line: 'square', bar: 'auto' } } }))],
 ];
 
 export function probeCases(): ProbeCase[] {
