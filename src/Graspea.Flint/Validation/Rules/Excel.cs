@@ -47,6 +47,19 @@ internal static class Excel
     internal static bool LayoutReadable(string chartType, string channel) =>
         SharedPathTemplates.Contains(chartType) && channel is "x" or "y" or "color" or "group" or "detail";
 
+    /// <summary>
+    /// Whether Excel overwrites or never reads an option. Proven: maxStretchX/Y are overwritten from the canvas (src/excel/assemble.ts:279
+    /// of flint-chart 1.2.1); the layout declaration overrides continuousMarkCrossSection on Stacked Bar (src/excel/layout.ts:58-59),
+    /// Grouped Bar (:68), Line and Area (:80-82) and facetAspectRatioResistance on Line and Area (:82); the templates that bypass
+    /// the shared layout return before the options are read (src/excel/assemble.ts:250-260; src/excel/templates/*.ts read no
+    /// option); locale is read on every template (:229).
+    /// </summary>
+    internal static bool OptionUnused(string chartType, string key) =>
+        key != "locale" && (!SharedPathTemplates.Contains(chartType)
+            || key is "maxStretchX" or "maxStretchY"
+            || (key == "continuousMarkCrossSection" && chartType is "Stacked Bar Chart" or "Grouped Bar Chart" or "Line Chart" or "Area Chart")
+            || (key == "facetAspectRatioResistance" && chartType is "Line Chart" or "Area Chart"));
+
     private static readonly string[] PriceChannels = ["open", "high", "low", "close"];
 
     internal static List<ThrowReason> Evaluate(ChartAssemblyInput input, FieldTypes types, TemplateRow template)

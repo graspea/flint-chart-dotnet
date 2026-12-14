@@ -10,7 +10,7 @@ using Graspea.Flint.Serialization;
 namespace Graspea.Flint;
 
 /// <summary>The <c>AssembleOptions</c> object.</summary>
-/// <remarks>The Excel and Image-Charts backends read no member of these options.</remarks>
+/// <remarks>Image-Charts reads only <c>locale</c>. Excel reads <c>locale</c> and, on the chart types that use the shared layout, the layout members; it overwrites <c>maxStretchX</c> and <c>maxStretchY</c>, and on some chart types <c>continuousMarkCrossSection</c> and <c>facetAspectRatioResistance</c>.</remarks>
 [JsonNumberHandling(JsonNumberHandling.Strict)]
 public sealed partial class AssembleOptions
 {

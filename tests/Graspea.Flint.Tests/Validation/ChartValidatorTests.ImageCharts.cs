@@ -118,14 +118,15 @@ public sealed partial class ChartValidatorTests
         Assert.That(ChartValidator.Validate(color, FlintBackend.ImageCharts).IsValid, Is.True);
     }
 
-    // source: assemble.ts (no read of theme_spec, options, chartProperties, sortBy or sortOrder; the artifact has no
-    // warnings member)
+    // source: assemble.ts (no read of theme_spec, chartProperties, sortBy or sortOrder, and of the options only locale;
+    // the artifact has no warnings member)
     [Test]
     public void ImageCharts_ReadsNoThemeOptionPropertyOrSort()
     {
         AssertOne(Bar(i => i.ThemeSpec = new ThemePreset("no-such-preset")), FlintBackend.ImageCharts, "unknown_theme_preset", IssueSeverity.Info);
         AssertOne(Bar(i => i.ThemeSpec = ThemePreset.Economist), FlintBackend.ImageCharts, "theme_ignored_by_backend", IssueSeverity.Info);
         AssertOne(Bar(i => i.Options = new AssembleOptions { AddTooltips = true }), FlintBackend.ImageCharts, "option_overridden_by_backend", IssueSeverity.Info);
+        AssertNone(Bar(i => i.Options = new AssembleOptions { Locale = "de-DE" }), FlintBackend.ImageCharts, "option_overridden_by_backend");
         AssertNone(Line(i => i.ChartSpec.ChartProperties = new() { ["interpolate"] = "zzz" }), FlintBackend.ImageCharts, "invalid_option_value");
         AssertNone(Bar(i => i.ChartSpec.Encodings["x"] = new ChartEncoding { Field = "city", SortBy = "size" }), FlintBackend.ImageCharts, "sort_by_invalid");
     }

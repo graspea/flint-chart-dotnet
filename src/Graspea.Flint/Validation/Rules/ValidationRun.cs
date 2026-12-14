@@ -25,7 +25,7 @@ internal sealed partial class ValidationRun
     private static readonly FlintBackend[] LayoutBackends = [FlintBackend.VegaLite, FlintBackend.ECharts, FlintBackend.ChartJs, FlintBackend.Plotly];
 
     /// <summary>The backends that assemble natively, without the layout pipeline: no static series, no sort repair, no
-    /// option, theme or chart property read; each has hand-written throw rules (<see cref="Excel"/>, <see cref="ImageCharts"/>).</summary>
+    /// theme or chart property read, and only the options named in <see cref="OptionChecks"/>; each has hand-written throw rules (<see cref="Excel"/>, <see cref="ImageCharts"/>).</summary>
     private static readonly FlintBackend[] NativeBackends = [FlintBackend.Excel, FlintBackend.ImageCharts];
 
     private readonly ChartAssemblyInput input;
@@ -912,8 +912,8 @@ internal sealed partial class ValidationRun
         Js.Kind(node) is JsonValueKind.String or JsonValueKind.True or JsonValueKind.False
         || (Js.Kind(node) == JsonValueKind.Number && double.IsFinite(Js.NumberOf(node!)));
 
-    /// <summary>The layout backends overwrite the options in the catalog's <c>ignoredOptions</c>; the native backends (Excel,
-    /// Image-Charts) read no option.</summary>
+    /// <summary>The layout backends overwrite the options in the catalog's <c>ignoredOptions</c>; the native backends read only
+    /// <c>locale</c> (Image-Charts) or the options their layout uses (Excel, see <see cref="Excel.OptionUnused"/>).</summary>
     private void OptionChecks()
     {
         if (input.Options is null || targets.Length == 0)
@@ -925,7 +925,12 @@ internal sealed partial class ValidationRun
         foreach (var (key, _) in options)
         {
             PerTarget(Codes.OptionOverriddenByBackend, $"options.{key}",
-                b => NativeBackends.Contains(b) || (CatalogTables.IgnoredOptions.TryGetValue(key, out var on) && on.Contains(b)) ? IssueSeverity.Info : null,
+                b => b switch
+                {
+                    FlintBackend.ImageCharts => key != "locale",
+                    FlintBackend.Excel => Excel.OptionUnused(input.ChartSpec.ChartType.Name, key),
+                    _ => CatalogTables.IgnoredOptions.TryGetValue(key, out var on) && on.Contains(b),
+                } ? IssueSeverity.Info : null,
                 (_, on) => $"{string.Join(", ", on.Select(Id))} {(on.Length == 1 ? "does" : "do")} not use \"{key}\"; the option has no effect there.");
         }
     }

@@ -656,15 +656,43 @@ public sealed partial class ChartValidatorTests
         AssertNone(Bar(i => i.ThemeSpec = new ThemePreset("no-such-preset")), FlintBackend.ECharts, "theme_ignored_by_backend");
     }
 
-    // source: catalog ignoredOptions (five options the four layout backends overwrite), AssembleOptions remarks (the Excel
-    // backend reads no option) and design §6 Info option_overridden_by_backend
+    // source: catalog ignoredOptions (five options the four layout backends overwrite), AssembleOptions remarks (Excel
+    // overwrites maxStretchX/Y; Image-Charts reads only locale) and design §6 Info option_overridden_by_backend
     [Test]
     public void Infos_OptionOverriddenByBackend()
     {
         var input = Bar(i => i.Options = new AssembleOptions { MaxStretchX = 2, AddTooltips = true });
         Assert.That(Issues(input, FlintBackend.VegaLite, "option_overridden_by_backend").Select(i => i.Path), Is.EqualTo(new[] { "options.maxStretchX" }));
-        Assert.That(Issues(input, FlintBackend.Excel, "option_overridden_by_backend").Select(i => i.Path), Is.EquivalentTo(new[] { "options.maxStretchX", "options.addTooltips" }));
+        Assert.That(Issues(input, FlintBackend.Excel, "option_overridden_by_backend").Select(i => i.Path), Is.EqualTo(new[] { "options.maxStretchX" }));
         Assert.That(Issues(input, null, "option_overridden_by_backend"), Has.Exactly(2).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Info));
+    }
+
+    // source: flint-chart 1.2.1 src/excel/assemble.ts:229, :250-260, :272-279; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134)
+    [TestCase("Stacked Bar Chart", "continuousMarkCrossSection", true)]
+    [TestCase("Bar Chart", "continuousMarkCrossSection", false)]
+    [TestCase("Line Chart", "facetAspectRatioResistance", true)]
+    [TestCase("Bar Chart", "facetAspectRatioResistance", false)]
+    [TestCase("Bar Chart", "maxStretchY", true)]
+    [TestCase("Bar Chart", "facetColumns", false)]
+    [TestCase("Bar Chart", "locale", false)]
+    [TestCase("Funnel Chart", "addTooltips", true)]
+    [TestCase("Funnel Chart", "locale", false)]
+    public void Infos_OptionOverriddenByBackend_OnExcel_OnlyProvenOverrides(string chartType, string key, bool reported)
+    {
+        var input = Bar(i =>
+        {
+            i.ChartSpec.ChartType = new ChartType(chartType);
+            i.Options = key switch
+            {
+                "continuousMarkCrossSection" => new AssembleOptions { ContinuousMarkCrossSection = 40 },
+                "facetAspectRatioResistance" => new AssembleOptions { FacetAspectRatioResistance = 0.5 },
+                "maxStretchY" => new AssembleOptions { MaxStretchY = 2 },
+                "facetColumns" => new AssembleOptions { FacetColumns = 2 },
+                "locale" => new AssembleOptions { Locale = "de-DE" },
+                _ => new AssembleOptions { AddTooltips = true },
+            };
+        });
+        Assert.That(Issues(input, FlintBackend.Excel, "option_overridden_by_backend").Select(i => i.Path), reported ? Is.EqualTo(new[] { $"options.{key}" }) : Is.Empty);
     }
 
     public static IEnumerable<TestCaseData> RowValueInfos()
