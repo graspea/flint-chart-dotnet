@@ -56,9 +56,9 @@ export const SYNTHETIC_ROWS = [
 
 /**
  * The synthetic bases, over SYNTHETIC_ROWS. `x category, y measure` leaves color, size and theta without a field, so a
- * Pie or Donut Chart reads x as the slice and y as the value (image-charts/assemble.ts:265-266,
- * excel/assemble.ts:277-281); `x and y measures` is the one a Scatter Plot assembles from, and an Excel Line Chart over
- * it reads size and order (excel/assemble.ts:294-295, :309-314); `slice and value` binds the channels that shadow those
+ * Pie or Donut Chart reads x as the slice and y as the value (flint-chart 1.2.1 image-charts/assemble.ts:276-277,
+ * excel/assemble.ts:322-326); `x and y measures` is the one a Scatter Plot assembles from, and an Excel Line Chart over
+ * it reads size and order (excel/assemble.ts:339-340, :378-387); `slice and value` binds the channels that shadow those
  * fallbacks; `y measure` leaves an Excel Histogram its y fallback (excel/templates/histogram.ts:19, :25);
  * `y category, x measure` is a horizontal bar.
  */

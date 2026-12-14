@@ -419,7 +419,7 @@ public sealed partial class AssembleOptions
     /// <c>maxStretchX</c>/<c>maxStretchY</c> are derived from <c>canvasSize / baseSize</c>
     /// instead and this scalar is ignored.
     /// </summary>
-    /// <remarks>When this member is absent, the flint-chart 1.0.0 layout uses 1.5 (DEFAULT_MAX_STRETCH, src/core/compute-layout.ts:180), not the 2 stated above.</remarks>
+    /// <remarks>When this member is absent, the flint-chart 1.2.1 layout uses 1.5 (DEFAULT_MAX_STRETCH, src/core/compute-layout.ts:188), not the 2 stated above.</remarks>
     [JsonPropertyName("maxStretch")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? MaxStretch { get; set; }
