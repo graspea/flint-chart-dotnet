@@ -4,12 +4,279 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.1.1-preview.1] - 2026-12-16
+
 Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no release tracks it ([docs/versioning.md](docs/versioning.md)), so this entry covers 1.2.0 and 1.2.1 against 1.1.1, and names 1.2.0 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
 
 <details>
 <summary>IR diff, flint-chart 1.1.1 → 1.2.1 (from the sync pull request; BREAKING 35 · behavioural 113 · additive 86 · cosmetic 17)</summary>
 
-The release pull request copies the table from the sync pull request here.
+**Properties**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| added | `catalog.chartTypes[Boxplot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Boxplot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Bump Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Bump Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Candlestick Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Candlestick Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Choropleth].backends.vegalite.properties[projectionCenter].acceptsLabel` |  | `"any [longitude, latitude] in degrees"` | additive |
+| added | `catalog.chartTypes[Connected Scatter Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Connected Scatter Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[ECDF Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[ECDF Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Gantt Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Gantt Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Line Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Line Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Map].backends.vegalite.properties[opacity]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Map].backends.vegalite.properties[projectionCenter].acceptsLabel` |  | `"any [longitude, latitude] in degrees"` | additive |
+| added | `catalog.chartTypes[Marginal Plot].backends.vegalite.properties[equalAxes]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Marginal Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Marginal Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Radar Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Radar Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Ranged Dot Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Ranged Dot Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Regression].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Regression].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Scatter Plot].backends.vegalite.properties[equalAxes]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Scatter Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Scatter Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Slope Chart].backends.vegalite.properties[showPoints]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Slope Chart].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Slope Chart].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Sparkline].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Sparkline].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Strip Plot].backends.vegalite.properties[zeroLine_x]` |  | `{…}` | additive |
+| added | `catalog.chartTypes[Strip Plot].backends.vegalite.properties[zeroLine_y]` |  | `{…}` | additive |
+
+**Semantic types**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| added | `catalog.semanticTypes[IndexNumber]` |  | `{…}` | additive |
+
+**Input types**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| added | `types.AssembleOptions.props[boxAspect]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[equalAxes]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[layoutSearchTry]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[layoutSearch]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[locale]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[plotAspect]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[referenceLabels]` |  | `{…}` | additive |
+| changed | `types.AssembleOptions.props[rowNamesAbove].doc` | `` "Internal: the names down y stand on their own line above each bar. The y band starts at\\n`scale` ti… `` | `"Internal: the names down y stand on their own line above each bar. Each y band is the house\\nband a…` | cosmetic |
+| added | `types.AssembleOptions.props[rowNamesAbove].type.props[room]` |  | `{…}` | BREAKING |
+| removed | `types.AssembleOptions.props[rowNamesAbove].type.props[scale]` | `{…}` |  | BREAKING |
+| added | `types.AssembleOptions.props[shapeHold]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[shortenValueLabels]` |  | `{…}` | additive |
+| added | `types.AxisRole.props[ends]` |  | `{…}` | additive |
+| added | `types.AxisRole.props[guides]` |  | `{…}` | additive |
+| added | `types.AxisRole.props[restep]` |  | `{…}` | additive |
+| added | `types.AxisRole.props[steps]` |  | `{…}` | additive |
+| changed | `types.AxisRole.props[tickDensity].doc` | `"How finely a *measure* ruler is graduated: one gradation per 60 / 45 / 30px\\nof axis, floored at th…` | `"How finely a *measure* ruler is graduated. A name aims at a count of intervals, held between px\\nga…` | cosmetic |
+| changed | `types.AxisRole.props[tickDensity].type.kind` | `"literalUnion"` | `"union"` | BREAKING |
+| added | `types.AxisRole.props[tickDensity].type.members` |  | `[…]` | additive |
+| removed | `types.AxisRole.props[tickDensity].type.values` | `[…]` |  | BREAKING |
+| added | `types.CanvasTreatment.props[columns]` |  | `{…}` | additive |
+| added | `types.ChartEncoding.props[axis]` |  | `{…}` | additive |
+| changed | `types.ChartEncoding.props[bins].doc` | `` "Colour channel: quantize a continuous measure into this many bins; `0` keeps the ramp continuous." `` | `` "Colour channel: step a continuous measure into about this many classes; `0` keeps the ramp\\ncontinu… `` | cosmetic |
+| changed | `types.ChartEncoding.props[bins].type.kind` | `"number"` | `"union"` | BREAKING |
+| added | `types.ChartEncoding.props[bins].type.members` |  | `[…]` | additive |
+| added | `types.ChartEncoding.props[labels]` |  | `{…}` | additive |
+| added | `types.ChartUpdateOp.members[10]` |  | `{…}` | additive |
+| changed | `types.ChartUpdateOp.members[4].props[name].doc` | `` "Names the enclosure, so several stand together and each clears on its own (`value: null`)." `` | `` "Names the line, so several stand together and each clears on its own (`value: null`)." `` | cosmetic |
+| changed | `types.ChartUpdateOp.members[4].props[op].type.value` | `"annotate-enclosure"` | `"annotate-reference"` | BREAKING |
+| changed | `types.ChartUpdateOp.members[4].props[value].type.name` | `"EnclosureAnnotationSpec"` | `"ReferenceAnnotationSpec"` | BREAKING |
+| removed | `types.ChartUpdateOp.members[5].props[axes]` | `{…}` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[5].props[name]` |  | `{…}` | BREAKING |
+| changed | `types.ChartUpdateOp.members[5].props[op].type.value` | `"set-viewport"` | `"annotate-enclosure"` | BREAKING |
+| removed | `types.ChartUpdateOp.members[5].props[value].doc` | `"A box on each axis, or a region of a multi-level projected chart to frame."` |  | cosmetic |
+| added | `types.ChartUpdateOp.members[5].props[value].nullable` |  | `true` | additive |
+| changed | `types.ChartUpdateOp.members[5].props[value].type.kind` | `"object"` | `"ref"` | BREAKING |
+| added | `types.ChartUpdateOp.members[5].props[value].type.name` |  | `"EnclosureAnnotationSpec"` | additive |
+| removed | `types.ChartUpdateOp.members[5].props[value].type.props` | `[…]` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[6].props[axes]` |  | `{…}` | BREAKING |
+| removed | `types.ChartUpdateOp.members[6].props[field]` | `{…}` |  | BREAKING |
+| changed | `types.ChartUpdateOp.members[6].props[op].type.value` | `"set-order"` | `"set-viewport"` | BREAKING |
+| removed | `types.ChartUpdateOp.members[6].props[scope]` | `{…}` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[6].props[value]` |  | `{…}` | BREAKING |
+| removed | `types.ChartUpdateOp.members[6].props[values]` | `{…}` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[7].props[field]` |  | `{…}` | BREAKING |
+| removed | `types.ChartUpdateOp.members[7].props[name]` | `{…}` |  | BREAKING |
+| changed | `types.ChartUpdateOp.members[7].props[op].type.value` | `"set-overlay"` | `"set-order"` | BREAKING |
+| added | `types.ChartUpdateOp.members[7].props[scope]` |  | `{…}` | BREAKING |
+| removed | `types.ChartUpdateOp.members[7].props[value]` | `{…}` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[7].props[values]` |  | `{…}` | BREAKING |
+| changed | `types.ChartUpdateOp.members[8].props[op].type.value` | `"set-freeform-overlay"` | `"set-overlay"` | BREAKING |
+| changed | `types.ChartUpdateOp.members[8].props[value].type.name` | `"FreeformOverlaySpec"` | `"ChartOverlaySpec"` | BREAKING |
+| added | `types.ChartUpdateOp.members[9].props[name]` |  | `{…}` | BREAKING |
+| changed | `types.ChartUpdateOp.members[9].props[op].type.value` | `"set-data"` | `"set-freeform-overlay"` | BREAKING |
+| removed | `types.ChartUpdateOp.members[9].props[source]` | `{…}` |  | BREAKING |
+| added | `types.ChartUpdateOp.members[9].props[value].nullable` |  | `true` | additive |
+| changed | `types.ChartUpdateOp.members[9].props[value].type.kind` | `"object"` | `"ref"` | BREAKING |
+| added | `types.ChartUpdateOp.members[9].props[value].type.name` |  | `"FreeformOverlaySpec"` | additive |
+| removed | `types.ChartUpdateOp.members[9].props[value].type.props` | `[…]` |  | BREAKING |
+| added | `types.PointGeometry.props[fillOpacity]` |  | `{…}` | additive |
+| added | `types.PointGeometry.props[fill].doc` |  | `` "How every dot is filled: `solid`, `hollow` (a ring in the series ink, which a light ink darkens\\nin… `` | cosmetic |
+| added | `types.PointGeometry.props[fill].type.values[tint]` |  | `"tint"` | additive |
+| added | `types.PointGeometry.props[vertexFill]` |  | `{…}` | additive |
+| added | `types.ReferenceAnnotationSpec` |  | `{…}` | additive |
+| added | `types.SemanticAnnotation.props[unitPlacement]` |  | `{…}` | additive |
+| changed | `types.ThemeAnnotation.props[numberFormat].type.props[compact].doc` | `"Number compaction (1,250,000 → 1.25M). The theme says whether, how and where; the field\\nsays wheth…` | `"Number compaction (1,250,000 → 1.25M). The theme says whether, how and where; the field\\nsays wheth…` | cosmetic |
+| changed | `types.ThemeAnnotation.props[numberFormat].type.props[compact].type.props[per].doc` | `` "`scale` (default): one unit for a whole ruler or label set, from its largest value; `value`: each i… `` | `` "`scale`: one unit for a whole ruler or label set, from its largest value; `value`: each its own.\\nU… `` | cosmetic |
+| changed | `types.ThemeAnnotation.props[numberFormat].type.props[compact].type.props[show].doc` | `` "`auto` (the default once `compact` is stated) compacts where the largest value reaches `threshold`.… `` | `` "How readily numbers are compacted, rulers (measure axes, keys to values) and value labels alike:\\n`… `` | cosmetic |
+| added | `types.ThemeAnnotation.props[numberFormat].type.props[compact].type.props[show].type.values[readily]` |  | `"readily"` | additive |
+| added | `types.ThemeAnnotation.props[numberFormat].type.props[compact].type.props[show].type.values[sparingly…` |  | `"sparingly"` | additive |
+| changed | `types.ThemeAnnotation.props[numberFormat].type.props[compact].type.props[threshold].doc` | `"The least largest value that is compacted. Default 10,000."` | `` "The least largest value that is compacted. Default a million where `sparingly`, ten thousand where … `` | cosmetic |
+| added | `types.ThemeAnnotation.props[unitPlacement]` |  | `{…}` | additive |
+| added | `types.ThemeAnnotation.props[unitsInAxisTitle].doc` |  | `` "Write the unit in the axis title even where it is placed on the ticks (`unitPlacement: 'ticks'`)\\no… `` | cosmetic |
+| changed | `types.ThemeCompileDefaults.doc` | `"Compiler settings the house prefers — the size it draws at, how far a chart\\nmay stretch, how much …` | `"Compiler settings the house prefers — the size it draws at, how far a chart\\nmay stretch, how much …` | cosmetic |
+| added | `types.ThemeCompileDefaults.props[boxAspect]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[equalAxes]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[layoutSearchTry]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[layoutSearch]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[plotAspect]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[referenceLabels]` |  | `{…}` | additive |
+| changed | `types.ThemeCompileDefaults.props[rowNamesAbove].doc` | `` "Internal: the names down y stand on their own line above each bar. The y band starts at\\n`scale` ti… `` | `"Internal: the names down y stand on their own line above each bar. Each y band is the house\\nband a…` | cosmetic |
+| added | `types.ThemeCompileDefaults.props[rowNamesAbove].type.props[room]` |  | `{…}` | BREAKING |
+| removed | `types.ThemeCompileDefaults.props[rowNamesAbove].type.props[scale]` | `{…}` |  | BREAKING |
+| added | `types.ThemeCompileDefaults.props[shapeHold]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[shortenValueLabels]` |  | `{…}` | additive |
+| added | `types.ThemeDataLabels.props[show].doc` |  | `` "The house's habit where the chart does not say (`showValueLabels`). Values printed beside a\\nvalue … `` | cosmetic |
+| changed | `types.ThemeLabels.props[rowNames].doc` | `` "Where the names of horizontal bars stand. `beside` (the default): down the y axis, left of the\\nbar… `` | `` "Where the names of horizontal bars stand. `beside` (the default): down the y axis, left of the\\nbar… `` | cosmetic |
+| added | `types.ThemeLabels.props[timeContext]` |  | `{…}` | additive |
+| added | `types.ThemeLegend.props[frame]` |  | `{…}` | additive |
+| added | `types.ThemeLegend.props[placement].doc` |  | `"The placements the house allows, best first. A key stands at another edge only where none of\\nthese…` | cosmetic |
+| added | `types.ThemeLegend.props[swatchSize]` |  | `{…}` | additive |
+| changed | `types.ThemeLegend.props[swatch].doc` | `` "The symbol beside each name in a key to categories: `auto` (default) takes it from the mark —\\na sq… `` | `` "The symbol beside each name in a key to categories: `auto` (default) takes it from the mark —\\na sq… `` | cosmetic |
+| changed | `types.ThemeLegend.props[swatch].type.kind` | `"literalUnion"` | `"union"` | BREAKING |
+| added | `types.ThemeLegend.props[swatch].type.members` |  | `[…]` | additive |
+| removed | `types.ThemeLegend.props[swatch].type.values` | `[…]` |  | BREAKING |
+| added | `types.ThemeMarks.props[point].type.props[fillOpacity]` |  | `{…}` | additive |
+| added | `types.ThemeMarks.props[point].type.props[fill].type.values[tint]` |  | `"tint"` | additive |
+| added | `types.ThemeMarks.props[point].type.props[vertexFill]` |  | `{…}` | additive |
+| added | `types.ThemeMarks.props[stackOrder]` |  | `{…}` | additive |
+| added | `types.ThemeStructure.props[axis].type.props[crossMeasure]` |  | `{…}` | additive |
+| added | `types.ThemeStructure.props[grid].type.props[crossMeasure]` |  | `{…}` | additive |
+
+**Behaviour probes**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| removed | `probes.channelReads.bases.Connected Scatter Plot\|#5` | `{…}` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.chartjs.Range Area Chart.Range Area Chart\|#7[detail]` | `"detail"` |  | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.Image-Charts: Core Templates\|#3[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.Plotly: Core Templates\|#3[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Area Chart.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bar Chart.Probe\|#42[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bar Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bar Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bar Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Boxplot.Probe\|#54[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Boxplot.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Boxplot.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Boxplot.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Boxplot.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bump Chart.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bump Chart.y measure[y2]` |  | `"y2"` | behavioural |
+| removed | `probes.channelReads.layoutReads.vegalite.Choropleth.x category, y measure[y2]` | `"y2"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.vegalite.Choropleth.y measure[y2]` | `"y2"` |  | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.Connected Scatter Plot\|#4[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.Connected Scatter Plot\|#4[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.Connected Scatter Plot\|#7[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.Connected Scatter Plot\|#7[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.Probe\|#141[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Connected Scatter Plot.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Density Plot.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Grouped Bar Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Grouped Bar Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Grouped Bar Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.Probe\|#86[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.Probe\|#86[y]` |  | `"y"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Histogram.y measure[y]` |  | `"y"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.Probe\|#143[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.Probe\|#29[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Line Chart.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Lollipop Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Lollipop Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Lollipop Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| removed | `probes.channelReads.layoutReads.vegalite.Map.x category, y measure[y2]` | `"y2"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.vegalite.Map.y measure[y2]` | `"y2"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.vegalite.Range Area Chart.Range Area Chart\|#7[detail]` | `"detail"` |  | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Range Area Chart.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Range Area Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.Ranged Dot Plot\|#1[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Ranged Dot Plot.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Regression.Regression\|#10[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Regression.Regression\|#11[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Regression.Regression\|#1[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Regression.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Regression.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Probe\|#139[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Probe\|#75[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Probe\|#76[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Scatter Plot\|#13[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Semantic Context\|#6[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.Semantic Context\|#6[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Scatter Plot.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.Chart.js: Slope\|#2[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.Slope Chart\|#5[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.Slope Chart\|#7[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.Slope Chart\|#8[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Slope Chart.y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Stacked Bar Chart.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Stacked Bar Chart.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Stacked Bar Chart.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Streamgraph.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.Strip Plot\|#1[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.Strip Plot\|#2[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.x and y measures[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.x and y measures[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.x category, y measure[y2]` |  | `"y2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.y category, x measure[x2]` |  | `"x2"` | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Strip Plot.y measure[y2]` |  | `"y2"` | behavioural |
+| removed | `probes.channelReads.reads.excel.Connected Scatter Plot.Connected Scatter Plot\|#5` | `[…]` |  | behavioural |
+| added | `probes.channelReads.reads.excel.Connected Scatter Plot.Probe\|#141` |  | `[…]` | behavioural |
+| added | `probes.channelReads.reads.excel.Donut Chart.Donut Chart\|#4[x]` |  | `"x"` | behavioural |
+| added | `probes.channelReads.reads.excel.Donut Chart.Donut Chart\|#4[y]` |  | `"y"` | behavioural |
+| added | `probes.channelReads.reads.excel.Donut Chart.slice and value[x]` |  | `"x"` | behavioural |
+| added | `probes.channelReads.reads.excel.Donut Chart.slice and value[y]` |  | `"y"` | behavioural |
+| added | `probes.channelReads.reads.excel.Grouped Bar Chart.Omni: Grouped Bar\|#0[detail]` |  | `"detail"` | behavioural |
+| added | `probes.channelReads.reads.excel.Line Chart.Line Chart\|#16[detail]` |  | `"detail"` | behavioural |
+| added | `probes.channelReads.reads.excel.Line Chart.Line Chart\|#17[detail]` |  | `"detail"` | behavioural |
+| added | `probes.channelReads.reads.excel.Pie Chart.Gallery: Pie\|#0[x]` |  | `"x"` | behavioural |
+| added | `probes.channelReads.reads.excel.Pie Chart.Gallery: Pie\|#0[y]` |  | `"y"` | behavioural |
+| added | `probes.channelReads.reads.excel.Pie Chart.Probe\|#142[x]` |  | `"x"` | behavioural |
+| added | `probes.channelReads.reads.excel.Pie Chart.slice and value[x]` |  | `"x"` | behavioural |
+| added | `probes.channelReads.reads.excel.Pie Chart.slice and value[y]` |  | `"y"` | behavioural |
+| removed | `probes.channelReads.reads.excel.Scatter Plot.Probe\|#125` | `[…]` |  | behavioural |
+| added | `probes.channelReads.reads.excel.Scatter Plot.Probe\|#139` |  | `[…]` | behavioural |
 
 </details>
 
