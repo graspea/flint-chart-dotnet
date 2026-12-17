@@ -7911,6 +7911,30 @@
           }
         },
         {
+          "doc": "Internal: the least band a banded axis that names every band takes — a name's line and a little\nair — so neighbouring names never overlap. It floors the step and the overflow budget alike:\nwhere the axis cannot give each value that much, fewer values are kept. The plan sets it from\nthe axis label font.",
+          "name": "nameStep",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "x",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "y",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
           "doc": "Notes the chart is drawn with from the start: each names its mark by the fields of the row the\nmark stands for (`key`) and gives the caption's text. A noted mark at the top of a vertical\nmeasure axis — the tallest bar, the highest point — gets room over it for its caption: the\naxis runs on just far enough for the caption at its nearest seat, ending at a fine round step,\nusing at most a third of the axis. Bars keep their proportions; an axis with a\nstated domain is left as it is. Set by the interactive Vega-Lite renderer from the first\n`annotate-text` updates; a note added later is placed in the room the chart has.",
           "name": "notes",
           "optional": true,
@@ -8078,6 +8102,25 @@
           }
         },
         {
+          "doc": "Internal: the rows the measure's scale, and its value labels' sides, are planned from where the\nrows drawn are a window over more — a cut axis the host scrolls. Every window keeps the whole\nchart's scale, and a bar a scroll brings in below zero gets its label past its own end.",
+          "name": "scaleRows",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "any"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "doc": "Internal: the template lays out its own grid of strips (a Sparkline, a Bar Table), so the facet\nbudget only counts its rows: no panel is held at the least panel size.",
+          "name": "selfLaidGrid",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
           "name": "shapeHold",
           "optional": true,
           "type": {
@@ -8237,6 +8280,17 @@
                 ]
               }
             ]
+          }
+        },
+        {
+          "doc": "Set by the interactive renderer when a control shows one value of these fields at a time:\neach value is a version of the same marks, so rows of different versions are never\naggregated together.",
+          "name": "versionFields",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "string"
+            },
+            "kind": "array"
           }
         }
       ]
@@ -10829,7 +10883,7 @@
       "kind": "object",
       "props": [
         {
-          "doc": "Whether a single-choice dropdown offers All. Defaults to true, except in `filter` mode for a\nfield the chart needs to tell its rows apart (each value is another version of the same marks,\nsuch as a year or a population group): there All would draw every version at once, so the\nfield gets a dropdown that always holds one value, the first in the data unless `initial` sets it.",
+          "doc": "Whether a single-choice dropdown offers All; `false` also makes an `auto` field that dropdown,\nsince it says the field holds one value. Defaults to true, except in `filter` mode for a\nfield the chart needs to tell its rows apart (each value is another version of the same marks,\nsuch as a year or a population group): there All would draw every version at once, so the\nfield gets a dropdown that always holds one value, the first in the data unless `initial` sets it.",
           "name": "all",
           "optional": true,
           "type": {
@@ -14108,6 +14162,30 @@
           }
         },
         {
+          "doc": "Internal: the least band a banded axis that names every band takes — a name's line and a little\nair — so neighbouring names never overlap. It floors the step and the overflow budget alike:\nwhere the axis cannot give each value that much, fewer values are kept. The plan sets it from\nthe axis label font.",
+          "name": "nameStep",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "props": [
+              {
+                "name": "x",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              },
+              {
+                "name": "y",
+                "optional": true,
+                "type": {
+                  "kind": "number"
+                }
+              }
+            ]
+          }
+        },
+        {
           "doc": "Notes the chart is drawn with from the start: each names its mark by the fields of the row the\nmark stands for (`key`) and gives the caption's text. A noted mark at the top of a vertical\nmeasure axis — the tallest bar, the highest point — gets room over it for its caption: the\naxis runs on just far enough for the caption at its nearest seat, ending at a fine round step,\nusing at most a third of the axis. Bars keep their proportions; an axis with a\nstated domain is left as it is. Set by the interactive Vega-Lite renderer from the first\n`annotate-text` updates; a note added later is placed in the room the chart has.",
           "name": "notes",
           "optional": true,
@@ -14275,6 +14353,25 @@
           }
         },
         {
+          "doc": "Internal: the rows the measure's scale, and its value labels' sides, are planned from where the\nrows drawn are a window over more — a cut axis the host scrolls. Every window keeps the whole\nchart's scale, and a bar a scroll brings in below zero gets its label past its own end.",
+          "name": "scaleRows",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "any"
+            },
+            "kind": "array"
+          }
+        },
+        {
+          "doc": "Internal: the template lays out its own grid of strips (a Sparkline, a Bar Table), so the facet\nbudget only counts its rows: no panel is held at the least panel size.",
+          "name": "selfLaidGrid",
+          "optional": true,
+          "type": {
+            "kind": "boolean"
+          }
+        },
+        {
           "name": "shapeHold",
           "optional": true,
           "type": {
@@ -14435,6 +14532,17 @@
               }
             ]
           }
+        },
+        {
+          "doc": "Set by the interactive renderer when a control shows one value of these fields at a time:\neach value is a version of the same marks, so rows of different versions are never\naggregated together.",
+          "name": "versionFields",
+          "optional": true,
+          "type": {
+            "element": {
+              "kind": "string"
+            },
+            "kind": "array"
+          }
         }
       ]
     },
@@ -14542,6 +14650,14 @@
                     "omit",
                     "always"
                   ]
+                }
+              },
+              {
+                "doc": "The most lines a panel's name above it may take (1–3; default 2; 1 never wraps). A name\nwider than its panel breaks between words (or between CJK characters) onto the next line,\nonly the last line cut with an ellipsis. Whether the grid takes a second line is weighed\nover every name: the text the cuts lose against a line over every row of panels, so one\nlong name among many stays cut on one line. A chart states its own cap in\n`chartProperties.facetLabelLines`.",
+                "name": "lines",
+                "optional": true,
+                "type": {
+                  "kind": "number"
                 }
               },
               {
@@ -15850,7 +15966,7 @@
           }
         },
         {
-          "doc": "The legend restates the categorical axis — delete it.",
+          "doc": "A key over the same field as a category axis restates it — every mark already stands at its\nname — so it is left out (the default). `false` keeps it.",
           "name": "suppressWhenAxisNames",
           "optional": true,
           "type": {
@@ -18544,8 +18660,8 @@
     }
   },
   "upstream": {
-    "integrity": "sha512-VSAcJArzQQ0ZVkMV74A1sEfeiNUC9oV+3Fhjit8cQWaGAk0ecqSlq9uAep48aZg5zrwtPqLtFLteE27HXOSbBg==",
+    "integrity": "sha512-SVbQm2ieULNpYLTgF6IfWbqsTEi4arx5us8J8RnESvn3105nG4QDUNz+nRQKyvhL/OTgRmlR69EF1bvZJgjdaQ==",
     "package": "flint-chart",
-    "version": "1.2.1"
+    "version": "1.2.2"
   }
 }

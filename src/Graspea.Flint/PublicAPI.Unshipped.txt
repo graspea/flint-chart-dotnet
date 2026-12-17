@@ -1,1 +1,37 @@
 #nullable enable
+*REMOVED*const Graspea.Flint.FlintUpstream.Version = "1.2.1" -> string!
+Graspea.Flint.AssembleOptions.NameStep.get -> Graspea.Flint.AssembleOptionsNameStep?
+Graspea.Flint.AssembleOptions.NameStep.set -> void
+Graspea.Flint.AssembleOptions.ScaleRows.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.AssembleOptions.ScaleRows.set -> void
+Graspea.Flint.AssembleOptions.SelfLaidGrid.get -> bool?
+Graspea.Flint.AssembleOptions.SelfLaidGrid.set -> void
+Graspea.Flint.AssembleOptions.VersionFields.get -> string![]?
+Graspea.Flint.AssembleOptions.VersionFields.set -> void
+Graspea.Flint.AssembleOptionsNameStep
+Graspea.Flint.AssembleOptionsNameStep.AssembleOptionsNameStep() -> void
+Graspea.Flint.AssembleOptionsNameStep.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AssembleOptionsNameStep.Extensions.set -> void
+Graspea.Flint.AssembleOptionsNameStep.X.get -> double?
+Graspea.Flint.AssembleOptionsNameStep.X.set -> void
+Graspea.Flint.AssembleOptionsNameStep.Y.get -> double?
+Graspea.Flint.AssembleOptionsNameStep.Y.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.NameStep.get -> Graspea.Flint.Theming.ThemeCompileDefaultsNameStep?
+Graspea.Flint.Theming.ThemeCompileDefaults.NameStep.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.ScaleRows.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.Theming.ThemeCompileDefaults.ScaleRows.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.SelfLaidGrid.get -> bool?
+Graspea.Flint.Theming.ThemeCompileDefaults.SelfLaidGrid.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.VersionFields.get -> string![]?
+Graspea.Flint.Theming.ThemeCompileDefaults.VersionFields.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Extensions.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.ThemeCompileDefaultsNameStep() -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.X.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.X.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Y.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Y.set -> void
+Graspea.Flint.Theming.ThemeFacetsHeader.Lines.get -> double?
+Graspea.Flint.Theming.ThemeFacetsHeader.Lines.set -> void
+const Graspea.Flint.FlintUpstream.Version = "1.2.2" -> string!
