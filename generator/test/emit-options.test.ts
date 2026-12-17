@@ -1022,6 +1022,14 @@ internal sealed partial class FlintUnionJsonContext : JsonSerializerContext;
     const content = fileContent(emitOptions(ir, overrides({ unions: { 'AssembleOptions.values': 'JsonNode' } })), 'Options/AssembleOptions.g.cs');
     assert.match(content, /public JsonNode\? Values \{ get; set; \}/);
   });
+
+  // source: flint-chart 1.2.2 d.ts AssembleOptions.scaleRows (`readonly any[]`)
+  it('maps an array of any as a whole through unions', () => {
+    const ir = irWith({ AssembleOptions: options([opt('scaleRows', { kind: 'array', element: { kind: 'any' } })]) });
+    assert.throws(() => emitOptions(ir, emptyOverrides()), /AssembleOptions\.scaleRows\[\]: any/);
+    const content = fileContent(emitOptions(ir, overrides({ unions: { 'AssembleOptions.scaleRows': 'JsonNode' } })), 'Options/AssembleOptions.g.cs');
+    assert.match(content, /public JsonNode\? ScaleRows \{ get; set; \}/);
+  });
 });
 
 describe('overrides', () => {

@@ -375,8 +375,8 @@ function buildPass(
       }
       case 'array': {
         // An array of a union no element type maps (`(string | FilterFieldOptions)[]`, a named union that is not
-        // discriminated) or of `unknown` maps as a whole.
-        const whole = t.element.kind === 'union' || t.element.kind === 'unsupported' || t.element.kind === 'unknown' || undiscriminated(t.element);
+        // discriminated) or of `unknown` or `any` maps as a whole.
+        const whole = t.element.kind === 'union' || t.element.kind === 'unsupported' || t.element.kind === 'unknown' || t.element.kind === 'any' || undiscriminated(t.element);
         if (whole && use.union(path) === 'JsonNode') return JSON_NODE;
         const el = mapType(t.element, `${path}[]`, owner, propName);
         if (el.node) return fail(`${path}[]`, 'JsonNode array elements would be written with the caller\'s options');
