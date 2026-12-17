@@ -6,6 +6,7 @@
     "AssembleOptions.notes[].key{*}": "JsonNode",
     "AssembleOptions.regions[].x": "JsonNode",
     "AssembleOptions.regions[].y": "JsonNode",
+    "AssembleOptions.scaleRows": "JsonNode",
     "AssembleOptions.sparseFill": "Graspea.Flint.SparseFill",
     "AssembleOptions.titleWrap": "Graspea.Flint.TitleWrap",
     "AxisRole.ends": "Graspea.Flint.Theming.AxisEnds",
@@ -57,6 +58,7 @@
     "ThemeCompileDefaults.notes[].key{*}": "JsonNode",
     "ThemeCompileDefaults.regions[].x": "JsonNode",
     "ThemeCompileDefaults.regions[].y": "JsonNode",
+    "ThemeCompileDefaults.scaleRows": "JsonNode",
     "ThemeCompileDefaults.sparseFill": "Graspea.Flint.SparseFill",
     "ThemeCompileDefaults.titleWrap": "Graspea.Flint.TitleWrap",
     "ThemeLabelFit.rowLimit": "Graspea.Flint.Theming.ThemeLength",
@@ -325,5 +327,8 @@
       ]
     }
   },
-  "pending": []
+  "pending": [
+    "AssembleOptions.scaleRows",
+    "ThemeCompileDefaults.scaleRows"
+  ]
 }

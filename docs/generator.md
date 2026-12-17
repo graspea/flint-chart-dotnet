@@ -387,6 +387,15 @@ These entries were reviewed on `main` while 1.1.1 was pinned. Each path was list
 | `unions["ThemeStructure.grid.crossMeasure"]` | `Graspea.Flint.Theming.RuleSpec` | `RuleSpec` (`:368`), as for `grid.category` |
 | `unions["ReferenceAnnotationSpec.x"]`, `.y` | `JsonNode` | `unknown` (`src/core/interaction-contracts.ts:231-235`), as for `RegionAnnotationSpec.x` |
 
+## `overrides.json` entries written ahead for flint-chart 1.2.2
+
+These entries were reviewed on `main` while 1.2.1 was pinned. The `unions` paths are listed in `pending`, because 1.2.1 has no `scaleRows` option, so they match nothing until the pin is 1.2.2. flint-chart 1.2.2 adds four `AssembleOptions` members, also flattened into `ThemeCompileDefaults`: `nameStep` (`{ x?, y? }`, numbers), `scaleRows`, `selfLaidGrid` (a boolean) and `versionFields` (a string array). The options emitter maps all but `scaleRows`, an array of `any`.
+
+| Entry | Type | 1.2.2 construct and reason |
+|---|---|---|
+| `unions["AssembleOptions.scaleRows"]`, `unions["ThemeCompileDefaults.scaleRows"]` | `JsonNode` | `scaleRows?: readonly any[]` (`src/core/types.ts:1853`). Per its doc, the rows the measure's scale, and its value labels' sides, are planned from where the rows drawn are a window over more, so the chart's rows, any JSON per field. An array of `any` maps as a whole, as an array of `unknown` does ([Type mapping](#type-mapping-of-the-051-dts)). Both paths are in `pending` |
+| `acceptsSource["projectionCenter"]`, the 1.2.2 value | | The sha256 of `src/vegalite/templates/map.ts` of 1.2.2, listed beside the 1.2.1 value ([Accepting properties of 1.2](#accepting-properties-of-12)). Not in `pending`: an extra reviewed value is accepted on any version |
+
 ## Naming results on the 0.5.1 IR
 
 - **Entry names:** the 48 entry names (rule 2) are unique. Examples: `Line`, `KpiCard`, `Ecdf`, `RangedDot`, `SankeyDiagram`, `Boxplot`, `Donut` and `Doughnut`.
