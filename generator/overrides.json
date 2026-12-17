@@ -319,7 +319,10 @@
       ]
     },
     "projectionCenter": {
-      "src/vegalite/templates/map.ts": "e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5"
+      "src/vegalite/templates/map.ts": [
+        "e0463c6d0060c40e44bb0f61e3a90718bbbbadc6d4df9497cde3b30eaf4f5ed5",
+        "7c0c7c9713962734a0c7478079574e88dfd3b2fd7e3a6be2b8ce71a03f178f4a"
+      ]
     }
   },
   "pending": []
