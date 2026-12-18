@@ -36,7 +36,7 @@ Rows are written to JSON when the `ChartData` is created, so later changes to th
 
 ## How each .NET type is written
 
-| .NET | JSON | flint-chart 1.2.1 infers (probe `valueInference`, unchanged since 1.0.0) | Notes |
+| .NET | JSON | flint-chart 1.2.2 infers (probe `valueInference`, unchanged since 1.0.0) | Notes |
 |---|---|---|---|
 | `bool` | `true` / `false` | nominal | |
 | `byte` to `long`, `uint` to `ulong` | number | quantitative | beyond 2^53 JavaScript loses precision; Info `large_integer` |

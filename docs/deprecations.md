@@ -32,6 +32,6 @@ No member is deprecated under FLINT0001 in the flint-chart 0.5.1 and 1.0.0 lines
 | Member | Replacement | Deprecated in | Deleted in |
 |---|---|---|---|
 | `ChartEncoding.Scheme` | `ChartEncoding.ColorScheme` | `1.0.1.1-preview.2` | the release after it |
-| `ChartEncoding.Bins` | `ChartEncoding.BinsValue` | `1.2.1.1-preview.1` | the release after it |
-| `Theming.AxisRole.TickDensity` | `Theming.AxisRole.TickDensityValue` | `1.2.1.1-preview.1` | the release after it |
-| `Theming.ThemeLegend.Swatch` | `Theming.ThemeLegend.SwatchValue` | `1.2.1.1-preview.1` | the release after it |
+| `ChartEncoding.Bins` | `ChartEncoding.BinsValue` | `1.2.2.1-preview.1` | the release after it |
+| `Theming.AxisRole.TickDensity` | `Theming.AxisRole.TickDensityValue` | `1.2.2.1-preview.1` | the release after it |
+| `Theming.ThemeLegend.Swatch` | `Theming.ThemeLegend.SwatchValue` | `1.2.2.1-preview.1` | the release after it |
