@@ -4,12 +4,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
-## [1.2.1.1-preview.1] - 2026-12-16
-
-Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no release tracks it ([docs/versioning.md](docs/versioning.md)), so this entry covers 1.2.0 and 1.2.1 against 1.1.1, and names 1.2.0 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
+Tracks `flint-chart` 1.2.2 (npm). `flint-chart` 1.2.0 and 1.2.1 are skipped on purpose: no release tracks them ([docs/versioning.md](docs/versioning.md)); `1.2.1.1-preview.1` was prepared but never published, and its changes are listed here. This entry covers 1.2.0, 1.2.1 and 1.2.2 against 1.1.1, and names 1.2.0 (written `flint-chart` 1.2) or 1.2.2 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
 
 <details>
-<summary>IR diff, flint-chart 1.1.1 → 1.2.1 (from the sync pull request; BREAKING 35 · behavioural 113 · additive 86 · cosmetic 17)</summary>
+<summary>IR diff, flint-chart 1.1.1 → 1.2.1 (from the 1.2.1 sync pull request; BREAKING 35 · behavioural 113 · additive 86 · cosmetic 17)</summary>
 
 **Properties**
 | Change | IR path | Before | After | Severity |
@@ -280,9 +278,39 @@ Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no 
 
 </details>
 
+<details>
+<summary>IR diff, flint-chart 1.2.1 → 1.2.2 (from the 1.2.2 sync pull request; BREAKING 0 · behavioural 6 · additive 9 · cosmetic 2)</summary>
+
+**Input types**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| added | `types.AssembleOptions.props[nameStep]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[scaleRows]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[selfLaidGrid]` |  | `{…}` | additive |
+| added | `types.AssembleOptions.props[versionFields]` |  | `{…}` | additive |
+| changed | `types.FilterFieldOptions.props[all].doc` | `` "Whether a single-choice dropdown offers All. Defaults to true, except in `filter` mode for a\\nfield… `` | `` "Whether a single-choice dropdown offers All; `false` also makes an `auto` field that dropdown,\\nsin… `` | cosmetic |
+| added | `types.ThemeCompileDefaults.props[nameStep]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[scaleRows]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[selfLaidGrid]` |  | `{…}` | additive |
+| added | `types.ThemeCompileDefaults.props[versionFields]` |  | `{…}` | additive |
+| added | `types.ThemeFacets.props[header].type.props[lines]` |  | `{…}` | additive |
+| changed | `types.ThemeLegend.props[suppressWhenAxisNames].doc` | `"The legend restates the categorical axis — delete it."` | `"A key over the same field as a category axis restates it — every mark already stands at its\\nname —…` | cosmetic |
+
+**Behaviour probes**
+| Change | IR path | Before | After | Severity |
+|---|---|---|---|---|
+| removed | `probes.channelReads.layoutReads.echarts.Sunburst Chart.ECharts: Sunburst\|#1[row]` | `"row"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.echarts.Sunburst Chart.Omni: Sunburst\|#0[row]` | `"row"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.echarts.Tree.ECharts: Tree *\|#0[row]` | `"row"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.echarts.Treemap.ECharts: Treemap\|#1[row]` | `"row"` |  | behavioural |
+| removed | `probes.channelReads.layoutReads.plotly.Bar Table.Bar Table\|#18[group]` | `"group"` |  | behavioural |
+| added | `probes.channelReads.layoutReads.vegalite.Bar Table.Bar Table\|#18[group]` |  | `"group"` | behavioural |
+
+</details>
+
 ### Added
 
-- The `flint-chart` 1.2.1 catalog: the Vega-Lite properties `zeroLine_x` and `zeroLine_y` on Boxplot, Bump Chart, Candlestick Chart, Connected Scatter Plot, ECDF Plot, Gantt Chart, Line Chart, Marginal Plot, Radar Chart, Ranged Dot Plot, Regression, Scatter Plot, Slope Chart, Sparkline and Strip Plot, `equalAxes` on Scatter Plot and Marginal Plot, `showPoints` on Slope Chart and `opacity` on Map; and the semantic type `IndexNumber` (`SemanticType.IndexNumber`).
+- The `flint-chart` 1.2 catalog: the Vega-Lite properties `zeroLine_x` and `zeroLine_y` on Boxplot, Bump Chart, Candlestick Chart, Connected Scatter Plot, ECDF Plot, Gantt Chart, Line Chart, Marginal Plot, Radar Chart, Ranged Dot Plot, Regression, Scatter Plot, Slope Chart, Sparkline and Strip Plot, `equalAxes` on Scatter Plot and Marginal Plot, `showPoints` on Slope Chart and `opacity` on Map; and the semantic type `IndexNumber` (`SemanticType.IndexNumber`).
 - The options of `flint-chart` 1.2 on `AssembleOptions`, and the same members on `ThemeCompileDefaults`: `BoxAspect`, `EqualAxes`, `LayoutSearch`, `LayoutSearchTry`, `PlotAspect`, `ReferenceLabels`, `ShapeHold` and `ShortenValueLabels`; `Locale` on `AssembleOptions` only. `Room` on `AssembleOptionsRowNamesAbove` and `Theming.ThemeCompileDefaultsRowNamesAbove` adds px to the band step.
 - The theme members of `flint-chart` 1.2: `AxisRole.Guides`, `AxisRole.Restep` and `AxisRole.Steps`; `CanvasTreatment.Columns`; `FillOpacity` and `VertexFill` on `PointGeometry` and `ThemeMarksPoint`; `ThemeAnnotation.UnitPlacement`; `ThemeLabels.TimeContext`; `ThemeLegend.Frame` and `ThemeLegend.SwatchSize`; `ThemeMarks.StackOrder`; and `ThemeStructureAxis.CrossMeasure` (`AxisRole`).
 - New accepted values of existing `string?` members: `tint` for `PointGeometry.Fill` and `ThemeMarksPoint.Fill`, and `readily` and `sparingly` for `ThemeAnnotationNumberFormatCompact.Show`.
@@ -296,6 +324,9 @@ Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no 
 - `SemanticAnnotation.UnitPlacement` (`UnitPlacement`; `unitPlacement`, flint-chart 1.2): where the unit is drawn, `Title`, `Ticks` or `None`, or another string through its constructor, with its converter `Serialization.UnitPlacementConverter`.
 - `Theming.AxisRole.TickDensityValue` (`TickDensity`), `Theming.ThemeLegend.SwatchValue` (`LegendSwatchSpec`), `Theming.AxisRole.Ends` (`AxisEnds`) and `Theming.ThemeStructureGrid.CrossMeasure` (`RuleSpec`).
 - `RetainedScale` on `AssembleOptionsRowNamesAbove` and `Theming.ThemeCompileDefaultsRowNamesAbove`, hidden from IntelliSense. It owns the `scale` key that flint-chart 1.2 removed, so that generated code and source-generated contexts reach it without a warning. It is deleted with `Scale`.
+- The options of `flint-chart` 1.2.2 on `AssembleOptions`, and the same members on `ThemeCompileDefaults`: `NameStep` (`AssembleOptionsNameStep`; `Theming.ThemeCompileDefaultsNameStep`), `ScaleRows` (`JsonNode`), `SelfLaidGrid` and `VersionFields`. Upstream marks the first three internal, set by its own plan, and sets `versionFields` from its interactive renderer.
+- `AssembleOptions.VersionFields` (flint-chart 1.2.2): Vega-Lite, ECharts, Chart.js and Plotly aggregate each version on its own, and a Heatmap does not sum cells of different versions. Excel and Image-Charts ignore it.
+- `Theming.ThemeFacetsHeader.Lines` (`facets.header.lines`, flint-chart 1.2.2): the most lines a small multiple's panel name may take on Vega-Lite, 1 to 3 (default 2; 1 never wraps). A chart's own cap is the chart property `facetLabelLines`, which no template declares, so `Validate` reports it as `unknown_chart_property` (Info) and passes it through.
 
 ### Changed
 
@@ -310,7 +341,12 @@ Tracks `flint-chart` 1.2.1 (npm). `flint-chart` 1.2.0 is skipped on purpose: no 
 - `option_overridden_by_backend` (Info) on Excel names only the options flint-chart 1.2 overwrites (`maxStretchX/Y`; `continuousMarkCrossSection` on Stacked Bar, Grouped Bar, Line and Area; `facetAspectRatioResistance` on Line and Area) and every option but `locale` on the templates that bypass the shared layout. Neither Excel nor Image-Charts reports `locale`, which both read.
 - `invalid_annotation_option` also covers a null entry of `referenceLabels` (`options` or the theme's `compileDefaults`), which the Vega-Lite assembler of flint-chart 1.2 throws on; `flint-cs to-csharp` and `Graspea.Flint.Generators` report it as `FLINT115`.
 - `referenceLabels` is a typed list: `FlintJson.Deserialize` refuses a `referenceLabels` that is not an array. flint-chart 1.2 throws on a non-empty string or an object with a truthy `length` there and assembles any other non-array.
-- `FlintUpstream.Version` is `1.2.1`.
+- With `flint-chart` 1.2.2 a target selector (`UpdateTarget.Key`, `UpdateTarget.Where`, `TargetSelector`; the `selector` of `InspectOptions` and `InspectIndexOptions`) names marks by the chart's fields and the names its template states for a mark's value, in the interactive runtime and in `validate_chart`. A key on a column the renderer computes (a Histogram's bin ends, a Calendar's date key, a folded palette's colour key) no longer matches a mark. The chart's own field now does: a Histogram's binned field, a Calendar's `week`, `weekday` and date field, a Waterfall's `from`, `to` and `kind`, an ECDF's `share`, a Density's `density` and x field, and the colour field of a palette-folded chart. The SDK does not check selectors, so no validation outcome changes.
+- `flint-chart` 1.2.2 no longer picks a log axis from the data; set `logScale_x` or `logScale_y` (`LogScaleX`, `LogScaleY`) to draw one.
+- An `intrinsicDomain` bounds the axis rather than framing it (flint-chart 1.2.2): each end snaps to its bound only where the data comes near it, and a domain that starts above 0 draws no zero baseline.
+- An `overflow` warning carries `total` and `shown` on Vega-Lite, ECharts, Chart.js and Plotly, and on Vega-Lite `needed`, the width or height in px that would draw every value (flint-chart 1.2.2). Vega-Lite adds the `info` warning `color-folded`, which lists in `omitted` the values a theme folds into its colour key's "Others (N)". `Validate` reports none of them.
+- With `flint-chart` 1.2.2 an axis that misses its room by a little keeps every value, at steps down to 85% of the readable step, and a grid draws up to 36 panels (12 rows) past its canvas, so fewer charts report `overflow`. `Validate` does not report `overflow`.
+- `FlintUpstream.Version` is `1.2.2`.
 
 ### Deprecated
 
