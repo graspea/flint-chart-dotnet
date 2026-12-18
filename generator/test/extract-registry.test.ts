@@ -206,7 +206,7 @@ describe('extract/registry', () => {
   const interpolateOf = (c: IrCatalog, backend: string) =>
     c.chartTypes.find((t) => t.name === 'Line Chart')!.backends[backend].properties.find((p) => p.key === 'interpolate')!;
 
-  // source: flint-chart 1.2.1 src/core/types.ts:763-765 (ChartPropertyDef.accepts, a function, and acceptsLabel, the text
+  // source: flint-chart 1.2.2 src/core/types.ts:763-765 (ChartPropertyDef.accepts, a function, and acceptsLabel, the text
   // the invalid-option warning quotes) and src/core/normalize-properties.ts:65 and :97 (an accepted value is kept; the
   // label is appended only when truthy); the accepting properties of the pinned version are the committed IR's (none on
   // 1.0.1), and the injected predicate adds exactly one
@@ -230,8 +230,8 @@ describe('extract/registry', () => {
     return { ...module, vlAllTemplateDefs: defs };
   };
 
-  // source: flint-chart 1.2.1 src/vegalite/templates/scatter.ts:113 (equalAxes, type "boolean"), src/core/normalize-properties.ts:56
-  // (only a discrete def is normalised, so "boolean" behaves as binary) and src/vegalite/assemble.ts:922-933 (_options copies type verbatim)
+  // source: flint-chart 1.2.2 src/vegalite/templates/scatter.ts:113 (equalAxes, type "boolean"), src/core/normalize-properties.ts:56
+  // (only a discrete def is normalised, so "boolean" behaves as binary) and src/vegalite/assemble.ts:951-962 (_options copies type verbatim)
   it('records a boolean property type as binary', () => {
     const recorded = extract(withType('boolean')).chartTypes.find((t) => t.name === 'Line Chart')!.backends.vegalite.properties.find((p) => p.key === 'syntheticFlag');
     assert.equal(recorded?.type, 'binary');

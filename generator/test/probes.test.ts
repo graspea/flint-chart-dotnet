@@ -299,12 +299,12 @@ describe('probes: temporal facts (flint-chart 1.0.1)', () => {
   });
 });
 
-// flint-chart 1.2.1 records the dotted dates and decade words the validator decides as V8 does.
-describe('probes: date facts (flint-chart 1.2.1)', () => {
+// flint-chart 1.2.2 records the dotted dates and decade words the validator decides as V8 does.
+describe('probes: date facts (flint-chart 1.2.2)', () => {
   let results: ProbeResults;
 
   before(() => {
-    results = JSON.parse(readFileSync(record('1.2.1'), 'utf8')) as ProbeResults;
+    results = JSON.parse(readFileSync(record('1.2.2'), 'utf8')) as ProbeResults;
   });
 
   // source: V8's legacy parser reads M.D.YYYY as M/D/YYYY and never a decade word
@@ -317,15 +317,15 @@ describe('probes: date facts (flint-chart 1.2.1)', () => {
   });
 });
 
-// flint-chart 1.2.1 reads some Excel channels for the layout or the metadata only, and draws nothing from them.
-describe('probes: Excel read effects (flint-chart 1.2.1)', () => {
+// flint-chart 1.2.2 reads some Excel channels for the layout or the metadata only, and draws nothing from them.
+describe('probes: Excel read effects (flint-chart 1.2.2)', () => {
   let results: ProbeResults;
 
   before(() => {
-    results = JSON.parse(readFileSync(record('1.2.1'), 'utf8')) as ProbeResults;
+    results = JSON.parse(readFileSync(record('1.2.2'), 'utf8')) as ProbeResults;
   });
 
-  // source: tests/fixtures/flint-chart@1.2.1/probes.json channelReads.effects (src/extract/channel-reads.ts readEffects over flint-chart 1.2.1 assembleExcel)
+  // source: tests/fixtures/flint-chart@1.2.2/probes.json channelReads.effects (src/extract/channel-reads.ts readEffects over flint-chart 1.2.2 assembleExcel)
   it('records the Excel reads that change only the layout or the metadata', () => {
     assert.deepEqual(results.channelReads.effects, { excel: {
       'Donut Chart': { 'Donut Chart|#4': { x: 'metadata', y: 'metadata' }, 'slice and value': { x: 'metadata', y: 'metadata' } },

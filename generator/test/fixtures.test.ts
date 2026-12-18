@@ -168,7 +168,7 @@ describe('extract/fixtures', () => {
     assert.deepEqual(Object.keys(outcome('chart type unknown')), all);
     assert.deepEqual(throwing('static series with one entry'), all);
     assert.deepEqual(outcome('option array value').vegalite, { throws: false, warnings: [] });
-    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:245-248 (projectionCenter accepts any [longitude, latitude] in range) and src/plotly/templates/map.ts:60-80 (presets only); src/core/calendar-names.ts:145-160 (localeWarnings: none for undefined, null or "", unknown-locale for a tag Intl does not resolve, read by every backend)
+    // source: flint-chart 1.2.2 src/vegalite/templates/map.ts:245-248 (projectionCenter accepts any [longitude, latitude] in range) and src/plotly/templates/map.ts:60-80 (presets only); src/core/calendar-names.ts:145-160 (localeWarnings: none for undefined, null or "", unknown-locale for a tag Intl does not resolve, read by every backend)
     assert.deepEqual(outcome('map with a projection centre of its own').vegalite, { throws: false, warnings: [] });
     assert.deepEqual((outcome('map with a projection centre of its own') as Record<string, unknown>).plotly, { throws: false, warnings: ['invalid-option-value'] });
     assert.deepEqual(outcome('choropleth with a projection centre out of range').vegalite, { throws: false, warnings: ['invalid-option-value'] });
@@ -176,14 +176,14 @@ describe('extract/fixtures', () => {
       for (const backend of all) assert.deepEqual(outcome(title)[backend], { throws: false, warnings: [] }, `${title} on ${backend}`);
     }
     for (const backend of all) assert.deepEqual(outcome('bar with an invalid locale')[backend], { throws: false, warnings: ['unknown-locale'] }, `bar with an invalid locale on ${backend}`);
-    // source: flint-chart 1.2.1 src/vegalite/note-room.ts:330 (the reference labels of the options, or of the theme's compile defaults, are read for their axis)
+    // source: flint-chart 1.2.2 src/vegalite/note-room.ts:331 (the reference labels of the options, or of the theme's compile defaults, are read for their axis)
     assert.deepEqual(throwing('bar with a null reference label'), ['vegalite']);
     assert.deepEqual(throwing('bar with a theme whose compile defaults hold a null reference label'), ['vegalite']);
-    // source: flint-chart 1.2.1 src/core/types.ts:74 (ChartEncoding.bins), src/core/theme/types.ts:115 (AxisRole.tickDensity), :689 (ThemeLegend.swatch)
+    // source: flint-chart 1.2.2 src/core/types.ts:74 (ChartEncoding.bins), src/core/theme/types.ts:115 (AxisRole.tickDensity), :689 (ThemeLegend.swatch)
     assert.deepEqual(throwing('bar coloured by binned revenue with bins auto'), []);
     assert.deepEqual(throwing('bar with a numeric measure tick density'), []);
     assert.deepEqual(throwing('bar with a legend swatch per mark'), []);
-    // source: flint-chart 1.2.1 src/excel/templates/types.ts:24-28 (requireQuantitativeAxes takes a temporal x), src/excel/templates/scatter.ts:11, :21; src/image-charts/assemble.ts still requires quantitative x and y
+    // source: flint-chart 1.2.2 src/excel/templates/types.ts:24-28 (requireQuantitativeAxes takes a temporal x), src/excel/templates/scatter.ts:11, :21; src/image-charts/assemble.ts still requires quantitative x and y
     assert.equal((outcome('scatter with a typed temporal x') as Record<string, { throws: boolean }>).excel.throws, false);
     assert.deepEqual(throwing('scatter with a typed temporal x'), ['image-charts']);
     // source: src/image-charts/assemble.ts (faceting and the category/measure throw on every chart type; the slice and
