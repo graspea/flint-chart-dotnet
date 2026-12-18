@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.2.1-preview.1] - 2026-12-18
+
 Tracks `flint-chart` 1.2.2 (npm). `flint-chart` 1.2.0 and 1.2.1 are skipped on purpose: no release tracks them ([docs/versioning.md](docs/versioning.md)); `1.2.1.1-preview.1` was prepared but never published, and its changes are listed here. This entry covers 1.2.0, 1.2.1 and 1.2.2 against 1.1.1, and names 1.2.0 (written `flint-chart` 1.2) or 1.2.2 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
 
 <details>

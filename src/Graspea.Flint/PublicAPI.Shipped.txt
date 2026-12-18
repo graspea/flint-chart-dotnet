@@ -202,6 +202,8 @@ Graspea.Flint.AssembleOptions.MinStep.get -> double?
 Graspea.Flint.AssembleOptions.MinStep.set -> void
 Graspea.Flint.AssembleOptions.MinSubplotSize.get -> double?
 Graspea.Flint.AssembleOptions.MinSubplotSize.set -> void
+Graspea.Flint.AssembleOptions.NameStep.get -> Graspea.Flint.AssembleOptionsNameStep?
+Graspea.Flint.AssembleOptions.NameStep.set -> void
 Graspea.Flint.AssembleOptions.Notes.get -> Graspea.Flint.AssembleOptionsNotes![]?
 Graspea.Flint.AssembleOptions.Notes.set -> void
 Graspea.Flint.AssembleOptions.PlotAspect.get -> Graspea.Flint.AssembleOptionsPlotAspect?
@@ -214,6 +216,10 @@ Graspea.Flint.AssembleOptions.Regions.get -> Graspea.Flint.AssembleOptionsRegion
 Graspea.Flint.AssembleOptions.Regions.set -> void
 Graspea.Flint.AssembleOptions.RowNamesAbove.get -> Graspea.Flint.AssembleOptionsRowNamesAbove?
 Graspea.Flint.AssembleOptions.RowNamesAbove.set -> void
+Graspea.Flint.AssembleOptions.ScaleRows.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.AssembleOptions.ScaleRows.set -> void
+Graspea.Flint.AssembleOptions.SelfLaidGrid.get -> bool?
+Graspea.Flint.AssembleOptions.SelfLaidGrid.set -> void
 Graspea.Flint.AssembleOptions.ShapeHold.get -> Graspea.Flint.AssembleOptionsShapeHold?
 Graspea.Flint.AssembleOptions.ShapeHold.set -> void
 Graspea.Flint.AssembleOptions.ShortenValueLabels.get -> bool?
@@ -232,6 +238,8 @@ Graspea.Flint.AssembleOptions.ThemeDecisions.get -> bool?
 Graspea.Flint.AssembleOptions.ThemeDecisions.set -> void
 Graspea.Flint.AssembleOptions.TitleWrap.get -> Graspea.Flint.TitleWrap?
 Graspea.Flint.AssembleOptions.TitleWrap.set -> void
+Graspea.Flint.AssembleOptions.VersionFields.get -> string![]?
+Graspea.Flint.AssembleOptions.VersionFields.set -> void
 Graspea.Flint.AssembleOptionsEnclosures
 Graspea.Flint.AssembleOptionsEnclosures.AssembleOptionsEnclosures() -> void
 Graspea.Flint.AssembleOptionsEnclosures.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
@@ -246,6 +254,14 @@ Graspea.Flint.AssembleOptionsLabelStep.X.get -> double?
 Graspea.Flint.AssembleOptionsLabelStep.X.set -> void
 Graspea.Flint.AssembleOptionsLabelStep.Y.get -> double?
 Graspea.Flint.AssembleOptionsLabelStep.Y.set -> void
+Graspea.Flint.AssembleOptionsNameStep
+Graspea.Flint.AssembleOptionsNameStep.AssembleOptionsNameStep() -> void
+Graspea.Flint.AssembleOptionsNameStep.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.AssembleOptionsNameStep.Extensions.set -> void
+Graspea.Flint.AssembleOptionsNameStep.X.get -> double?
+Graspea.Flint.AssembleOptionsNameStep.X.set -> void
+Graspea.Flint.AssembleOptionsNameStep.Y.get -> double?
+Graspea.Flint.AssembleOptionsNameStep.Y.set -> void
 Graspea.Flint.AssembleOptionsNotes
 Graspea.Flint.AssembleOptionsNotes.AssembleOptionsNotes() -> void
 Graspea.Flint.AssembleOptionsNotes.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
@@ -3194,6 +3210,8 @@ Graspea.Flint.Theming.ThemeCompileDefaults.MinStep.get -> double?
 Graspea.Flint.Theming.ThemeCompileDefaults.MinStep.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.MinSubplotSize.get -> double?
 Graspea.Flint.Theming.ThemeCompileDefaults.MinSubplotSize.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.NameStep.get -> Graspea.Flint.Theming.ThemeCompileDefaultsNameStep?
+Graspea.Flint.Theming.ThemeCompileDefaults.NameStep.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.Notes.get -> Graspea.Flint.Theming.ThemeCompileDefaultsNotes![]?
 Graspea.Flint.Theming.ThemeCompileDefaults.Notes.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.PlotAspect.get -> Graspea.Flint.Theming.ThemeCompileDefaultsPlotAspect?
@@ -3206,6 +3224,10 @@ Graspea.Flint.Theming.ThemeCompileDefaults.Regions.get -> Graspea.Flint.Theming.
 Graspea.Flint.Theming.ThemeCompileDefaults.Regions.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.RowNamesAbove.get -> Graspea.Flint.Theming.ThemeCompileDefaultsRowNamesAbove?
 Graspea.Flint.Theming.ThemeCompileDefaults.RowNamesAbove.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.ScaleRows.get -> System.Text.Json.Nodes.JsonNode?
+Graspea.Flint.Theming.ThemeCompileDefaults.ScaleRows.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.SelfLaidGrid.get -> bool?
+Graspea.Flint.Theming.ThemeCompileDefaults.SelfLaidGrid.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.ShapeHold.get -> Graspea.Flint.Theming.ThemeCompileDefaultsShapeHold?
 Graspea.Flint.Theming.ThemeCompileDefaults.ShapeHold.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.ShortenValueLabels.get -> bool?
@@ -3225,6 +3247,8 @@ Graspea.Flint.Theming.ThemeCompileDefaults.ThemeDecisions.get -> bool?
 Graspea.Flint.Theming.ThemeCompileDefaults.ThemeDecisions.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaults.TitleWrap.get -> Graspea.Flint.TitleWrap?
 Graspea.Flint.Theming.ThemeCompileDefaults.TitleWrap.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaults.VersionFields.get -> string![]?
+Graspea.Flint.Theming.ThemeCompileDefaults.VersionFields.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaultsEnclosures
 Graspea.Flint.Theming.ThemeCompileDefaultsEnclosures.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
 Graspea.Flint.Theming.ThemeCompileDefaultsEnclosures.Extensions.set -> void
@@ -3239,6 +3263,14 @@ Graspea.Flint.Theming.ThemeCompileDefaultsLabelStep.X.get -> double?
 Graspea.Flint.Theming.ThemeCompileDefaultsLabelStep.X.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaultsLabelStep.Y.get -> double?
 Graspea.Flint.Theming.ThemeCompileDefaultsLabelStep.Y.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Extensions.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.ThemeCompileDefaultsNameStep() -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.X.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.X.set -> void
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Y.get -> double?
+Graspea.Flint.Theming.ThemeCompileDefaultsNameStep.Y.set -> void
 Graspea.Flint.Theming.ThemeCompileDefaultsNotes
 Graspea.Flint.Theming.ThemeCompileDefaultsNotes.Extensions.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
 Graspea.Flint.Theming.ThemeCompileDefaultsNotes.Extensions.set -> void
@@ -3336,6 +3368,8 @@ Graspea.Flint.Theming.ThemeFacetsHeader.Extensions.get -> System.Collections.Gen
 Graspea.Flint.Theming.ThemeFacetsHeader.Extensions.set -> void
 Graspea.Flint.Theming.ThemeFacetsHeader.FieldTitle.get -> string?
 Graspea.Flint.Theming.ThemeFacetsHeader.FieldTitle.set -> void
+Graspea.Flint.Theming.ThemeFacetsHeader.Lines.get -> double?
+Graspea.Flint.Theming.ThemeFacetsHeader.Lines.set -> void
 Graspea.Flint.Theming.ThemeFacetsHeader.Presence.get -> string?
 Graspea.Flint.Theming.ThemeFacetsHeader.Presence.set -> void
 Graspea.Flint.Theming.ThemeFacetsHeader.Style.get -> string?
@@ -4360,7 +4394,7 @@ Graspea.Flint.WaterfallChartTotals.None = 2 -> Graspea.Flint.WaterfallChartTotal
 abstract Graspea.Flint.ChartUpdateOp.Op.get -> string!
 abstract Graspea.Flint.FreeformOverlayBody.Type.get -> string!
 const Graspea.Flint.Delivery.DeliveryContract.Version = 1 -> int
-const Graspea.Flint.FlintUpstream.Version = "1.2.1" -> string!
+const Graspea.Flint.FlintUpstream.Version = "1.2.2" -> string!
 override Graspea.Flint.Aggregate.GetHashCode() -> int
 override Graspea.Flint.Aggregate.ToString() -> string!
 override Graspea.Flint.AnnotateEnclosureOp.Op.get -> string!
