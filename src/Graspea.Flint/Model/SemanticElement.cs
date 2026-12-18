@@ -14,7 +14,8 @@ namespace Graspea.Flint;
 public sealed class SemanticElement
 {
     /// <summary>The <c>value</c> member: the values the mark's channels represent, or a semantic control such as a legend
-    /// item; field name to any JSON value.</summary>
+    /// item; field name to any JSON value. From flint-chart 1.2.2 it is keyed by the chart's fields and the names its template
+    /// states (a box's statistics as one object under its measure), not by a column the renderer computes.</summary>
     public Dictionary<string, JsonNode?>? Value { get; init; }
 
     /// <summary>The <c>records</c> member: the contributing input rows when provenance is available; zero or many may support

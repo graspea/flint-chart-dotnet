@@ -18,7 +18,9 @@ public sealed class FilterValue
     public JsonNode?[]? In { get; init; }
 
     /// <summary>The <c>range</c> member: the low and the high end, inclusive, any JSON values; an end that is neither a number
-    /// nor a date leaves that side open.</summary>
+    /// nor a date leaves that side open. On a field each mark spans a range of (a Histogram's binned field), a range selects
+    /// each mark that ends above its low end and starts below its high end, so a mark that only touches an end is not
+    /// selected; the last mark is also selected when the low end is the field's largest value (flint-chart 1.2.2).</summary>
     public JsonNode?[]? Range { get; init; }
 
     /// <summary>Members this version does not model; written after the known members.</summary>
