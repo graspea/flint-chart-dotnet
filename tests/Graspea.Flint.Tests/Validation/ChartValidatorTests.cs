@@ -667,7 +667,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(Issues(input, null, "option_overridden_by_backend"), Has.Exactly(2).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Info));
     }
 
-    // source: flint-chart 1.2.2 src/excel/assemble.ts:230, :251-261, :273-285; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134)
+    // source: flint-chart 1.2.2 src/excel/assemble.ts:230, :251-261, :273-285; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134); Bar is not reported for nameStep because Excel sets nameStep.y only when it is unset, at src/excel/assemble.ts:280-284
     [TestCase("Stacked Bar Chart", "continuousMarkCrossSection", true)]
     [TestCase("Bar Chart", "continuousMarkCrossSection", false)]
     [TestCase("Line Chart", "facetAspectRatioResistance", true)]
@@ -675,8 +675,10 @@ public sealed partial class ChartValidatorTests
     [TestCase("Bar Chart", "maxStretchY", true)]
     [TestCase("Bar Chart", "facetColumns", false)]
     [TestCase("Bar Chart", "locale", false)]
+    [TestCase("Bar Chart", "nameStep", false)]
     [TestCase("Funnel Chart", "addTooltips", true)]
     [TestCase("Funnel Chart", "locale", false)]
+    [TestCase("Funnel Chart", "nameStep", true)]
     public void Infos_OptionOverriddenByBackend_OnExcel_OnlyProvenOverrides(string chartType, string key, bool reported)
     {
         var input = Bar(i =>
@@ -689,6 +691,7 @@ public sealed partial class ChartValidatorTests
                 "maxStretchY" => new AssembleOptions { MaxStretchY = 2 },
                 "facetColumns" => new AssembleOptions { FacetColumns = 2 },
                 "locale" => new AssembleOptions { Locale = "de-DE" },
+                "nameStep" => new AssembleOptions { NameStep = new AssembleOptionsNameStep { Y = 30 } },
                 _ => new AssembleOptions { AddTooltips = true },
             };
         });
