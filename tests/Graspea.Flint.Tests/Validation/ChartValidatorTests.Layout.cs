@@ -17,10 +17,10 @@ public sealed partial class ChartValidatorTests
     private static string[] Unsupported(ChartAssemblyInput input, FlintBackend? backend) =>
         Issues(input, backend, "unsupported_channel").Select(i => i.Path).ToArray();
 
-    // source: flint-chart 1.2.1 src/echarts/assemble.ts:374-384 and src/plotly/assemble.ts:360-374 (a column or row field
+    // source: flint-chart 1.2.2 src/echarts/assemble.ts:374-384 and src/plotly/assemble.ts:360-374 (a column or row field
     // facets the chart when the template declares x or y; Plotly not where the template lays out its own grid,
-    // src/plotly/templates/sparkline.ts:78); src/vegalite/assemble.ts:1382-1386 with src/vegalite/templates/scatter.ts:323-328
-    // (the Vega-Lite Ranged Dot Plot writes them on the top-level encoding, which restructureFacets, :1601-1726, makes the
+    // src/plotly/templates/sparkline.ts:78); src/vegalite/assemble.ts:1411-1415 with src/vegalite/templates/scatter.ts:323-328
+    // (the Vega-Lite Ranged Dot Plot writes them on the top-level encoding, which restructureFacets, :1630-1755, makes the
     // facet). Rendered with vega-lite 6.5.0, vega 6.4.0 and echarts 6.1.0: one panel per value, headed by the value, each in
     // its own grid. src/echarts/facet.ts:353-359 and :424-428 (the faceted option keeps grid, axes, series, tooltip, color
     // and legend, and gives each series an axis index): a Calendar Heatmap loses its calendar and visualMap, and echarts
@@ -58,10 +58,10 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/echarts/templates/pyramid.ts:35 (colorField = color ?? group) and
+    // source: flint-chart 1.2.2 src/echarts/templates/pyramid.ts:35 (colorField = color ?? group) and
     // src/plotly/templates/bar.ts:506 (color || group): the first two group values are the two sides while color does not
     // resolve, with x and y resolved (pyramid.ts:30, bar.ts:501 return early without them); a count aggregate resolves, as
-    // _count (src/core/resolve-semantics.ts:644-656), but group itself needs a field without one (:701-704);
+    // _count (src/core/resolve-semantics.ts:644-656), but group itself needs a field without one (:700-703);
     // the Vega-Lite Pyramid does not read group
     [Test]
     public void Layout_GroupOfAPyramid_IsTheSplitWithoutAColorField()
@@ -86,7 +86,7 @@ public sealed partial class ChartValidatorTests
 
     // source: probes.json channelReads.layoutReads records these three (echarts Waterfall Chart group, vegalite Map row, vegalite
     // Density Plot y) as reads, but rendered with vega-lite 6.5.0, vega 6.4.0 and echarts 6.1.0 the bound field reaches the spec
-    // and not the chart's marks, so the warning stays (flint-chart 1.2.1): src/echarts/instantiate-spec.ts:448-452 (a legend
+    // and not the chart's marks, so the warning stays (flint-chart 1.2.2): src/echarts/instantiate-spec.ts:448-452 (a legend
     // title); src/vegalite/templates/map.ts:552-560 and :1099 (the encodings go on the layer pointLayer(spec) returns, whose
     // index depends on the basemap layers) and vega-lite src/encoding.ts initEncoding over UNIT_CHANNELS (a facet inside a
     // layer is dropped); src/core/structure.ts:416-429 (an axis title)
@@ -105,8 +105,8 @@ public sealed partial class ChartValidatorTests
     // the Histogram, as reads from flint-chart 1.2.1, but rendered with vega-lite 6.5.0 and vega 6.4.0 the bound field moves
     // only the domain and ticks of the measure axis: src/core/structure.ts:178-181 makes it one of the axis's fields (x2 and
     // y2 as the range end), src/core/measure-domain.ts:76 takes their values into the extent, and the ruler, which 1.2 plans
-    // without a theme too (src/core/plan.ts:3025; :2195 of 1.1.1 planned it for a themed chart only), is written as the
-    // scale domain and tick values (src/vegalite/instantiate-spec.ts:160-170). No mark encodes the field and every mark
+    // without a theme too (src/core/plan.ts:3218-3221; :2195 of 1.1.1 planned it for a themed chart only), is written as the
+    // scale domain and tick values (src/vegalite/instantiate-spec.ts:161-171). No mark encodes the field and every mark
     // keeps its items, so the warning stays
     [Test]
     public void Layout_DomainOnlyReads_StayUnsupported()
