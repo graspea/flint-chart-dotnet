@@ -27,11 +27,11 @@ public sealed partial class ChartValidatorTests
     private static string[] RouteWarnings(ChartAssemblyInput input, FlintBackend? backend) =>
         Issues(input, backend, "map_width_without_routes").Select(i => $"{i.Severity} {i.Path}").ToArray();
 
-    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:1106-1115 (without routes the Vega-Lite Map deletes the
+    // source: flint-chart 1.2.2 src/vegalite/templates/map.ts:1106-1115 (without routes the Vega-Lite Map deletes the
     // strokeWidth encoding and warns map-width-without-routes) with src/vegalite/templates/map-routes.ts:109-115 (no routes
     // unless order, longitude and latitude resolve a field), src/plotly/templates/map.ts:183-190 and :362-366 (the Plotly
     // Map draws nothing without longitude and latitude, and no route without an order field, so the width has no effect);
-    // a channel resolves with a non-empty field or a count aggregate (src/vegalite/assemble.ts:1400-1410,
+    // a channel resolves with a non-empty field or a count aggregate (src/vegalite/assemble.ts:1429-1439,
     // src/core/resolve-semantics.ts:644-656); probe case "map with a strokeWidth and no order" of
     // tests/fixtures/flint-chart@1.1.1 (vegalite warns map-width-without-routes, plotly assembles without a warning)
     [Test]

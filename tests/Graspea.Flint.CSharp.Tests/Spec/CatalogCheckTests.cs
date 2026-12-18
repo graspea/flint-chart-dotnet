@@ -86,7 +86,7 @@ public sealed class CatalogCheckTests
 
     // source: ValidationRun.UnsupportedChannel and Excel.ReadsUndeclared (flint-chart 1.0.1 src/excel/assemble.ts: the
     // series group, :270-275; the dash field, :293; size and order on the XY path, a Line Chart only over quantitative x
-    // and y, :294-295, :309-314, and from 1.2.1 over a temporal x (src/excel/assemble.ts:353-364); src/excel/templates/histogram.ts:19, :25, y without an x field), where no other backend's
+    // and y, :294-295, :309-314, and from 1.2.1 over a temporal x (src/excel/assemble.ts:359-370); src/excel/templates/histogram.ts:19, :25, y without an x field), where no other backend's
     // template declares the channel; the core and the validator without a backend agree
     [TestCase("Bar Chart", "{\"x\":\"a\",\"y\":\"b\",\"strokeDash\":\"c\"}", "")]
     [TestCase("Bar Chart", "{\"x\":\"a\",\"y\":\"b\",\"strokeDash\":\"\"}", "chart_spec.encodings.strokeDash")]
@@ -109,7 +109,7 @@ public sealed class CatalogCheckTests
         Assert.That(string.Join(" ", validator), Is.EqualTo(expected));
     }
 
-    // source: ValidationRun.UnsupportedChannel and LayoutReads.ReadsUndeclared (flint-chart 1.2.1: a column or row field
+    // source: ValidationRun.UnsupportedChannel and LayoutReads.ReadsUndeclared (flint-chart 1.2.2: a column or row field
     // facets the ECharts Pyramid Chart and Ranged Dot Plot, the Plotly Funnel Chart, Pyramid Chart, Ranged Dot Plot and Rose
     // Chart, src/echarts/assemble.ts:374-384, src/plotly/assemble.ts:360-374, and the Vega-Lite Ranged Dot Plot,
     // src/vegalite/templates/scatter.ts:323-328, not the ECharts Calendar Heatmap or Network Graph, src/echarts/facet.ts:353-359,
@@ -159,7 +159,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:63-65 (a value the def's accepts holds for is kept) with
+    // source: flint-chart 1.2.2 src/core/normalize-properties.ts:63-65 (a value the def's accepts holds for is kept) with
     // isBoundaryFile (src/chart-types/boundaries.ts:63-80) for boundaries and isCustomMapStyle
     // (src/vegalite/templates/map-style.ts:55, :74, :78-84) for mapStyle, which only the Vega-Lite Map and Choropleth declare;
     // the same cases as the validator's ChartValidatorTests.Warnings_InvalidOptionValue_KeepsWhatAnAcceptsPredicateTakes, and
@@ -246,7 +246,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
+    // source: flint-chart 1.2.2 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
     // finite numbers, |longitude| <= 180 and |latitude| <= 90); 1.1.1 has no accepts on it, so the predicate is applied to a
     // hand-built row; the same cases as the validator's ChartValidatorTests.Accepts_ProjectionCenter_KeepsAnyLongitudeLatitudePairInRange
     [TestCase("[15,0]", true)]
@@ -279,7 +279,7 @@ public sealed class CatalogCheckTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:97 (", or <acceptsLabel>" after the options in the
+    // source: flint-chart 1.2.2 src/core/normalize-properties.ts:97 (", or <acceptsLabel>" after the options in the
     // invalid-option-value warning) and the acceptsLabel of the Vega-Lite Map boundaries in Catalog.g.cs; the validator's
     // message, as ValidationRun.PropertyChecks writes it
     [Test]
@@ -421,7 +421,7 @@ public sealed class CatalogCheckTests
         Assert.That(issues.Select(i => $"{i.Id} {i.Code} {i.Severity} {i.Path}"), Is.EqualTo(expected is null ? Array.Empty<string>() : new[] { expected }));
     }
 
-    // source: ValidationRun.PropertyChecks (the unknown_chart_property message, passed through and not "no effect": flint-chart 1.2.1 reads some undeclared keys)
+    // source: ValidationRun.PropertyChecks (the unknown_chart_property message, passed through and not "no effect": flint-chart 1.2.2 reads some undeclared keys)
     [Test]
     public void Run_UnknownChartProperty_SaysPassedThrough()
     {
@@ -506,7 +506,7 @@ public sealed class CatalogCheckTests
         Assert.That(issues[0].End, Is.EqualTo(19));
 
         // source: flint-chart 1.0.0 d.ts (interaction_spec; chart_spec label, source and chrome are modelled) and flint-chart
-        // 1.2.1 src/core/types.ts:1491 (updates, modelled as ChartAssemblyInput.Updates)
+        // 1.2.2 src/core/types.ts:1504 (updates, modelled as ChartAssemblyInput.Updates)
         var modelled = Check("{\"interaction_spec\":{},\"updates\":[],\"chart_spec\":{\"chartType\":\"Line Chart\",\"label\":\"L\",\"source\":\"S\",\"chrome\":false,\"encodings\":{\"x\":\"a\",\"y\":\"b\"}}}");
         Assert.That(modelled.Where(i => i.Code == "unknown_key").Select(Describe), Is.Empty);
     }

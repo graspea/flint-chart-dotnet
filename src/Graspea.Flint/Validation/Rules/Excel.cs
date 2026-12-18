@@ -13,8 +13,8 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// static series, each template's <c>validate()</c>, the category/measure resolution of the shared path, and the two
 /// throws inside <c>instantiate()</c> (histogram values, radar metrics). Hand-written from src/excel/assemble.ts and
 /// src/excel/templates/*.ts of flint-chart 1.0.0 (the XY axes rule of 1.2.1: src/excel/templates/types.ts:24-28) and pinned to the recorded fixture outcomes. The templates read the rows
-/// after <c>convertTemporalData</c> (src/excel/assemble.ts:227, :242, :250-259 (call :251); src/core/resolve-semantics.ts:441-502 of
-/// flint-chart 1.2.1), which writes every value of a temporal key of the first row as a string (a <c>YearMonth</c> 202501 is
+/// after <c>convertTemporalData</c> (src/excel/assemble.ts:228, :243, :251-260 (call :252); src/core/resolve-semantics.ts:441-502 of
+/// flint-chart 1.2.2), which writes every value of a temporal key of the first row as a string (a <c>YearMonth</c> 202501 is
 /// "2025-01", a timestamp an ISO date-time, null "null"; since flint-chart 1.1.0 an ISO timestamp at midnight is its date
 /// under a calendar grain whatever its zone, and a zoneless one is written with seconds and <c>T</c>): a histogram's values,
 /// the radar metrics, the pyramid groups, the waterfall values and
@@ -27,12 +27,12 @@ internal sealed record ThrowReason(string Message, string? Channel, bool FromRow
 /// that reads row values is not.
 /// From flint-chart 1.1.0 the category pivot of the shared path combines the rows of one category and series by the
 /// measure encoding's <c>aggregate</c>, else the semantic type's default, else the mean (<c>resolvePivotAggregate</c>,
-/// src/excel/assemble.ts:496 in 1.2.1), where 1.0.1 ignored the <c>aggregate</c> and summed a measure without a default;
+/// src/excel/assemble.ts:502 in 1.2.2), where 1.0.1 ignored the <c>aggregate</c> and summed a measure without a default;
 /// that changes the values Excel writes, not when it throws, so no rule follows it.
 /// </summary>
 internal static class Excel
 {
-    /// <summary>requireQuantitativeAxes (src/excel/templates/types.ts:24-28 of flint-chart 1.2.1).</summary>
+    /// <summary>requireQuantitativeAxes (src/excel/templates/types.ts:24-28 of flint-chart 1.2.2).</summary>
     private const string XyAxes = "requires a quantitative or temporal x field and a quantitative y field for a native Excel XY chart";
 
     private static readonly HashSet<string> SharedPathTemplates = new(StringComparer.Ordinal)
@@ -42,17 +42,17 @@ internal static class Excel
 
     /// <summary>
     /// Whether the shared layout path reads an undeclared channel for the layout or the metadata, though it draws nothing from it
-    /// (src/excel/layout.ts:47-86, src/excel/assemble.ts:270-279 of flint-chart 1.2.1).
+    /// (src/excel/layout.ts:47-86, src/excel/assemble.ts:271-285 of flint-chart 1.2.2).
     /// </summary>
     internal static bool LayoutReadable(string chartType, string channel) =>
         SharedPathTemplates.Contains(chartType) && channel is "x" or "y" or "color" or "group" or "detail";
 
     /// <summary>
-    /// Whether Excel overwrites or never reads an option. Proven: maxStretchX/Y are overwritten from the canvas (src/excel/assemble.ts:279
-    /// of flint-chart 1.2.1); the layout declaration overrides continuousMarkCrossSection on Stacked Bar (src/excel/layout.ts:58-59),
+    /// Whether Excel overwrites or never reads an option. Proven: maxStretchX/Y are overwritten from the canvas (src/excel/assemble.ts:285
+    /// of flint-chart 1.2.2); the layout declaration overrides continuousMarkCrossSection on Stacked Bar (src/excel/layout.ts:58-59),
     /// Grouped Bar (:68), Line and Area (:80-82) and facetAspectRatioResistance on Line and Area (:82); the templates that bypass
-    /// the shared layout return before the options are read (src/excel/assemble.ts:250-260; src/excel/templates/*.ts read no
-    /// option); locale is read on every template (:229).
+    /// the shared layout return before the options are read (src/excel/assemble.ts:251-261; src/excel/templates/*.ts read no
+    /// option); locale is read on every template (:230).
     /// </summary>
     internal static bool OptionUnused(string chartType, string key) =>
         key != "locale" && (!SharedPathTemplates.Contains(chartType)
@@ -231,15 +231,15 @@ internal static class Excel
 
     /// <summary>
     /// Whether Excel reads <paramref name="channel"/> though its template does not declare it (src/excel/assemble.ts of
-    /// flint-chart 1.2.1, probes.json <c>channelReads</c>). On the shared path: <c>color</c> of a Grouped Bar Chart with
+    /// flint-chart 1.2.2, probes.json <c>channelReads</c>). On the shared path: <c>color</c> of a Grouped Bar Chart with
     /// no <c>group</c> bound and a <c>color</c> with a field, the group (<see cref="GroupedSeriesChannel"/>); off Pie and Donut, <c>group</c> with a field,
-    /// the series, or without a field beside a <c>color</c> with a field that is not quantitative, a categorical series it displaces (:316-320); <c>strokeDash</c> with a
-    /// field (:338), which splits the series (:448-493), and on a Scatter or Connected Scatter Plot without a series field
-    /// only shows the legend (:697-699); <c>size</c> and <c>order</c> with a field on the XY path (:339-340, :378-424): a
+    /// the series, or without a field beside a <c>color</c> with a field that is not quantitative, a categorical series it displaces (:322-326); <c>strokeDash</c> with a
+    /// field (:344), which splits the series (:454-499), and on a Scatter or Connected Scatter Plot without a series field
+    /// only shows the legend (:703-705); <c>size</c> and <c>order</c> with a field on the XY path (:345-346, :384-430): a
     /// Connected Scatter Plot reads <c>size</c>, a Scatter Plot <c>order</c>, and a Line Chart both when <c>x</c> and
-    /// <c>y</c> are quantitative or <c>x</c> holds times of day (:353-364), assumed while the rows that decide it are not known; on a Pie or Donut Chart
+    /// <c>y</c> are quantitative or <c>x</c> holds times of day (:359-370), assumed while the rows that decide it are not known; on a Pie or Donut Chart
     /// <c>x</c> while no <c>color</c> is bound (the slice) and <c>y</c> while neither <c>size</c> nor <c>theta</c> is (the
-    /// value, :322-326). A Histogram reads <c>y</c> as the value without an <c>x</c> field (templates/histogram.ts:19, :25).
+    /// value, :328-332). A Histogram reads <c>y</c> as the value without an <c>x</c> field (templates/histogram.ts:19, :25).
     /// Bound is any non-null value (the normalized encodings are truthy objects; a Grouped Bar Chart <c>color</c> also needs a field); a field is a non-empty one of a single
     /// encoding. <c>CatalogCheck</c> of Graspea.Flint.CSharp mirrors this for a template.
     /// </summary>
@@ -253,7 +253,7 @@ internal static class Excel
 
         bool Bound(string ch) => input.ChartSpec.Encodings.TryGetValue(ch, out var v) && v is not null;
         bool? Measure(string axis) => rowsKnown || types.SpecDecided(axis) ? IsQuantitative(types.Of(axis)) : null;
-        // flint-chart 1.2.1 src/excel/assemble.ts:353-364: a line over times of day is drawn on a numeric x axis.
+        // flint-chart 1.2.2 src/excel/assemble.ts:359-370: a line over times of day is drawn on a numeric x axis.
         bool? TimeOfDayX()
         {
             if (!rowsKnown && !types.SpecDecided("x"))

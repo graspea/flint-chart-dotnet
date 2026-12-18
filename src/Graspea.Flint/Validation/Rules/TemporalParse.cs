@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace Graspea.Flint.Validation.Rules;
 
 /// <summary>
-/// <c>parseTemporalByType</c> of flint-chart 1.2.1 (src/core/temporal-parse.ts:113-131): the spellings a <c>YearMonth</c>,
+/// <c>parseTemporalByType</c> of flint-chart 1.2.2 (src/core/temporal-parse.ts:113-131): the spellings a <c>YearMonth</c>,
 /// <c>Date</c> or <c>DateTime</c> semantic type reads into <c>YYYY-MM</c> or <c>YYYY-MM-DD</c>; <c>readIsoTimestamp</c>
 /// (:87-106, since flint-chart 1.1.0), the ISO timestamps <c>convertTemporalData</c> reads first; and the table that
 /// <c>convertTemporalData</c> writes (<see cref="Converted"/>). Regular expressions and arithmetic only, so it needs no
@@ -84,12 +84,12 @@ internal static partial class TemporalParse
     internal static bool IsDate(string text) => Js.Trim(text) is { Length: > 0 } t && Read(t, DateParsers) is not null;
 
     /// <summary>The upper bound of a likely timestamp in seconds (<c>MAX_TIMESTAMP_SEC</c>, src/core/resolve-semantics.ts:233 of
-    /// flint-chart 1.2.1).</summary>
+    /// flint-chart 1.2.2).</summary>
     private const double MaxTimestampSeconds = 4102444800;
 
     /// <summary>
     /// Whether <paramref name="semanticType"/> is a calendar grain: <c>SEMANTIC_LEVEL[st] &gt;= SEMANTIC_LEVEL.Date</c>
-    /// (src/core/resolve-semantics.ts:361-367, :467 of flint-chart 1.2.1). A name of <c>Object.prototype</c> compares false
+    /// (src/core/resolve-semantics.ts:361-367, :467 of flint-chart 1.2.2). A name of <c>Object.prototype</c> compares false
     /// there, so the list is explicit. <c>Month</c>, <c>Quarter</c> and <c>Day</c> are ordinal in the catalog: their key is
     /// temporal only when its values read as dates, so a caller tests the temporal key first.
     /// </summary>
@@ -97,7 +97,7 @@ internal static partial class TemporalParse
         semanticType is "Year" or "Decade" or "YearMonth" or "Month" or "YearQuarter" or "Quarter" or "Date" or "Day";
 
     /// <summary>
-    /// <c>readIsoTimestamp</c> (src/core/temporal-parse.ts:87-106 of flint-chart 1.2.1, since 1.1.0): for a string that is
+    /// <c>readIsoTimestamp</c> (src/core/temporal-parse.ts:87-106 of flint-chart 1.2.2, since 1.1.0): for a string that is
     /// an ISO timestamp once trimmed, its date when <paramref name="calendarGrain"/> holds and its time is midnight (no
     /// digit past zero in the fraction) whatever its zone; else null when it has a zone (it is kept as written); else the
     /// zoneless timestamp in ISO form, <c>T</c> for a space or a <c>t</c> and seconds added (<c>"2024-01-15 10:00"</c> is
@@ -123,14 +123,14 @@ internal static partial class TemporalParse
         return m.Groups[6].Success ? null : $"{day}T{hours}:{minutes}:{seconds}{fraction}";
     }
 
-    /// <summary><c>ISO_TIMESTAMP</c> (src/core/temporal-parse.ts:87 of flint-chart 1.2.1): its <c>i</c> flag reaches only
+    /// <summary><c>ISO_TIMESTAMP</c> (src/core/temporal-parse.ts:87 of flint-chart 1.2.2): its <c>i</c> flag reaches only
     /// <c>T</c> and <c>Z</c>, and its <c>$</c> is the end of the text.</summary>
     [GeneratedRegex(@"^([0-9]{4}-[0-9]{2}-[0-9]{2})[Tt ]([0-9]{2}):([0-9]{2})(?::([0-9]{2})(\.[0-9]+)?)?([Zz]|[+-][0-9]{2}(?::?[0-9]{2})?)?\z", RegexOptions.CultureInvariant)]
     private static partial Regex IsoTimestamp();
 
     /// <summary>
     /// A value of a temporal key as <c>convertTemporalData</c> writes it into the table (src/core/resolve-semantics.ts:463-498
-    /// of flint-chart 1.2.1): an ISO timestamp as <see cref="ReadIsoTimestamp"/> reads it, a midnight being its date under a
+    /// of flint-chart 1.2.2): an ISO timestamp as <see cref="ReadIsoTimestamp"/> reads it, a midnight being its date under a
     /// calendar grain (<see cref="IsCalendarGrain"/>; since flint-chart 1.1.0); else the canonical string of a spelling of
     /// <paramref name="semanticType"/> (<see cref="Parse"/>), or without a semantic type of a full date that does not open as an
     /// ISO date; else a number of a <c>Year</c> or <c>Decade</c> as its floor, a likely timestamp (<c>isLikelyTimestamp</c>,
@@ -176,7 +176,7 @@ internal static partial class TemporalParse
         }
     }
 
-    /// <summary><c>ISO_PREFIX</c> (src/core/resolve-semantics.ts:264 of flint-chart 1.2.1).</summary>
+    /// <summary><c>ISO_PREFIX</c> (src/core/resolve-semantics.ts:264 of flint-chart 1.2.2).</summary>
     [GeneratedRegex("^[0-9]{4}-[0-9]{2}", RegexOptions.CultureInvariant)]
     private static partial Regex IsoPrefix();
 
@@ -215,7 +215,7 @@ internal static partial class TemporalParse
 }
 
 /// <summary>
-/// <c>readsAsSnapshots</c> (src/core/decisions.ts:218-225 of flint-chart 1.2.1): whether dates on a banded axis read as a few
+/// <c>readsAsSnapshots</c> (src/core/decisions.ts:218-225 of flint-chart 1.2.2): whether dates on a banded axis read as a few
 /// snapshots: two to eight distinct dates, or nine to fifty that fill under half the periods between the first and the last
 /// at their cadence (<see cref="Cadence"/>, since flint-chart 1.1.0). A value's time (<c>snapshotTime</c>, :81-92) is decided
 /// for numbers (an integer from 1000 to 2999 is a year), four digits, ISO dates and ISO date-times with <c>Z</c> or an
@@ -230,7 +230,7 @@ internal static class Snapshots
     private const double DayMs = 86_400_000;
 
     /// <summary><c>MONTH_DAYS</c>, <c>MONTH_SLACK_DAYS</c> and <c>CADENCE_SLACK</c> (src/core/decisions.ts:124-127 of
-    /// flint-chart 1.2.1).</summary>
+    /// flint-chart 1.2.2).</summary>
     private const double MonthDays = 365.2425 / 12;
     private const double MonthSlackDays = 4;
     private const double CadenceSlack = 0.25;
@@ -287,7 +287,7 @@ internal static class Snapshots
     }
 
     /// <summary>
-    /// <c>dateCadence</c> (src/core/decisions.ts:145-166 of flint-chart 1.2.1, since 1.1.0), as <c>calendarCoverage</c>
+    /// <c>dateCadence</c> (src/core/decisions.ts:145-166 of flint-chart 1.2.2, since 1.1.0), as <c>calendarCoverage</c>
     /// (:200-207) reads it: the dates counted and the periods spanned at their step, or null where they keep none. Whole
     /// months when every gap is a whole number of months within four days whatever the day or time (quarter ends, the 15th);
     /// else the least gap when it divides every gap (whole days, weeks, hours); else the usual gap (the median) when every gap
@@ -340,7 +340,7 @@ internal static class Snapshots
     private static readonly double MinTime = DateTimeOffset.MinValue.ToUnixTimeMilliseconds();
     private static readonly double MaxTime = DateTimeOffset.MaxValue.ToUnixTimeMilliseconds();
 
-    /// <summary>The <c>gcd</c> of src/core/decisions.ts:94 of flint-chart 1.2.1, over doubles with JavaScript's <c>%</c> (the same
+    /// <summary>The <c>gcd</c> of src/core/decisions.ts:94 of flint-chart 1.2.2, over doubles with JavaScript's <c>%</c> (the same
     /// as .NET's).</summary>
     private static double Gcd(double a, double b)
     {

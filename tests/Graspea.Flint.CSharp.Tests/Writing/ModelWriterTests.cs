@@ -92,7 +92,7 @@ public sealed class ModelWriterTests
         Assert.That(untyped, Does.Contain("[\"source\"] = Json(\"\"\"{\"text\":null}\"\"\"),"));
     }
 
-    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (unitPlacement): a known literal is a constant, another string is kept
+    // source: flint-chart 1.2.2 src/core/field-semantics.ts:73 (unitPlacement): a known literal is a constant, another string is kept
     [Test]
     public void Convert_UnitPlacement()
     {
@@ -105,7 +105,7 @@ public sealed class ModelWriterTests
         Assert.That(code, Does.Contain("[\"c\"] = new SemanticAnnotation { Type = SemanticType.Amount, UnitPlacement = new UnitPlacement(\"zzz\") },"));
     }
 
-    // source: flint-chart 1.2.1 src/core/types.ts:1491 (updates), src/core/field-semantics.ts:103, :129 (divergingNeutral,
+    // source: flint-chart 1.2.2 src/core/types.ts:1504 (updates), src/core/field-semantics.ts:103, :129 (divergingNeutral,
     // percentScale) and design §12.4.2 (each member typed where the model writes it exactly, otherwise in Extensions)
     [Test]
     public void Convert_Upstream111CoreMembers()

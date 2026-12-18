@@ -3,11 +3,11 @@ using Graspea.Flint.Tests.Support;
 
 namespace Graspea.Flint.Tests.Model;
 
-// D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts. The member that holds a StrokeDash (OverlayStyleSpec.strokeDash)
+// D: = the flint-chart 1.2.2 d.ts, dist/types-Akc2-bGB.d.ts. The member that holds a StrokeDash (OverlayStyleSpec.strokeDash)
 // is generated from flint-chart 1.1.1 on.
 public sealed class StrokeDashConverterTests
 {
-    // source: D:263-264 (strokeDash?: readonly number[] | 'dash' | 'dashed' | 'dot' | 'dotted': dash and gap lengths in px,
+    // source: D:276-277 (strokeDash?: readonly number[] | 'dash' | 'dashed' | 'dot' | 'dotted': dash and gap lengths in px,
     // or a word)
     [Test]
     public void KeywordAndLengths_RoundTrip()
@@ -51,7 +51,7 @@ public sealed class StrokeDashConverterTests
         }
     }
 
-    // source: D:264 (the lengths are numbers) and design §5.1 (numbers strict, whatever the caller's options allow)
+    // source: D:277 (the lengths are numbers) and design §5.1 (numbers strict, whatever the caller's options allow)
     [TestCase("""["4",2]""")]
     [TestCase("[4,null]")]
     [TestCase("[true]")]
@@ -63,7 +63,7 @@ public sealed class StrokeDashConverterTests
         Assert.That((Action)(() => JsonSerializer.Deserialize<StrokeDash>(json, HostileOptions.Create())), Throws.InstanceOf<JsonException>().With.Message.EqualTo(message));
     }
 
-    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:264 (OverlayStyleSpec.strokeDash);
+    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:277 (OverlayStyleSpec.strokeDash);
     // the wording is the converter's own, pinned here
     [TestCase("4")]
     [TestCase("true")]

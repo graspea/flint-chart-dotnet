@@ -4,7 +4,7 @@ using Graspea.Flint.Tests.Support;
 
 namespace Graspea.Flint.Tests.Model;
 
-// D: = the flint-chart 1.2.1 d.ts, dist/types-Cn5G_-_B.d.ts; S: = its src/core/target-selector.ts. The members that hold an
+// D: = the flint-chart 1.2.2 d.ts, dist/types-Akc2-bGB.d.ts; S: = its src/core/target-selector.ts. The members that hold an
 // UpdateTarget (the target of ChartUpdateOp annotate-text and set-annotation, the targets of set-style,
 // EnclosureAnnotationSpec and FreeformCloneBody) are generated from flint-chart 1.1.1 on.
 public sealed class UpdateTargetConverterTests
@@ -12,7 +12,7 @@ public sealed class UpdateTargetConverterTests
     private const string Resolved =
         """{"visual":{"kind":"mark","role":"bar"},"elements":[{"value":{"region":"Asia"},"records":[{"region":"Asia","sales":120}]}]}""";
 
-    // source: D:43-50 and D:69-72 (SemanticTargetRef = {visual: {kind, role}, elements: SemanticElement[]}) and D:12-22
+    // source: D:43-50 and D:82-85 (SemanticTargetRef = {visual: {kind, role}, elements: SemanticElement[]}) and D:12-22
     // (SemanticElement = {value: Record<string, unknown>, records?: Record<string, unknown>[]})
     [Test]
     public void ResolvedTarget_RoundTrips()
@@ -33,7 +33,7 @@ public sealed class UpdateTargetConverterTests
         Assert.That(JsonSerializer.Serialize(read), Is.EqualTo(Resolved));
     }
 
-    // source: D:73-88 (SemanticTargetSelector = {select: {key: Record<string, unknown>, visual?: Partial<visual>}} | {select:
+    // source: D:86-101 (SemanticTargetSelector = {select: {key: Record<string, unknown>, visual?: Partial<visual>}} | {select:
     // {where, visual?}}); S:12-16 (a key's values read as one-value sets)
     [Test]
     public void KeySelector_RoundTrips()
@@ -53,7 +53,7 @@ public sealed class UpdateTargetConverterTests
         Assert.That(JsonSerializer.Serialize(narrowed), Is.EqualTo("""{"select":{"key":{"region":"Asia"},"visual":{"kind":"path"}}}"""));
     }
 
-    // source: D:73-88 (where: Record<string, FilterValue>), D:509-517 (FilterValue = {in: unknown[]} | {range: [unknown,
+    // source: D:86-101 (where: Record<string, FilterValue>), D:522-530 (FilterValue = {in: unknown[]} | {range: [unknown,
     // unknown]}) and S:12-16 (a select with where describes a set)
     [Test]
     public void WhereSelector_RoundTrips()
@@ -79,7 +79,7 @@ public sealed class UpdateTargetConverterTests
         Assert.That(JsonSerializer.Serialize(read), Is.EqualTo(json));
     }
 
-    // source: D:12-22 and D:73-88 (field values, records and the in and range items are unknown: any JSON value, kept as
+    // source: D:12-22 and D:86-101 (field values, records and the in and range items are unknown: any JSON value, kept as
     // written) and design §5.1 (numbers strict: a number written as text stays text)
     [TestCase("""{"select":{"key":{"a":null,"b":[1,"x",null],"c":{"d":true},"e":1.50,"f":"5","g":false}}}""")]
     [TestCase("""{"select":{"where":{"a":{"in":[null,1e3,"2024-01-15",[2],{"k":1}]},"b":{"range":[null,"10"]},"c":{"range":[1,2,3]},"d":null}}}""")]
@@ -89,9 +89,9 @@ public sealed class UpdateTargetConverterTests
         Assert.That(JsonSerializer.Serialize(JsonSerializer.Deserialize<UpdateTarget>(json)), Is.EqualTo(json));
     }
 
-    // source: S:12-21 and src/validate/updates.ts:174 (a target with select is a selector, any other a resolved target; a
+    // source: S:12-16 and S:45-48 and src/validate/updates.ts:275 (a target with select is a selector, any other a resolved target; a
     // select with where is a set, any other a key): every shape a reader can tell apart is kept, including the ones upstream
-    // reports as invalid_updates (src/validate/updates.ts:417-425)
+    // reports as invalid_updates (src/validate/updates.ts:519-527)
     [TestCase("{}")]
     [TestCase("""{"select":{}}""")]
     [TestCase("""{"select":{"key":{"region":"Asia"},"where":{"region":{"in":["Asia"]}}}}""")]
@@ -169,7 +169,7 @@ public sealed class UpdateTargetConverterTests
         Assert.That(JsonSerializer.Serialize(read, options), Is.EqualTo("""{"select":{"key":{"year":"2024"}},"Select":{"key":{"year":"2024"}}}"""));
     }
 
-    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:344-364 and D:218 (target and
+    // source: design §5.1 (a value of another shape is malformed input: JsonException); D:357-377 and D:231 (target and
     // targets[] hold the targets, select, visual and elements their members, where the FilterValues); the wording is the
     // converters' own, pinned here
     [TestCase(typeof(UpdateTarget), "\"Asia\"", "An update target (target, targets[i]) must be an object.")]
@@ -190,7 +190,7 @@ public sealed class UpdateTargetConverterTests
         Assert.That((Action)(() => JsonSerializer.Deserialize(json, type)), Throws.InstanceOf<JsonException>().With.Message.EqualTo(message));
     }
 
-    // source: D:12-88 and D:509-517 (kind and role are strings; key, value and each record are objects; elements, records, in
+    // source: D:12-101 and D:522-530 (kind and role are strings; key, value and each record are objects; elements, records, in
     // and range are arrays); System.Text.Json names the member in the exception's path, relative to the object it reads
     [TestCase("""{"visual":{"kind":1}}""", "$.kind")]
     [TestCase("""{"visual":{"role":["bar"]}}""", "$.role")]

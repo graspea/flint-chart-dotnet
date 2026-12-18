@@ -6,7 +6,7 @@ namespace Graspea.Flint.Validation.Rules;
 /// <summary>
 /// The <c>accepts</c> predicates of the pinned package (flint-chart 1.1.0+): a discrete chart property keeps a value outside
 /// its options when its template def's <c>accepts</c> holds for it (<c>normalizeChartProperties</c>,
-/// src/core/normalize-properties.ts:63-65 of flint-chart 1.2.1). The predicates are code, so they are ported by hand, per
+/// src/core/normalize-properties.ts:63-65 of flint-chart 1.2.2). The predicates are code, so they are ported by hand, per
 /// property key; <c>generator/overrides.json</c> <c>acceptsSource</c> fingerprints the files they are read from, so a sync
 /// stops when one changes (docs/generator.md, "Accepting properties"). The mirror over the core's JSON is in
 /// <c>src/Graspea.Flint.CSharp/Spec/CatalogCheck.cs</c>.
@@ -38,7 +38,7 @@ internal static class Accepts
         };
 
     /// <summary>
-    /// <c>isBoundaryFile</c> (src/chart-types/boundaries.ts:63-80 of flint-chart 1.2.1): an object that gives either a URL
+    /// <c>isBoundaryFile</c> (src/chart-types/boundaries.ts:63-80 of flint-chart 1.2.2): an object that gives either a URL
     /// (a non-blank string, or an object with a non-blank <c>coarse</c> or <c>medium</c> and nothing else stated for the
     /// other) or inline shapes (an object <c>values</c>), not both; <c>feature</c> and <c>disputed</c> strings, <c>ids</c>
     /// one of <c>BOUNDARY_IDS</c>, <c>key</c> a non-empty string and <c>attribution</c> a string or an object with a string
@@ -75,7 +75,7 @@ internal static class Accepts
     }
 
     /// <summary>
-    /// <c>isCustomMapStyle</c> (src/vegalite/templates/map-style.ts:78-84 of flint-chart 1.2.1): an object with at least one
+    /// <c>isCustomMapStyle</c> (src/vegalite/templates/map-style.ts:78-84 of flint-chart 1.2.2): an object with at least one
     /// member, each <c>base</c> naming one of <c>MAP_STYLES</c> or a colour of <c>CUSTOM_COLORS</c> set to a non-blank
     /// string.
     /// </summary>
@@ -85,7 +85,7 @@ internal static class Accepts
             : CustomColors.Contains(m.Key, StringComparer.Ordinal) && IsString(m.Value) && Js.Trim(m.Value!.GetValue<string>()).Length > 0);
 
     /// <summary>
-    /// The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.1): an array of exactly
+    /// The <c>projectionCenter</c> predicate (src/vegalite/templates/map.ts:244-248 of flint-chart 1.2.2): an array of exactly
     /// two JSON numbers that are finite (<c>1e400</c> reads as Infinity), the longitude within 180 and the latitude within 90.
     /// </summary>
     internal static bool IsLongitudeLatitude(JsonNode? value) =>

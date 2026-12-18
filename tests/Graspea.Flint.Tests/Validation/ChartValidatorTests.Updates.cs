@@ -7,8 +7,8 @@ public sealed partial class ChartValidatorTests
 {
     private static readonly FlintBackend[] UpdateReadingBackends = [FlintBackend.VegaLite, FlintBackend.ECharts, FlintBackend.ChartJs, FlintBackend.Plotly];
 
-    // source: flint-chart 1.2.1 src/core/spec-updates.ts:9-15 (noteSpecUpdates reads the id of every entry of a non-empty
-    // updates; assembleVegaLite returns through it at src/vegalite/assemble.ts:1052, assembleECharts at
+    // source: flint-chart 1.2.2 src/core/spec-updates.ts:9-15 (noteSpecUpdates reads the id of every entry of a non-empty
+    // updates; assembleVegaLite returns through it at src/vegalite/assemble.ts:1081, assembleECharts at
     // src/echarts/assemble.ts:622, assembleChartjs at src/chartjs/assemble.ts:514 and assemblePlotly at
     // src/plotly/assemble.ts:743, so a null entry throws there; src/excel and src/image-charts never read updates) and the
     // probe case "bar with a null update" (tests/fixtures/flint-chart@1.1.1/probe-expectations.jsonl)
@@ -31,7 +31,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(ChartValidator.Validate(input, FlintBackend.Excel).IsValid, Is.True);
     }
 
-    // source: flint-chart 1.2.1 src/core/spec-updates.ts:9-15 (reads only the count and each update's id: an update of any
+    // source: flint-chart 1.2.2 src/core/spec-updates.ts:9-15 (reads only the count and each update's id: an update of any
     // other shape, an op that is null and an empty list assemble on the four layout backends, [{}] and [{id, ops: []}] too)
     [Test]
     public void Validate_UpdatesWithoutANullEntry_AreNotReported()

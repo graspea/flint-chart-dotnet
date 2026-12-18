@@ -91,14 +91,14 @@ public sealed partial class ChartEncoding
     [JsonConverter(typeof(VerbatimKeyDictionaryConverter<string>))]
     public Dictionary<string, string>? Colors { get; set; }
 
-    /// <summary>The <c>axis</c> member: <c>false</c> hides this encoding's axis on Vega-Lite (flint-chart 1.2). Source: flint-chart 1.2.1
-    /// <c>src/core/types.ts:86</c> and <c>src/vegalite/assemble.ts:1305</c>.</summary>
+    /// <summary>The <c>axis</c> member: <c>false</c> hides this encoding's axis on Vega-Lite (flint-chart 1.2). Source: flint-chart 1.2.2
+    /// <c>src/core/types.ts:86</c> and <c>src/vegalite/assemble.ts:1334</c>.</summary>
     [JsonPropertyName("axis")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Axis { get; set; }
 
     /// <summary>The <c>labels</c> member: <c>false</c> hides only this encoding's axis labels on Vega-Lite (flint-chart 1.2).
-    /// Source: flint-chart 1.2.1 <c>src/core/types.ts:88</c> and <c>src/vegalite/assemble.ts:1306</c>.</summary>
+    /// Source: flint-chart 1.2.2 <c>src/core/types.ts:88</c> and <c>src/vegalite/assemble.ts:1335</c>.</summary>
     [JsonPropertyName("labels")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Labels { get; set; }

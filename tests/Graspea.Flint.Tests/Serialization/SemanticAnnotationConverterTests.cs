@@ -69,7 +69,7 @@ public sealed class SemanticAnnotationConverterTests
         Assert.That((Action)(() => Read(json)), Throws.InstanceOf<JsonException>());
     }
 
-    // source: flint-chart 1.2.1 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and :129
+    // source: flint-chart 1.2.2 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and :129
     // (percentScale?: 'fraction' | 'percent'), declared after divergingMidpoint and polarity; design §5.2 (fixed
     // declaration order)
     [Test]
@@ -83,7 +83,7 @@ public sealed class SemanticAnnotationConverterTests
         Assert.That(JsonSerializer.Serialize(annotation), Is.EqualTo(json));
     }
 
-    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement); the object form is kept
+    // source: flint-chart 1.2.2 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement); the object form is kept
     // when only the type and a placement are set
     [Test]
     public void UnitPlacement_RoundTrips()
@@ -107,7 +107,7 @@ public sealed class SemanticAnnotationConverterTests
             Is.EqualTo("""{"semanticType":"Profit","divergingNeutral":false}"""));
     }
 
-    // source: flint-chart 1.2.1 src/core/resolve-semantics.ts:738-740 (a number >= 0 is the neutral half-width, a test of
+    // source: flint-chart 1.2.2 src/core/resolve-semantics.ts:737-739 (a number >= 0 is the neutral half-width, a test of
     // `=== undefined` makes null a break like false) and the maintainer's decision (null reads as Break, which writes false;
     // a negative number is kept for the validator to report)
     [TestCase("false", null, true, "false")]

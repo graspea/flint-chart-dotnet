@@ -21,7 +21,7 @@ public sealed partial class SemanticAnnotation
     public string? Unit { get; set; }
 
     /// <summary>The <c>unitPlacement</c> member (flint-chart 1.2.0+): where the unit is drawn, <see cref="Flint.UnitPlacement.Title"/>,
-    /// <see cref="Flint.UnitPlacement.Ticks"/> or <see cref="Flint.UnitPlacement.None"/>; unset, the theme's <c>annotation.unitPlacement</c> (<see cref="Theming.ThemeAnnotation.UnitPlacement"/>) decides, else the title. Source: flint-chart 1.2.1
+    /// <see cref="Flint.UnitPlacement.Ticks"/> or <see cref="Flint.UnitPlacement.None"/>; unset, the theme's <c>annotation.unitPlacement</c> (<see cref="Theming.ThemeAnnotation.UnitPlacement"/>) decides, else the title. Source: flint-chart 1.2.2
     /// <c>src/core/field-semantics.ts:73</c>.</summary>
     [JsonPropertyName("unitPlacement")]
     public UnitPlacement? UnitPlacement { get; set; }

@@ -17,14 +17,14 @@ public sealed partial class ChartValidatorTests
             + (theme is null ? string.Empty : $",\"theme_spec\":{theme}")
             + "}");
 
-    // source: flint-chart 1.2.1 src/vegalite/assemble.ts:724-725 (vlReserveNoteRoom and vlReserveEnclosureRoom run on every
-    // Vega-Lite compile) and src/vegalite/note-room.ts: the regions filter reads region.text of every entry (:179) and keeps a
+    // source: flint-chart 1.2.2 src/vegalite/assemble.ts:728-729 (vlReserveNoteRoom and vlReserveEnclosureRoom run on every
+    // Vega-Lite compile) and src/vegalite/note-room.ts: the regions filter reads region.text of every entry (:180) and keeps a
     // captioned stretch of x at the top (text, x?.length, no y?.length, placement undefined or 'top'), whose x stretchOf
-    // maps (:128-153); the notes loop reads Object.entries(note.key) (:249) and measures note.text once a key field names a
-    // mark (:257, src/core/annotation/room.ts:25-35); the enclosures read (enclosure.targets ?? []).flatMap, test
-    // 'select' in every truthy target (:406-407) and compile its selector (src/core/target-selector.ts:12-16: 'where' in
-    // select, Object.entries of where or key; :59-67: 'in' in each where condition, condition.in.map or
-    // condition.range[0]); the declared types of AssembleOptions notes, regions and enclosures (src/core/types.ts:1657-1685);
+    // maps (:129-154); the notes loop reads Object.entries(note.key) (:250) and measures note.text once a key field names a
+    // mark (:258, src/core/annotation/room.ts:25-35); the enclosures read (enclosure.targets ?? []).flatMap, test
+    // 'select' in every truthy target (:407-408) and compile its selector (src/core/target-selector.ts:12-16: 'where' in
+    // select, Object.entries of where or key; :86-94: 'in' in each where condition, condition.in.map or
+    // condition.range[0]); the declared types of AssembleOptions notes, regions and enclosures (src/core/types.ts:1670-1698);
     // probe cases "bar with a null note", "bar with a note without a key", "bar with a note on a row without text", "bar
     // with a null region", "bar with a region whose x is a string", "scatter with a null enclosure" and "scatter with an
     // enclosure whose targets are a string" of tests/fixtures/flint-chart@1.1.1 (each throws on vegalite only). The rule
@@ -57,7 +57,7 @@ public sealed partial class ChartValidatorTests
     [TestCase("{\"regions\":[{\"text\":\"Launch\",\"x\":\"\"}]}", null)]
     [TestCase("{\"enclosures\":[null]}", "options.enclosures[0]")]
     [TestCase("{\"enclosures\":[{\"targets\":\"Seattle\"}]}", "options.enclosures[0].targets")]
-    // source: flint-chart 1.2.1 src/vegalite/note-room.ts:321-330, src/vegalite/assemble.ts:726; probe "bar with a null reference label" records "Cannot read properties of null (reading 'axis')" on vegalite only
+    // source: flint-chart 1.2.2 src/vegalite/note-room.ts:322-331, src/vegalite/assemble.ts:730; probe "bar with a null reference label" records "Cannot read properties of null (reading 'axis')" on vegalite only
     [TestCase("{\"referenceLabels\":[null]}", "options.referenceLabels[0]")]
     [TestCase("{\"referenceLabels\":[{\"axis\":\"y\",\"text\":\"Target\"}]}", null)]
     [TestCase("{\"referenceLabels\":[]}", null)]
@@ -144,8 +144,8 @@ public sealed partial class ChartValidatorTests
         [FlintBackend.Plotly] = "plotly", [FlintBackend.Excel] = "excel", [FlintBackend.ImageCharts] = "image-charts",
     };
 
-    // source: flint-chart 1.2.1 src/vegalite/assemble.ts:282 (the options are resolveCompileDefaults of the theme and
-    // input.options) and src/core/theme/ground.ts:210-231 (a theme's compileDefaults member applies only where the chart
+    // source: flint-chart 1.2.2 src/vegalite/assemble.ts:285 (the options are resolveCompileDefaults of the theme and
+    // input.options) and src/core/theme/ground.ts:213-234 (a theme's compileDefaults member applies only where the chart
     // leaves the option undefined; the chart's own stands, even an empty array); probe case "bar with a theme whose compile
     // defaults hold a null region" of tests/fixtures/flint-chart@1.1.1 (throws on vegalite)
     [Test]
@@ -163,7 +163,7 @@ public sealed partial class ChartValidatorTests
             Assert.That(Issues(Annotated(null, theme: "{\"extends\":\"economist\",\"compileDefaults\":{\"enclosures\":[null]}}"), FlintBackend.VegaLite, Code).Select(i => i.Path),
                 Is.EqualTo(new[] { "theme_spec.compileDefaults.enclosures[0]" }), "a theme that extends a preset");
             Assert.That(Issues(Annotated(null, theme: "\"economist\""), FlintBackend.VegaLite, Code), Is.Empty, "a preset states no annotation options");
-            // source: flint-chart 1.2.1 src/vegalite/note-room.ts:330; probe "bar with a theme whose compile defaults hold a null reference label"
+            // source: flint-chart 1.2.2 src/vegalite/note-room.ts:331; probe "bar with a theme whose compile defaults hold a null reference label"
             const string labels = "{\"compileDefaults\":{\"referenceLabels\":[null]}}";
             Assert.That(Issues(Annotated(null, theme: labels), FlintBackend.VegaLite, Code).Select(i => $"{i.Severity} {i.Path}"),
                 Is.EqualTo(new[] { "Error theme_spec.compileDefaults.referenceLabels[0]" }));
@@ -185,7 +185,7 @@ public sealed partial class ChartValidatorTests
 
     // source: docs/validation-codes.md invalid_annotation_option (the rule reads the option values by upstream's declared
     // type, not the chart or the rows: Vega-Lite reaches the code only for some charts, flint-chart 1.1.1
-    // src/vegalite/note-room.ts:182-204 and :391-399, so an entry Vega-Lite would throw on is an Error also on a chart
+    // src/vegalite/note-room.ts:183-205 and :392-400, so an entry Vega-Lite would throw on is an Error also on a chart
     // whose compiled spec never reads it) and the typed model (AssembleOptionsNotes.Key and Text, AssembleOptionsRegions.X,
     // AssembleOptionsEnclosures.Targets) writing each form from C#
     [Test]

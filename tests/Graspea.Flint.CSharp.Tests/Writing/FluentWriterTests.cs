@@ -222,7 +222,7 @@ public sealed class FluentWriterTests
     // InteractionPresetOptions["navigate"] = NavigateOptions; ChartEncoding title, reverse, mid,
     // domain, bins, colors; SemanticAnnotation colors, polarity) and design §12.4.1 (a member the builder has a method for
     // is written with it; a value holding a null is assigned in Configure, because the builder copies through JSON)
-    // source: flint-chart 1.2.1 src/core/types.ts:74 (bins?: number | 'auto')
+    // source: flint-chart 1.2.2 src/core/types.ts:74 (bins?: number | 'auto')
     [Test]
     public void Convert_EncodingBinsAuto_IsBinsValue()
     {
@@ -256,7 +256,7 @@ public sealed class FluentWriterTests
         Assert.That(nulls, Does.Contain(".Configure(d => d.ChartSpec.Source = new ChartSource { Text = \"t\", Extensions = new() { [\"href\"] = Json(\"null\") } })"));
     }
 
-    // source: flint-chart 1.2.1 src/core/types.ts:1491 (updates), src/core/field-semantics.ts:103, :129 (divergingNeutral,
+    // source: flint-chart 1.2.2 src/core/types.ts:1504 (updates), src/core/field-semantics.ts:103, :129 (divergingNeutral,
     // percentScale) and design §12.4.1 (the builder has no method for updates, so they are assigned in Configure, which keeps
     // them as given; an annotation the builder has a method for is written with it)
     [Test]

@@ -23,7 +23,7 @@ public sealed class ChannelReadsTests
     /// whether the read changes the chart depends on the row values, which a Warning about the spec does not weigh.</summary>
     private static readonly Dictionary<(string Backend, string ChartType, string Base, string Channel), string> IgnoredHereOnly = new()
     {
-        // source: src/excel/assemble.ts:320-337 (each series is sorted by the order field): every city of Semantic
+        // source: flint-chart 1.2.2 src/excel/assemble.ts:384-390 (each series is sorted by the order field): every city of Semantic
         // Context|#6 is its own color series with a single row, so the sort moves nothing
         [("excel", "Scatter Plot", "Semantic Context|#6", "order")] = "one row per series",
     };
@@ -76,7 +76,7 @@ public sealed class ChannelReadsTests
     }
 
     // source: probes.json channelReads (every template of the two native backends in ir/flint-ir.json assembles from a
-    // base; a bound column or row throws, image-charts/assemble.ts:192-194, excel/assemble.ts:213-215; every declared
+    // base; a bound column or row throws, image-charts/assemble.ts:196-198, excel/assemble.ts:240-242 of flint-chart 1.2.2; every declared
     // channel is read under some base) and IgnoredHereOnly (each entry is still needed)
     [Test]
     public void ProbeRecord_CoversTheNativeTemplates()

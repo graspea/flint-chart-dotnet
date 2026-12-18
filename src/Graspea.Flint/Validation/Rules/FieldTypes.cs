@@ -58,7 +58,7 @@ internal sealed partial class FieldTypes
     /// usable field (<see cref="FieldType.Absent"/>, or quantitative for a <c>count</c>), an <c>aggregate</c>
     /// (quantitative), or an explicit <c>type</c> other than <c>quantitative</c>. Upstream an explicit type replaces the
     /// decision of the semantic type and the values, and the ISO date hack turns only quantitative into temporal
-    /// (resolve-semantics.ts:566-583 of flint-chart 1.2.1); an aggregate makes the channel quantitative (:602-608, :701-708).
+    /// (resolve-semantics.ts:566-583 of flint-chart 1.2.2); an aggregate makes the channel quantitative (:602-608, :700-707).
     /// Left to the rows: a field without type or aggregate, and an explicit quantitative type.
     /// </summary>
     internal bool SpecDecided(string channel)
@@ -257,7 +257,7 @@ internal sealed partial class FieldTypes
     }
 
     /// <summary>The <c>temporalKeys</c> test of <c>convertTemporalData</c> (src/core/resolve-semantics.ts:453-458 of
-    /// flint-chart 1.2.1) for one key: its semantic type (<see cref="EffectiveSemanticType"/>) has the registry category
+    /// flint-chart 1.2.2) for one key: its semantic type (<see cref="EffectiveSemanticType"/>) has the registry category
     /// temporal or is <c>Decade</c>, or its values infer as temporal. Null when only <c>Date.parse</c> could decide.</summary>
     private bool? IsTemporalKey(string key)
     {
@@ -277,15 +277,15 @@ internal sealed partial class FieldTypes
     }
 
     /// <summary><c>toTypeString(semanticTypes[key]) || inferImplicitSemanticType(key, values)</c> (src/core/resolve-semantics.ts:449-452
-    /// of flint-chart 1.2.1).</summary>
+    /// of flint-chart 1.2.2).</summary>
     private string EffectiveSemanticType(string key) =>
         SuppliedSemanticType(key) is { Length: > 0 } supplied ? supplied : ImplicitYear(key, Values(key));
 
     private readonly Dictionary<string, (JsonNode? Value, bool Present)[]?> table = new(StringComparer.Ordinal);
 
     /// <summary>
-    /// <c>row[field]</c> of every row of the table that <c>assembleExcel</c> passes to its templates (src/excel/assemble.ts:227,
-    /// :242, :250-259 (call :251) of flint-chart 1.2.1): <c>convertTemporalData</c> (src/core/resolve-semantics.ts:441-502) writes each value of
+    /// <c>row[field]</c> of every row of the table that <c>assembleExcel</c> passes to its templates (src/excel/assemble.ts:228,
+    /// :243, :251-260 (call :252) of flint-chart 1.2.2): <c>convertTemporalData</c> (src/core/resolve-semantics.ts:441-502) writes each value of
     /// a temporal key of the first row as a string (<see cref="TemporalParse.Converted"/>: since flint-chart 1.1.0 an ISO
     /// timestamp at midnight is its date under a calendar grain whatever its zone, and a zoneless one is written with seconds
     /// and <c>T</c>), into every row, and leaves every other key as given. Null when only <c>Date.parse</c> could tell whether
@@ -326,7 +326,7 @@ internal sealed partial class FieldTypes
 
     /// <summary>
     /// The calendar grain <c>convertTemporalData</c> reads <paramref name="field"/> under (src/core/resolve-semantics.ts:467
-    /// of flint-chart 1.2.1, since 1.1.0), so that an ISO timestamp of it at midnight is its date whatever its zone: its
+    /// of flint-chart 1.2.2, since 1.1.0), so that an ISO timestamp of it at midnight is its date whatever its zone: its
     /// effective semantic type when that is a calendar grain (<see cref="TemporalParse.IsCalendarGrain"/>) and the field is
     /// a temporal key of the first row. Null otherwise, and where only <c>Date.parse</c> could tell whether the key is
     /// temporal.
@@ -372,7 +372,7 @@ internal sealed partial class FieldTypes
         };
     }
 
-    /// <summary><c>BANDED_CHART_TYPES</c> (src/core/decisions.ts:66-69 of flint-chart 1.2.1).</summary>
+    /// <summary><c>BANDED_CHART_TYPES</c> (src/core/decisions.ts:66-69 of flint-chart 1.2.2).</summary>
     private static readonly HashSet<string> BandedChartTypes = new(StringComparer.Ordinal)
     {
         "Bar Chart", "Stacked Bar Chart", "Grouped Bar Chart", "Lollipop Chart", "Bar Table", "Waterfall Chart", "Pyramid Chart",
@@ -499,7 +499,7 @@ internal sealed partial class FieldTypes
         return dates.All(d => d == true) ? "temporal" : null;
     }
 
-    /// <summary>The <c>isDate</c> of <c>inferVisCategory</c> (src/core/semantic-types.ts:280-284 of flint-chart 1.2.1, as of
+    /// <summary>The <c>isDate</c> of <c>inferVisCategory</c> (src/core/semantic-types.ts:280-284 of flint-chart 1.2.2, as of
     /// 1.0.0); a string is a date when <c>isUnambiguousDateString</c> holds: an <c>ISO_DATE</c> or US slash date that
     /// <c>Date.parse</c> reads, or a full date <c>parseTemporalByType</c> reads.</summary>
     private static bool? IsDate(JsonNode? value)

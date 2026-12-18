@@ -3,10 +3,10 @@ using Graspea.Flint.Validation.Rules;
 namespace Graspea.Flint.Tests.Validation;
 
 /// <summary><c>Js.DateParses</c>, the validator's decision of V8's <c>Date.parse</c> for the dotted dates and decade
-/// words that tests/fixtures/flint-chart@1.2.1/probes.json (<c>dateParse</c>) records.</summary>
+/// words that tests/fixtures/flint-chart@1.2.2/probes.json (<c>dateParse</c>) records.</summary>
 public sealed class JsDateParseTests
 {
-    // source: tests/fixtures/flint-chart@1.2.1/probes.json dateParse (V8 Date.parse; node 24.14.1 verified)
+    // source: tests/fixtures/flint-chart@1.2.2/probes.json dateParse (V8 Date.parse; node 24.14.1 verified)
     [TestCase("01.15.2020", true)]
     [TestCase("12.01.2020", true)]
     [TestCase("2.30.2020", true)]

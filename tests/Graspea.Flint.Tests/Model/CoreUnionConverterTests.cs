@@ -47,7 +47,7 @@ public sealed class CoreUnionConverterTests
         Assert.That(none!.Text, Is.Null);
     }
 
-    // source: flint-chart 1.2.1 src/core/types.ts (bins?: number | 'auto')
+    // source: flint-chart 1.2.2 src/core/types.ts (bins?: number | 'auto')
     [Test]
     public void ColorBins_CountAndAuto_RoundTrip()
     {
@@ -110,7 +110,7 @@ public sealed class CoreUnionConverterTests
 #pragma warning restore FLINT0002
     }
 
-    // source: flint-chart 1.2.1 src/core/types.ts:74 (bins?: number | 'auto'); docs/deprecations.md FLINT0002
+    // source: flint-chart 1.2.2 src/core/types.ts:74 (bins?: number | 'auto'); docs/deprecations.md FLINT0002
     [Test]
     public void ChartEncoding_BinsBridge_ReadsCountAndIsNeverWritten()
     {
@@ -157,7 +157,7 @@ public sealed class CoreUnionConverterTests
         JsonAssert.Equal(document, FlintJson.Serialize(FlintJson.Deserialize(document)!));
     }
 
-    // source: flint-chart 1.2.1 src/core/types.ts:86 (axis?: boolean), :88 (labels?: boolean)
+    // source: flint-chart 1.2.2 src/core/types.ts:86 (axis?: boolean), :88 (labels?: boolean)
     [Test]
     public void ChartEncoding_AxisAndLabels_RoundTrip()
     {
@@ -230,8 +230,8 @@ public sealed class CoreUnionConverterTests
         Assert.That(JsonSerializer.Deserialize<PercentScale?>("null"), Is.Null);
     }
 
-    // source: flint-chart 1.2.1 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and
-    // src/core/resolve-semantics.ts:738-740 (a number >= 0 is the half-width; null, like false, is a break, since only
+    // source: flint-chart 1.2.2 src/core/field-semantics.ts:103 (divergingNeutral?: number | false) and
+    // src/core/resolve-semantics.ts:737-739 (a number >= 0 is the half-width; null, like false, is a break, since only
     // `=== undefined` means unset); the maintainer's decision (DivergingNeutral: implicit from double, Break written as false,
     // null read as Break, a negative number kept)
     [Test]

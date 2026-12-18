@@ -362,7 +362,7 @@ public sealed partial class ChartValidatorTests
     // source: flint-chart 1.0.0 src/core/normalize-properties.ts sameOptionValue (an array equals an array option of the
     // same length whose entries are each ===; any other value is compared with ===), probe "option array value" of
     // tests/fixtures/flint-chart@1.0.0 (Map projectionCenter [10,50] is kept on vegalite and plotly) and the Map options
-    // of ir/flint-ir.json; flint-chart 1.2.1 src/vegalite/templates/map.ts:245-248 keeps any in-range [longitude, latitude]
+    // of ir/flint-ir.json; flint-chart 1.2.2 src/vegalite/templates/map.ts:245-248 keeps any in-range [longitude, latitude]
     // pair on Vega-Lite and src/plotly/templates/map.ts:60-80 takes the presets only
     [Test]
     public void Warnings_InvalidOptionValue_ComparesArraysEntryByEntry()
@@ -585,8 +585,8 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/core/plan.ts:2572 (the Vega-Lite layout plan reads chartProperties.equalAxes whatever the template declares),
-    // src/excel/assemble.ts:263-268 (Excel reads logScale_x/y, which no Excel template declares); generator/ir/flint-ir.json (equalAxes on vegalite Scatter Plot and Marginal Plot)
+    // source: flint-chart 1.2.2 src/core/plan.ts:2749 (the Vega-Lite layout plan reads chartProperties.equalAxes whatever the template declares),
+    // src/excel/assemble.ts:264-269 (Excel reads logScale_x/y, which no Excel template declares); generator/ir/flint-ir.json (equalAxes on vegalite Scatter Plot and Marginal Plot)
     [TestCase("Scatter Plot", "equalAxes", FlintBackend.ECharts, true)]
     [TestCase("Scatter Plot", "equalAxes", FlintBackend.VegaLite, false)]
     [TestCase("Connected Scatter Plot", "equalAxes", FlintBackend.VegaLite, true)]
@@ -667,7 +667,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(Issues(input, null, "option_overridden_by_backend"), Has.Exactly(2).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Info));
     }
 
-    // source: flint-chart 1.2.1 src/excel/assemble.ts:229, :250-260, :272-279; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134)
+    // source: flint-chart 1.2.2 src/excel/assemble.ts:230, :251-261, :273-285; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134)
     [TestCase("Stacked Bar Chart", "continuousMarkCrossSection", true)]
     [TestCase("Bar Chart", "continuousMarkCrossSection", false)]
     [TestCase("Line Chart", "facetAspectRatioResistance", true)]
@@ -725,7 +725,7 @@ public sealed partial class ChartValidatorTests
         Assert.That((issue.Path, issue.Field), Is.EqualTo(("data.values[1].v", "v")));
     }
 
-    // source: src/core/temporal-parse.ts:87-106 and src/core/resolve-semantics.ts:453-458, :467-471 of flint-chart 1.2.1
+    // source: src/core/temporal-parse.ts:87-106 and src/core/resolve-semantics.ts:453-458, :467-471 of flint-chart 1.2.2
     // (every backend converts the rows: a zoneless midnight in a temporal key of the first row whose semantic type is a
     // calendar grain is its date, a time of day stays zoneless and is read in the viewer's time); convertTemporalData of
     // flint-chart 1.1.1 on each case; the catalog's Month is ordinal, so a Month key is temporal only when its values read
@@ -842,7 +842,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(Issues(Grouped(13), FlintBackend.Excel, "excel_unsupported").Single().Channel, Is.EqualTo(new Channel("group")));
     }
 
-    // source: resolveTemporalEncoding (src/core/decisions.ts:320-349 of flint-chart 1.2.1, as of 1.0.0: a temporal x or y on
+    // source: resolveTemporalEncoding (src/core/decisions.ts:320-349 of flint-chart 1.2.2, as of 1.0.0: a temporal x or y on
     // a banded chart type such as Boxplot is ordinal when readsAsSnapshots, :345-347, and up to eight distinct dates are
     // snapshots, :221) and boxplot.ts:12-13 (a temporal x throws); design §6 (an undecidable type reports no Error)
     [Test]

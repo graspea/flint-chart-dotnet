@@ -5,8 +5,8 @@ namespace Graspea.Flint.Tests.Validation;
 /// <summary>The Infos on the values of a semantic annotation that flint-chart reads without a throw or a warning.</summary>
 public sealed partial class ChartValidatorTests
 {
-    // source: flint-chart 1.2.1 compares percentScale with 'fraction' and 'percent' at src/core/field-semantics.ts:467-468,
-    // and polarity with 'higher-is-better' and 'lower-is-better' at src/core/resolve-semantics.ts:745, :747 (any other
+    // source: flint-chart 1.2.2 compares percentScale with 'fraction' and 'percent' at src/core/field-semantics.ts:463-464,
+    // and polarity with 'higher-is-better' and 'lower-is-better' at src/core/resolve-semantics.ts:744, :746 (any other
     // string makes neither choice; neither member throws or warns), and docs/validation-codes.md invalid_literal (Info, the
     // literal sets of the IR)
     [Test]
@@ -28,7 +28,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(ChartValidator.Validate(input).IsValid, Is.True);
     }
 
-    // source: flint-chart 1.2.1 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement), :385 (UnitPlacement = 'title' | 'ticks' | 'none'); no assembler throws on another string
+    // source: flint-chart 1.2.2 src/core/field-semantics.ts:73 (SemanticAnnotation.unitPlacement), :381 (UnitPlacement = 'title' | 'ticks' | 'none'); no assembler throws on another string
     [Test]
     public void Infos_InvalidLiteral_UnitPlacement()
     {
@@ -45,7 +45,7 @@ public sealed partial class ChartValidatorTests
         Assert.That(ChartValidator.Validate(input).IsValid, Is.True);
     }
 
-    // source: flint-chart 1.2.1 src/core/resolve-semantics.ts:738-740 (a number below 0 fails `>= 0` and, not being
+    // source: flint-chart 1.2.2 src/core/resolve-semantics.ts:737-739 (a number below 0 fails `>= 0` and, not being
     // undefined, gives no neutral class, so the midpoint is a break as with false; 0 passes and leaves no class; nothing
     // throws or warns)
     [Test]

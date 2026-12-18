@@ -117,7 +117,7 @@ public sealed class ChartGroupValidateTests
         Assert.That(issue.Path, Is.EqualTo(Base + "encodings.y[1].sortBy"));
     }
 
-    // source: §14.7 table; src/core/aggregate.ts:104
+    // source: §14.7 table; src/core/aggregate.ts:105
     [Test]
     public void Aggregate_Reported()
     {
@@ -146,7 +146,7 @@ public sealed class ChartGroupValidateTests
         Assert.That(Fixed(template).Where(i => i.Code == "fixed_host_override"), Is.Empty);
     }
 
-    // source: §14.7 table; src/core/compute-layout.ts:495-546
+    // source: §14.7 table; withCanvasSize, src/core/compute-layout.ts:614-641
     [Test]
     public void Size_Reported()
     {

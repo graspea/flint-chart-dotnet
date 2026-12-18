@@ -4,7 +4,7 @@ import { warningLines } from './flint.js';
 
 const url = 'https://image-charts.com/chart?cht=lc';
 
-// source: flint-chart 1.2.1 src/image-charts/assemble.ts:44-45 (`_warnings?: ChartWarning[]` on the artifact) and :263
+// source: flint-chart 1.2.2 src/image-charts/assemble.ts:44-45 (`_warnings?: ChartWarning[]` on the artifact) and :263
 // (returned only when non-empty).
 test('reads the _warnings of an Image-Charts artifact', () => {
   const artifact = { type: 'image-charts', url, _warnings: [{ code: 'unknown-locale', message: 'No names for "xx".' }] };

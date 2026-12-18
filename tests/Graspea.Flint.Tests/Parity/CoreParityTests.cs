@@ -264,7 +264,7 @@ public sealed class CoreParityTests
         }
     }
 
-    // source: generator/ir/flint-ir.json types.ChartEncoding.props[bins] (number | 'auto', flint-chart 1.2.1 src/core/types.ts:74)
+    // source: generator/ir/flint-ir.json types.ChartEncoding.props[bins] (number | 'auto', flint-chart 1.2.2 src/core/types.ts:74)
     [Test]
     public void ChartEncodingBins_IrFormsAreNumberOrAuto_LibraryAcceptsAndWritesEach()
     {

@@ -22,7 +22,7 @@ public sealed partial class ChartValidatorTests
         },
     };
 
-    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:63-65 (a discrete value outside the options is kept when
+    // source: flint-chart 1.2.2 src/core/normalize-properties.ts:63-65 (a discrete value outside the options is kept when
     // the def's accepts holds for it), src/vegalite/templates/map.ts:490-503 and :980-994 (boundaries accepts isBoundaryFile,
     // mapStyle accepts isCustomMapStyle, on the Vega-Lite Map and Choropleth), src/chart-types/boundaries.ts:63-80
     // (isBoundaryFile: an object, a non-blank url (String.prototype.trim) or one per detail, or object values, not both;
@@ -112,7 +112,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:97 (the invalid-option-value warning appends ", or
+    // source: flint-chart 1.2.2 src/core/normalize-properties.ts:97 (the invalid-option-value warning appends ", or
     // <acceptsLabel>" when the def has a label) and the acceptsLabel of Map boundaries and mapStyle on vegalite in
     // ir/flint-ir.json; the Plotly Map declares neither key, so it reports unknown_chart_property and never
     // invalid_option_value (no Plotly template has an accepts predicate)
@@ -136,7 +136,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/core/normalize-properties.ts:65 (def.accepts?.(value): the predicate is the def's, so a
+    // source: flint-chart 1.2.2 src/core/normalize-properties.ts:65 (def.accepts?.(value): the predicate is the def's, so a
     // template whose def of the same key declares none drops the value) and docs/generator.md "Accepting properties" (the
     // validator applies a predicate only where the row carries AcceptsLabel, empty when the def has no label)
     [Test]
@@ -156,7 +156,7 @@ public sealed partial class ChartValidatorTests
         }
     }
 
-    // source: flint-chart 1.2.1 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
+    // source: flint-chart 1.2.2 src/vegalite/templates/map.ts:244-248 (projectionCenter accepts: an array of exactly two
     // finite numbers, |longitude| <= 180 and |latitude| <= 90; the label is "any [longitude, latitude] in degrees"); 1.1.1
     // has no accepts on projectionCenter, so the predicate is applied to a hand-built row and never to the pinned catalog,
     // where Keeps is false for a row without AcceptsLabel (src/Graspea.Flint/Validation/Rules/Accepts.cs)
