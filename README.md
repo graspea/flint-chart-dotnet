@@ -20,7 +20,7 @@ Flint.NET 1.2.2.x tracks flint-chart 1.2.2; the first three version parts always
 
 flint-chart 1.1.0 is skipped on purpose: no Flint.NET 1.1.0.x is released, and 1.1.1.x follows 1.0.1.x.
 
-flint-chart 1.2.0 is skipped on purpose: no Flint.NET 1.2.0.x is released, and 1.2.1.x follows 1.1.1.x.
+flint-chart 1.2.0 and 1.2.1 are skipped on purpose: no Flint.NET 1.2.0.x or 1.2.1.x is released, and 1.2.2.x follows 1.1.1.x.
 
 ## What it is / what it is not
 
