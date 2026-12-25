@@ -180,6 +180,47 @@ public sealed partial class ReadmeExamplesTests
         Assert.That(writer.ToString().ReplaceLineEndings("\n"), Is.EqualTo("Error chart_type_not_on_backend at chart_spec.chartType\nTrue\n"));
     }
 
+    private const string AgentJson =
+        """{"data":{"values":[{"region":"Atlantis","revenue":1}]},"semantic_types":{"revenue":"Amount"},"chart_spec":{"chartType":"Bar Chart","encodings":{"x":{"field":"region"},"y":{"field":"revenue"}}}}""";
+
+    private static string CheckAgentOutput(string agentJson, Sale[] sales)
+    {
+        #region readme:agent-output
+        ChartAssemblyInput chart = FlintJson.Deserialize(agentJson); // JsonException: not a Flint document
+        chart.Data = ChartData.FromRows(sales);                      // your rows, not the agent's
+
+        List<ValidationIssue> problems = ChartValidator.Validate(chart, FlintBackend.ECharts).Issues
+            .Where(issue => issue.Severity >= IssueSeverity.Warning)
+            .ToList();
+
+        string reply = problems.Count == 0
+            ? FlintJson.Serialize(chart)   // to the front end
+            : string.Join('\n', problems); // back to the agent, to try again
+        #endregion
+
+        return reply;
+    }
+
+    // source: README.md "AI output, before the browser draws it" (the agent's chart is kept, its rows are replaced)
+    [Test]
+    public void AgentOutput_WithoutProblems_GoesOutWithTheHostsRows() =>
+        JsonAssert.Equal(
+            """{"data":{"values":[{"month":"2024-01-01","region":"North","revenue":1200.50},{"month":"2024-02-01","region":"North","revenue":1340.00},{"month":"2024-01-01","region":"South","revenue":980.25},{"month":"2024-02-01","region":"South","revenue":1105.75}]},"semantic_types":{"revenue":"Amount"},"chart_spec":{"chartType":"Bar Chart","encodings":{"x":{"field":"region"},"y":{"field":"revenue"}}}}""",
+            CheckAgentOutput(AgentJson, Sales));
+
+    // source: docs/validation-codes.md (the severity of each code); flint-chart assembles the three Warnings without a word
+    [TestCase("\"field\":\"revenue\"", "\"field\":\"revenues\"", "Warning unknown_field")]
+    [TestCase("\"Amount\"", "\"Money\"", "Warning unknown_semantic_type")]
+    [TestCase("\"y\":", "\"size\":{\"field\":\"revenue\"},\"y\":", "Warning unsupported_channel")]
+    [TestCase("Bar Chart", "Word Cloud", "Error unknown_chart_type")]
+    public void AgentOutput_WithAMistake_GoesBackToTheAgent(string right, string wrong, string problem) =>
+        Assert.That(CheckAgentOutput(AgentJson.Replace(right, wrong), Sales), Does.StartWith(problem));
+
+    // source: the XML docs of FlintJson.Deserialize (JsonException for text that is not a document)
+    [Test]
+    public void AgentOutput_ThatIsNotADocument_ThrowsJsonException() =>
+        Assert.That(() => CheckAgentOutput("Here is your chart:", Sales), Throws.InstanceOf<System.Text.Json.JsonException>());
+
     // source: README.md "For AI agents" (canonical pattern: inline rows, typed model) and design §10.4 test 6 (the minimal
     // Semantic Context document)
     [Test]

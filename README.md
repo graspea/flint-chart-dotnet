@@ -431,6 +431,31 @@ Console.WriteLine(doughnut.Validate(FlintBackend.ChartJs).IsValid); // True
 
 `Error` means that the flint-chart assembler for that backend throws, `Warning` that it silently drops or replaces part of the document, and `Info` anything else worth a look. `IsValid` means "no `Error`"; `ThrowIfInvalid()` throws a `FlintValidationException` that carries every issue. Without a backend, the document is checked for every backend that has its template, Excel and Image-Charts included; pass the backend you render with to check only that one. Every code and the upstream fact behind it: [docs/validation-codes.md](https://github.com/graspea/flint-chart-dotnet/blob/main/docs/validation-codes.md).
 
+### AI output, before the browser draws it
+
+flint-chart draws many mistakes of an agent without a word: a field that the rows do not have, a semantic type that does not exist, a channel that the chart type lacks. Read the agent's JSON in C#, put your own rows in, and pass it on only when nothing is wrong:
+
+```csharp
+using Graspea.Flint;
+using Graspea.Flint.Serialization;
+using Graspea.Flint.Validation;
+
+ChartAssemblyInput chart = FlintJson.Deserialize(agentJson); // JsonException: not a Flint document
+chart.Data = ChartData.FromRows(sales);                      // your rows, not the agent's
+
+List<ValidationIssue> problems = ChartValidator.Validate(chart, FlintBackend.ECharts).Issues
+    .Where(issue => issue.Severity >= IssueSeverity.Warning)
+    .ToList();
+
+string reply = problems.Count == 0
+    ? FlintJson.Serialize(chart)   // to the front end
+    : string.Join('\n', problems); // back to the agent, to try again
+```
+
+- **Count the warnings.** `IsValid` is false only for an `Error`, and the three mistakes above are `Warning`s.
+- **Put your own rows in.** The numbers are then yours, and the agent's field names are checked against real keys. It is also safer: flint-chart's ECharts tooltips print row values as unescaped HTML. If the agent's rows have to stay, escape the tooltip first ("Post-processing" in [Charts in the browser](https://github.com/graspea/flint-chart-dotnet#charts-in-the-browser)).
+- **Know the limit.** The validator says whether flint-chart can draw the chart as written, not whether the chart answers the question or its title is true.
+
 ### With the upstream MCP server
 
 The authoritative check is upstream's `flint-chart-mcp` server. Its `validate_chart` tool checks the JSON this package writes (on vegalite, echarts and chartjs); `show` draws it in a live card with the same report where the host has a card UI, and `render_chart` renders it to PNG or SVG. From 1.2 the report also says when the theme prints each value on its mark, and when it drops an axis ruler for them (`value-labels-from-theme`). From 1.2.2 an `overflow` warning in it also says how many values there were and how many are drawn (`total`, `shown`) and, on vegalite where it can, the width or height in px that would draw them all (`needed`); on vegalite `color-folded` lists the values a theme folds into its colour key's "Others (N)" entry (`omitted`). This package has no MCP server of its own. Run the server at the version that matches the package, for example from a workspace-root `.mcp.json` (`mcpServers` format; VS Code's `.vscode/mcp.json` uses a top-level `servers` key instead):
