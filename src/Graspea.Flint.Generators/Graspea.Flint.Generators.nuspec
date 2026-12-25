@@ -22,7 +22,7 @@
     </dependencies>
   </metadata>
   <files>
-    <file src="$output$Graspea.Flint.Generators.dll" target="analyzers/dotnet/roslyn4.14/cs/" />
+    <file src="$output$Graspea.Flint.Generators.dll" target="analyzers/dotnet/roslyn5.0/cs/" />
     <file src="build/Graspea.Flint.Generators.targets" target="build/" />
     <file src="_._" target="lib/net10.0/" />
     <file src="README.md" target="" />

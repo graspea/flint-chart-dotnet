@@ -109,7 +109,7 @@ jobs:
       - run: scripts/check-nupkg.sh "artifacts/pack/Graspea.Flint.$VERSION.nupkg"
       # Tool: DotnetTool flint-cs, rollForward Major, the packed Graspea.Flint.dll of VERSION and no other assembly.
       - run: scripts/check-nupkg.sh --tool "artifacts/pack/Graspea.Flint.Tool.$VERSION.nupkg"
-      # Generators: the analyzer under roslyn4.14 only, build/ targets, nothing under lib/ but _._, Graspea.Flint [VERSION].
+      # Generators: the analyzer under roslyn5.0 only, build/ targets, nothing under lib/ but _._, Graspea.Flint [VERSION].
       - run: scripts/check-nupkg.sh --generators "artifacts/pack/Graspea.Flint.Generators.$VERSION.nupkg"
       # Sigstore build provenance for the files exactly as built; `gh attestation verify` checks them. nuget.org adds its
       # repository signature on upload, so the copy downloaded from nuget.org has another digest: the GitHub release

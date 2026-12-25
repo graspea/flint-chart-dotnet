@@ -29,8 +29,8 @@ cat > "$dir/nuget.config" <<XML
   </packageSources>
 </configuration>
 XML
-# The SDK 10 is deliberate, not the repository's SDK: it checks that the generator loads in the compiler of the floor.
-printf '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }\n' > "$dir/global.json"
+# Deliberately not the repository's SDK: the 10.0.1xx band has the oldest compiler the generator supports, Roslyn 5.0.
+printf '{ "sdk": { "version": "10.0.100", "rollForward": "latestPatch" } }\n' > "$dir/global.json"
 
 cat > "$dir/Uses/Uses.csproj" <<XML
 <Project Sdk="Microsoft.NET.Sdk">

@@ -67,7 +67,7 @@ jobs:
       # The flint-cs tool package (design §12.9 step 1), in a folder of its own so the library check keeps its glob.
       - run: dotnet pack src/Graspea.Flint.Tool -c Release -o artifacts/pack-tool
       - run: scripts/check-nupkg.sh --tool artifacts/pack-tool/*.nupkg
-      # The source generator package (design §12.9 step 1): the analyzer under roslyn4.14, build/ targets, Graspea.Flint [X].
+      # The source generator package (design §12.9 step 1): the analyzer under roslyn5.0, build/ targets, Graspea.Flint [X].
       - run: dotnet pack src/Graspea.Flint.Generators -c Release -o artifacts/pack-generators
       - run: scripts/check-nupkg.sh --generators artifacts/pack-generators/*.nupkg
 
@@ -83,8 +83,8 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-          # scripts/check-generator-flow.sh restores the packages with an SDK 10, as a consumer on the floor does.
-          dotnet-version: 10.0.x
+          # For scripts/check-generator-flow.sh: the SDK band with the generator's compiler floor, Roslyn 5.0.
+          dotnet-version: 10.0.1xx
       # Writes samples/out/*.json; exits non-zero when a sample has an Error or a Warning.
       - run: dotnet run --project samples/Graspea.Flint.Samples -c Release
       # Trimming and AOT warnings are errors; the native binary must run and print JSON, for an app on each target.

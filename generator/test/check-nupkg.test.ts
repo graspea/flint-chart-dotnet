@@ -75,7 +75,7 @@ function tool(overrides: Record<string, string | undefined> = {}): Record<string
   );
 }
 
-const analyzer = 'analyzers/dotnet/roslyn4.14/cs/Graspea.Flint.Generators.dll';
+const analyzer = 'analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll';
 
 function generators(overrides: Record<string, string | undefined> = {}, dependencies?: string): Record<string, string> {
   return withOverrides(
@@ -171,7 +171,7 @@ describe('check-nupkg: tool', () => {
 });
 
 describe('check-nupkg: generators', () => {
-  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn4.14 only, build/ targets, lib/net10.0/_._, exactly
+  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn5.0 only, build/ targets, lib/net10.0/_._, exactly
   // one dependency Graspea.Flint [<version>], not a development dependency)
   it('accepts the generator package', () => {
     const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators()));
