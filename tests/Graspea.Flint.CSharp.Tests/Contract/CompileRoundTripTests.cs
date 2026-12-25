@@ -10,7 +10,7 @@ namespace Graspea.Flint.CSharp.Tests.Contract;
 
 /// <summary>
 /// The fidelity rule of design §12.3, proven by the compile round-trip of §12.10: for every document of the corpus, each
-/// style and each data mode, the emitted C# compiles without warnings (C# 12, net8.0 reference pack), runs, and builds a
+/// style and each data mode, the emitted C# compiles without warnings (C# 12, net10.0 reference pack), runs, and builds a
 /// document that is <c>DeepEquals</c> to the canonicalised input, with the key order of every <c>data.values</c> row kept.
 /// In parameter mode the rows are deserialised from <c>data.values</c> into the generated <c>Row</c>, so the expected rows
 /// carry every member of <c>Row</c> in its order, a member missing from an input row written as null.
@@ -42,17 +42,17 @@ public sealed class CompileRoundTripTests
             Version = "0.0.0",
         }))).ToList();
 
-        var compilation = Net8Compiler.Compile($"RoundTrip{style}{mode}", converted.Select(c => (c.Name, c.Result.Code)));
+        var compilation = FloorCompiler.Compile($"RoundTrip{style}{mode}", converted.Select(c => (c.Name, c.Result.Code)));
         var failures = new List<string>();
         var broken = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var group in Net8Compiler.Problems(compilation).GroupBy(d => d.Location.SourceTree?.FilePath ?? string.Empty))
+        foreach (var group in FloorCompiler.Problems(compilation).GroupBy(d => d.Location.SourceTree?.FilePath ?? string.Empty))
         {
             broken.Add(group.Key);
             var c = converted.FirstOrDefault(x => x.Name == group.Key);
             failures.Add($"{c.Case?.Id ?? group.Key}: does not compile: {string.Join("; ", group.Take(3))}");
         }
 
-        var (assembly, context) = Net8Compiler.Load(compilation.RemoveSyntaxTrees(compilation.SyntaxTrees.Where(t => broken.Contains(t.FilePath))));
+        var (assembly, context) = FloorCompiler.Load(compilation.RemoveSyntaxTrees(compilation.SyntaxTrees.Where(t => broken.Contains(t.FilePath))));
         var skipped = 0;
         try
         {
@@ -90,9 +90,9 @@ public sealed class CompileRoundTripTests
     {
         var sources = SpecCorpus.Accepted.Select((c, i) => ($"Case{i:D4}", SpecConverter.Convert(c.Json, new ConversionOptions($"Case{i:D4}") { Namespace = "Clash" }).Code))
             .Append(("Clash", "namespace Clash;\npublic sealed class Chart { }\npublic sealed class Row { }\npublic sealed class SemanticType { }\npublic sealed class Json { }\npublic sealed class ChartData { }\n"));
-        var compilation = Net8Compiler.Compile("NameClash", sources);
+        var compilation = FloorCompiler.Compile("NameClash", sources);
 
-        var errors = Net8Compiler.Problems(compilation).Where(d => d.Severity == Microsoft.CodeAnalysis.DiagnosticSeverity.Error).ToList();
+        var errors = FloorCompiler.Problems(compilation).Where(d => d.Severity == Microsoft.CodeAnalysis.DiagnosticSeverity.Error).ToList();
         var outside = errors.Where(e => !ClashNames.Contains(ClashName(e))).ToList();
 
         Assert.That(errors, Is.Not.Empty, "the clash namespace no longer clashes; update the README list");
@@ -122,7 +122,7 @@ public sealed class CompileRoundTripTests
                        from mode in new[] { DataMode.Inline, DataMode.External, DataMode.Parameter }
                        from c in SpecCorpus.Accepted.Select((c, i) => (c.Json, Name: $"Case{style}{mode}{i:D4}"))
                        select (c.Name, SpecConverter.Convert(c.Json, new ConversionOptions(c.Name) { Style = style, Data = mode }).Code)).ToList();
-        var compilation = Net8Compiler.Compile("Reserved", sources);
+        var compilation = FloorCompiler.Compile("Reserved", sources);
         var unreserved = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>(StringComparer.Ordinal);
         Parallel.ForEach(compilation.SyntaxTrees, tree =>
         {

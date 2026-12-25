@@ -24,7 +24,7 @@ internal enum RowNamingPolicy
 /// <summary>
 /// System.Text.Json's naming policies, which the compiler host may not have: the camelCase rule of
 /// <c>JsonCamelCaseNamingPolicy</c> and the separator rule of <c>JsonSeparatorNamingPolicy</c>. Test vectors compare
-/// them with <c>JsonNamingPolicy</c> on net8.0 and net10.0.
+/// them with <c>JsonNamingPolicy</c> on net10.0 and net11.0.
 /// </summary>
 internal static class RowNaming
 {

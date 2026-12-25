@@ -12,8 +12,9 @@ public static class Program
 {
     private const string Reflection = "Mode A writes rows by reflection.";
 
-    [RequiresUnreferencedCode(Reflection)]
-    [RequiresDynamicCode(Reflection)]
+    // The entry point cannot carry the attributes (IL2123, IL3057), so it suppresses the warnings of the one annotated call.
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = Reflection)]
+    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = Reflection)]
     public static async Task<int> Main()
     {
         var failed = false;

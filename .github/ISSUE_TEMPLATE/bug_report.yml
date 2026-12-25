@@ -22,7 +22,7 @@ body:
     id: runtime
     attributes:
       label: .NET runtime and OS
-      placeholder: .NET 8.0.10 on Linux x64
+      placeholder: .NET 10.0.16 on Linux x64
   - type: textarea
     id: code
     attributes:

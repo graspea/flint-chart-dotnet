@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework />
-    <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>net11.0;net10.0</TargetFrameworks>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -29,8 +29,8 @@
 
   <ItemGroup>
     <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
-      <_Parameter1>FlintNet8Build</_Parameter1>
-      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../src/Graspea.Flint/bin/$(Configuration)/net8.0/Graspea.Flint.dll'))</_Parameter2>
+      <_Parameter1>FlintFloorBuild</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../src/Graspea.Flint/bin/$(Configuration)/net10.0/Graspea.Flint.dll'))</_Parameter2>
     </AssemblyAttribute>
   </ItemGroup>
 
@@ -40,8 +40,8 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/Graspea.Flint/Graspea.Flint.csproj" />
-    <!-- The consumer-floor compile references the library's net8.0 build (Net8Compiler), also when the tests run on net10.0. -->
-    <ProjectReference Include="../../src/Graspea.Flint/Graspea.Flint.csproj" Condition="'$(TargetFramework)' == 'net10.0'" SetTargetFramework="TargetFramework=net8.0" ReferenceOutputAssembly="false" />
+    <!-- The consumer-floor compile references the library's net10.0 build (FloorCompiler), also when the tests run on net11.0. -->
+    <ProjectReference Include="../../src/Graspea.Flint/Graspea.Flint.csproj" Condition="'$(TargetFramework)' == 'net11.0'" SetTargetFramework="TargetFramework=net10.0" ReferenceOutputAssembly="false" />
     <!-- The source generator, run in process through GeneratorDriver. -->
     <ProjectReference Include="../../src/Graspea.Flint.Generators/Graspea.Flint.Generators.csproj" />
     <!-- Built for the process-level tests, which run flint-cs.dll. -->

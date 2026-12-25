@@ -2,13 +2,14 @@
 
   <PropertyGroup>
     <TargetFramework />
-    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <PackageId>Graspea.Flint</PackageId>
     <Title>Flint.NET</Title>
     <Description>Unofficial, type-safe .NET SDK for Flint (flint-chart), Microsoft's visualization language for AI agents. Build Flint ChartAssemblyInput chart specs in C# with a typed model or a fluent builder and serialize them to JSON with System.Text.Json, and write the envelope that delivers fixed charts to a browser; there are no other dependencies. flint-chart compiles that JSON to Vega-Lite, ECharts, Chart.js, Plotly or Excel charts, or to an Image-Charts image URL. This package emits JSON only; it does not render charts. Not affiliated with or endorsed by Microsoft.</Description>
     <RootNamespace>Graspea.Flint</RootNamespace>
     <IsAotCompatible>true</IsAotCompatible>
-    <!-- C# 13 to apply OverloadResolutionPriority (design §13.5); no feature that needs runtime support net8 lacks. -->
+    <!-- One language version for both targets, whose defaults differ (C# 14 and C# 15); 13 is the lowest that applies
+         OverloadResolutionPriority (design §13.5). -->
     <LangVersion>13</LangVersion>
     <!-- Not publishable: a release packs with -p:Version from the tag (design part 3 §9.6, §8.1). -->
     <Version>0.0.0-local</Version>

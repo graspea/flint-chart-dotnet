@@ -57,7 +57,7 @@ public sealed class ChartManifestTests
         Assert.That(charts.GetProperty("stock").GetProperty("input").GetRawText(), Is.EqualTo(SaleTemplate().ToJson()));
     }
 
-    // source: §14.4.1 (lowercase hex SHA-256 of Utf8Bytes); §14.4.2 AOT row (ToHexString is uppercase on net8.0)
+    // source: §14.4.1 (lowercase hex SHA-256 of Utf8Bytes)
     [Test]
     public void Hash_IsLowercaseSha256()
     {

@@ -23,14 +23,14 @@ public sealed class GeneratedSignatureTests
             .Select(f => (AdditionalText)new MemoryText(GeneratorHarness.ProjectDirectory + "Charts/" + Path.GetFileName(f), File.ReadAllText(f)));
         var compilation = GeneratorHarness.Compilation([File.ReadAllText(Path.Combine(folder, "Charts.cs"))]);
         var driver = CSharpGeneratorDriver.Create(
-            [new Graspea.Flint.Generators.FlintChartGenerator().AsSourceGenerator(), Net8Compiler.JsonSourceGenerator()],
+            [new Graspea.Flint.Generators.FlintChartGenerator().AsSourceGenerator(), FloorCompiler.JsonSourceGenerator()],
             specs,
             new CSharpParseOptions(LanguageVersion.CSharp12),
             new GlobalOptionsProvider(new Dictionary<string, string> { ["build_property.ProjectDir"] = GeneratorHarness.ProjectDirectory }));
         var run = GeneratorHarness.Rerun(driver, compilation);
         Assert.That(run.Problems(), Is.Empty);
 
-        var (assembly, context) = Net8Compiler.Load((CSharpCompilation)run.Output);
+        var (assembly, context) = FloorCompiler.Load((CSharpCompilation)run.Output);
         try
         {
             var lines = new[] { "RevenueChart", "UnitsChart" }

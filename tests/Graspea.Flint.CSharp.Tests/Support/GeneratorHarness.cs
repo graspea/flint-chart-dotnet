@@ -50,7 +50,7 @@ public sealed record GeneratorRun(GeneratorDriver Driver, GeneratorDriverRunResu
 
 /// <summary>
 /// Runs the source generator through <c>CSharpGeneratorDriver</c> (design §12.10): in-memory AdditionalTexts, C# 12 parse
-/// options, the net8.0 reference pack and Graspea.Flint, the project directory as a build property, and step tracking for
+/// options, the net10.0 reference pack and Graspea.Flint, the project directory as a build property, and step tracking for
 /// the caching tests.
 /// </summary>
 public static class GeneratorHarness
@@ -58,7 +58,7 @@ public static class GeneratorHarness
     public const string ProjectDirectory = "/repo/app/";
 
     /// <summary>The compilation options of a consumer that opted in to the preview marker.</summary>
-    public static CSharpCompilationOptions OptedIn { get; } = Net8Compiler.Options.WithSpecificDiagnosticOptions([new("FLINTEXP001", ReportDiagnostic.Suppress)]);
+    public static CSharpCompilationOptions OptedIn { get; } = FloorCompiler.Options.WithSpecificDiagnosticOptions([new("FLINTEXP001", ReportDiagnostic.Suppress)]);
 
     public static CSharpCompilation Compilation(IEnumerable<string> sources, LanguageVersion language = LanguageVersion.CSharp12, CSharpCompilationOptions? options = null, IEnumerable<MetadataReference>? references = null)
     {
@@ -66,7 +66,7 @@ public static class GeneratorHarness
         return CSharpCompilation.Create(
             "App",
             sources.Select((s, i) => CSharpSyntaxTree.ParseText(s, parse, $"/repo/app/Source{i}.cs")),
-            references ?? Net8Compiler.References,
+            references ?? FloorCompiler.References,
             options ?? OptedIn);
     }
 

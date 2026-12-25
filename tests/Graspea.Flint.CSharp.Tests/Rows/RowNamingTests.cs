@@ -25,7 +25,7 @@ public sealed class RowNamingTests
         from name in Names
         select new TestCaseData(policy.Item1.ToString(), policy.Item2, name).SetName($"Convert_EqualsSystemTextJson({policy.Item1}, \"{name}\")");
 
-    // source: System.Text.Json's JsonNamingPolicy of the running .NET (net8.0 and net10.0 test legs), the policies a row
+    // source: System.Text.Json's JsonNamingPolicy of the running .NET (net10.0 and net11.0 test legs), the policies a row
     // type's keys are written with (RowOptions.Default is camelCase; a JsonSerializerContext may name another)
     [TestCaseSource(nameof(Policies))]
     public void Convert_EqualsSystemTextJson(string policy, JsonNamingPolicy expected, string name)

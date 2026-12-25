@@ -29,7 +29,7 @@ public sealed record NullDroppingRow([property: JsonIgnore(Condition = JsonIgnor
 
 public sealed record NoteRow(string City, string? Note);
 
-/// <summary>A host source-generated context; on net8 it leaves JsonPropertyInfo.AttributeProvider null (design §5.3).</summary>
+/// <summary>A host source-generated context; one compiled for net8.0 leaves JsonPropertyInfo.AttributeProvider null (design §5.3).</summary>
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(DerivedRow))]
 [JsonSerializable(typeof(GdpRow))]
@@ -80,8 +80,8 @@ public sealed class RowNamingTests
         Assert.That(FieldName<GdpRow>(r => r.Country, new RowOptions { PropertyNamingPolicy = null }), Is.EqualTo("Country"));
     }
 
-    // source: design §10.4 test 12 and §5.3 rule 1 (a source-generated JsonTypeInfo; on net8 AttributeProvider is null
-    // and the MemberInfo fallback reads [JsonPropertyName], including on an inherited member)
+    // source: design §10.4 test 12 and §5.3 rule 1 (a source-generated JsonTypeInfo; where AttributeProvider is null
+    // the MemberInfo fallback reads [JsonPropertyName], including on an inherited member)
     [Test]
     public void FromRows_SourceGeneratedTypeInfo_ResolvesLambdaName()
     {
@@ -92,6 +92,35 @@ public sealed class RowNamingTests
         Assert.That(FieldName(RowContext.Default.GdpRow, r => r.Country), Is.EqualTo("country"));
         Assert.That(ChartData.FromRows([Derived()], RowContext.Default.DerivedRow).FirstRowKeys,
             Does.Contain(FieldName(RowContext.Default.DerivedRow, r => r.Gdp)));
+    }
+
+    // source: design §5.3 rule 1 (a context compiled into a net8.0 library leaves JsonPropertyInfo.AttributeProvider null and
+    // still reaches a net10.0 app; the modifier makes every property of the current runtime's type info look like that, and
+    // the MemberInfo fallback resolves the same names, including [JsonPropertyName] and the inherited member)
+    [Test]
+    public void FromRows_SourceGeneratedTypeInfoWithoutAttributeProvider_ResolvesLambdaName()
+    {
+        var options = new JsonSerializerOptions(RowContext.Default.Options)
+        {
+            TypeInfoResolver = RowContext.Default.WithAddedModifier(info =>
+            {
+                foreach (var property in info.Properties)
+                {
+                    property.AttributeProvider = null;
+                }
+            }),
+        };
+        var derived = (JsonTypeInfo<DerivedRow>)options.GetTypeInfo(typeof(DerivedRow));
+        var gdp = (JsonTypeInfo<GdpRow>)options.GetTypeInfo(typeof(GdpRow));
+        Assert.That(derived.Properties, Is.Not.Empty);
+        Assert.That(derived.Properties.Select(p => p.AttributeProvider), Is.All.Null);
+        Assert.That(gdp.Properties.Select(p => p.AttributeProvider), Is.All.Null);
+
+        Assert.That(FieldName(derived, r => r.Gdp), Is.EqualTo("GDP per capita"));
+        Assert.That(FieldName(derived, r => r.Value), Is.EqualTo("value"));
+        Assert.That(FieldName(derived, r => r.Region), Is.EqualTo("region"));
+        Assert.That(FieldName(gdp, r => r.Gdp), Is.EqualTo("GDP per capita"));
+        Assert.That(FieldName(gdp, r => r.Country), Is.EqualTo("country"));
     }
 
     // source: design §5.3 rule 1 (anything but a member access on the row throws ArgumentException; a member that is

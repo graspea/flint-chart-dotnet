@@ -108,7 +108,7 @@ public sealed class UpdateTargetValueTests
     ];
 
     // source: design §12.3 (fidelity rule) and §12.10 (compile round-trip): the C# written for each target compiles without
-    // warnings (C# 12, net8.0 reference pack) and the library serialises the value it builds as the input JSON
+    // warnings (C# 12, net10.0 reference pack) and the library serialises the value it builds as the input JSON
     [Test]
     public void Written_CompilesAndSerialisesAsTheInput()
     {
@@ -119,9 +119,9 @@ public sealed class UpdateTargetValueTests
             "public static class Targets\n{\n" + string.Concat(methods) +
             "    private static JsonElement Json(string json)\n    {\n        using var document = JsonDocument.Parse(json);\n        return document.RootElement.Clone();\n    }\n}\n";
 
-        var compilation = Net8Compiler.Compile("UpdateTargets", [("Targets.cs", source)]);
-        Assert.That(Net8Compiler.Problems(compilation).Select(p => p.ToString()), Is.Empty, source);
-        var (assembly, context) = Net8Compiler.Load(compilation);
+        var compilation = FloorCompiler.Compile("UpdateTargets", [("Targets.cs", source)]);
+        Assert.That(FloorCompiler.Problems(compilation).Select(p => p.ToString()), Is.Empty, source);
+        var (assembly, context) = FloorCompiler.Load(compilation);
         try
         {
             var type = assembly.GetType("Targets")!;

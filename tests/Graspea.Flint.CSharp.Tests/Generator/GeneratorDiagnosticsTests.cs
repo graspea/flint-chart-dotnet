@@ -28,7 +28,7 @@ public sealed class GeneratorDiagnosticsTests
     [Test]
     public void Flint100_LibraryNotReferenced_IsAnErrorAndGeneratesNothing()
     {
-        var run = GeneratorHarness.Run([Target], [("sales.flint.json", FlintChartGeneratorTests.Sales)], references: Net8Compiler.References.SkipLast(1));
+        var run = GeneratorHarness.Run([Target], [("sales.flint.json", FlintChartGeneratorTests.Sales)], references: FloorCompiler.References.SkipLast(1));
 
         Assert.That(Flint(run), Is.EqualTo(new[] { "FLINT100 Error Source0.cs(1,2)" }));
         Assert.That(Generated(run), Is.False);
@@ -42,11 +42,11 @@ public sealed class GeneratorDiagnosticsTests
         var fake = CSharpCompilation.Create(
             "Graspea.Flint",
             [CSharpSyntaxTree.ParseText("[assembly: System.Reflection.AssemblyInformationalVersion(\"9.9.9+abc\")] namespace Graspea.Flint { public static class Chart { } }")],
-            Net8Compiler.References.SkipLast(1),
+            FloorCompiler.References.SkipLast(1),
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         using var image = new MemoryStream();
         Assert.That(fake.Emit(image).Success, Is.True);
-        var run = GeneratorHarness.Run([Target], [("sales.flint.json", FlintChartGeneratorTests.Sales)], references: Net8Compiler.References.SkipLast(1).Append(MetadataReference.CreateFromImage(image.ToArray())));
+        var run = GeneratorHarness.Run([Target], [("sales.flint.json", FlintChartGeneratorTests.Sales)], references: FloorCompiler.References.SkipLast(1).Append(MetadataReference.CreateFromImage(image.ToArray())));
 
         Assert.That(Flint(run), Is.EqualTo(new[] { "FLINT100 Error Source0.cs(1,2)" }));
         Assert.That(run.Diagnostics[0].GetMessage(), Does.StartWith("Graspea.Flint 9.9.9 is referenced, but the generator is "));
@@ -280,7 +280,7 @@ public sealed class GeneratorDiagnosticsTests
     }
 
     // source: System.Text.Json's JsonIgnoreCondition (.NET 9 adds WhenWriting = 4, never written, and WhenReading = 5,
-    // always written; written here as numbers, as the net8.0 reference pack lacks the names) and design §12.6.5 (an ignored
+    // always written; written here as numbers, as 9 is defined nowhere) and design §12.6.5 (an ignored
     // member is no candidate: FLINT120; a condition that may omit the member: FLINT122)
     [TestCase(4, "FLINT120")]
     [TestCase(5, null)]

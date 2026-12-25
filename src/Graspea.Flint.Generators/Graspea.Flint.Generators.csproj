@@ -12,7 +12,7 @@
     <EnablePackageValidation>false</EnablePackageValidation>
     <FlintLibraryPackage>false</FlintLibraryPackage>
     <!-- The package layout of design §12.6.1 is written by the nuspec: the analyzer under analyzers/dotnet/roslyn4.14/cs,
-         build/Graspea.Flint.Generators.targets, lib/net8.0/_._ and the exact dependency on Graspea.Flint. -->
+         build/Graspea.Flint.Generators.targets, lib/net10.0/_._ and the exact dependency on Graspea.Flint. -->
     <NuspecFile>Graspea.Flint.Generators.nuspec</NuspecFile>
     <IncludeSymbols>false</IncludeSymbols>
     <DebugType>embedded</DebugType>
@@ -35,8 +35,12 @@
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- The nuspec tokens, set when packing: OutputPath and the package version are final only then. -->
-  <Target Name="FlintNuspecProperties" BeforeTargets="GenerateNuspec">
+  <!-- The nuspec tokens, set when packing: OutputPath and the package version are final only then. BeforeTargets would be
+       too late: the targets GenerateNuspec depends on run first, and from .NET SDK 11 one of them reads the nuspec. -->
+  <PropertyGroup>
+    <GenerateNuspecDependsOn>$(GenerateNuspecDependsOn);FlintNuspecProperties</GenerateNuspecDependsOn>
+  </PropertyGroup>
+  <Target Name="FlintNuspecProperties">
     <PropertyGroup>
       <NuspecProperties>version=$(PackageVersion);output=$(OutputPath);root=$(MSBuildThisFileDirectory)../../</NuspecProperties>
     </PropertyGroup>

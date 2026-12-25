@@ -55,10 +55,10 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-          # The 8.0 runtime for the net8.0 test target; global.json selects the SDK.
-          dotnet-version: 8.0.x
+          # The 10.0 runtime for the net10.0 test target; global.json selects the SDK.
+          dotnet-version: 10.0.x
       - run: dotnet build -warnaserror
-      # Unit and contract tests on net10.0 and net8.0, offline.
+      # Unit and contract tests on net11.0 and net10.0, offline.
       - run: dotnet test --no-build
       # Package validation runs as part of pack (EnablePackageValidation in Directory.Build.props).
       - run: dotnet pack src/Graspea.Flint -c Release -o artifacts/pack
@@ -83,13 +83,15 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
+          # scripts/check-generator-flow.sh restores the packages with an SDK 10, as a consumer on the floor does.
+          dotnet-version: 10.0.x
       # Writes samples/out/*.json; exits non-zero when a sample has an Error or a Warning.
       - run: dotnet run --project samples/Graspea.Flint.Samples -c Release
       # Trimming and AOT warnings are errors; the native binary must run and print JSON, for an app on each target.
-      - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net8.0 -p:PublishAot=true -o artifacts/aot-net8.0
-      - run: ./artifacts/aot-net8.0/Graspea.Flint.Samples.Aot
       - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net10.0 -p:PublishAot=true -o artifacts/aot-net10.0
       - run: ./artifacts/aot-net10.0/Graspea.Flint.Samples.Aot
+      - run: dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net11.0 -p:PublishAot=true -o artifacts/aot-net11.0
+      - run: ./artifacts/aot-net11.0/Graspea.Flint.Samples.Aot
       # The packed flint-cs, installed from a folder feed, converts every sample output (design §12.9 step 6).
       - run: dotnet pack src/Graspea.Flint.Tool -c Release -o artifacts/pack-tool
       - run: dotnet tool install Graspea.Flint.Tool --tool-path artifacts/tool --add-source artifacts/pack-tool --version 0.0.0-local

@@ -239,9 +239,9 @@ public sealed class GeneratedChartWriterTests
             sources.Add(($"Case{i:D4}", GeneratedChartWriter.Write(spec, target, RowInference.Infer(spec, replay: false))));
         }
 
-        var compilation = Net8Compiler.Compile("Generated", sources)
+        var compilation = FloorCompiler.Compile("Generated", sources)
             .WithOptions(GeneratorHarness.OptedIn);
-        var problems = Net8Compiler.Problems(compilation);
+        var problems = FloorCompiler.Problems(compilation);
 
         Assert.That(problems.Select(p => $"{p.Location.SourceTree?.FilePath}: {p}").Take(20), Is.Empty);
     }

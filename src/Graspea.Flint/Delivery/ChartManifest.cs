@@ -17,7 +17,7 @@ public sealed class ChartManifest
     {
         this.bytes = bytes;
         Groups = groups;
-        Hash = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        Hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
     }
 
     /// <summary>Creates a manifest.</summary>

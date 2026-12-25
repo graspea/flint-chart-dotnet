@@ -78,7 +78,7 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       # Outputs live outside the checkout so they never enter the patch.
       - run: |
           echo "OUT=$RUNNER_TEMP/out" >> "$GITHUB_ENV"
@@ -96,7 +96,7 @@ jobs:
         continue-on-error: true
         run: |
           npm --prefix generator run fixtures
-          dotnet test tests/Graspea.Flint.ContractTests -f net10.0 --filter Category=RoundTrip \
+          dotnet test tests/Graspea.Flint.ContractTests -f net11.0 --filter Category=RoundTrip \
             --logger "trx;LogFileName=forward.trx" --results-directory "$OUT/forward"
       # A generation failure is recorded, not fatal: the pull request carries the log as a draft.
       - id: gen

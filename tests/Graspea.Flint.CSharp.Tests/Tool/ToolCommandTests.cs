@@ -140,7 +140,7 @@ public sealed class ToolCommandTests
 
         Assert.That(run.ExitCode, Is.EqualTo(0));
         Assert.That(run.Output, Does.Contain("public static class FlintChart\n"));
-        Assert.That(Net8Compiler.Problems(Net8Compiler.Compile("ChartFile", [("chart.cs", run.Output)])), Is.Empty);
+        Assert.That(FloorCompiler.Problems(FloorCompiler.Compile("ChartFile", [("chart.cs", run.Output)])), Is.Empty);
     }
 
     // source: design §12.5.4 (--out goes to a temporary file in the same folder that then replaces the target)
@@ -192,7 +192,7 @@ public sealed class ToolCommandTests
     public void Process_RunsTheBuiltTool()
     {
         var configuration = Path.GetFileName(Path.GetDirectoryName(TestContext.CurrentContext.TestDirectory)!);
-        var tool = Repository.Path("src", "Graspea.Flint.Tool", "bin", configuration, "net8.0", "flint-cs.dll");
+        var tool = Repository.Path("src", "Graspea.Flint.Tool", "bin", configuration, "net10.0", "flint-cs.dll");
         var start = new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet")
         {
             RedirectStandardInput = true,

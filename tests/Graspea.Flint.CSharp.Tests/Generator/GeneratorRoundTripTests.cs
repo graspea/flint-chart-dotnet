@@ -10,7 +10,7 @@ namespace Graspea.Flint.CSharp.Tests.Generator;
 
 /// <summary>
 /// The generator's fidelity (design §12.10, generator driver): for every document of the corpus, mode A output compiles
-/// (C# 12, net8.0 reference pack), and <c>Build</c> over rows read from <c>data.values</c> into the generated <c>Row</c>
+/// (C# 12, net10.0 reference pack), and <c>Build</c> over rows read from <c>data.values</c> into the generated <c>Row</c>
 /// writes a document that is <c>DeepEquals</c> to the spec with the rows bound: each union-only field as null at the end of
 /// every row, the key order of every row kept. <c>WriteAsync</c> writes the same bytes as <c>FlintJson.Serialize</c> of
 /// <c>Build</c>'s document.
@@ -31,7 +31,7 @@ public sealed class GeneratorRoundTripTests
         var run = GeneratorHarness.Run(sources, files, tracking: false);
 
         Assert.That(run.Problems().Take(20).Select(p => p.ToString()), Is.Empty);
-        var (assembly, context) = Net8Compiler.Load((CSharpCompilation)run.Output);
+        var (assembly, context) = FloorCompiler.Load((CSharpCompilation)run.Output);
         var failures = new List<string>();
         var skipped = 0;
         try

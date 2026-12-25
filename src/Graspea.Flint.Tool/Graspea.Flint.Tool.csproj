@@ -9,7 +9,7 @@
     <AssemblyName>flint-cs</AssemblyName>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>flint-cs</ToolCommandName>
-    <!-- Runs on any .NET 8 or later runtime (design §12.2). -->
+    <!-- Runs on any .NET 10 or later runtime (design §12.2). -->
     <RollForward>Major</RollForward>
     <!-- One language version for the shared conversion core in every compilation (design §12.2.1). -->
     <LangVersion>13</LangVersion>

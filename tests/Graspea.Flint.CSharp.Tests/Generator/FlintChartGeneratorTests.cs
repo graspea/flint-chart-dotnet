@@ -108,9 +108,9 @@ public sealed class FlintChartGeneratorTests
     [Test]
     public void FlintRowNaming_OutsideTheAttribute_NeedsTheOptIn()
     {
-        Assert.That(GeneratorHarness.Run(["class Empty { }"], [], options: Net8Compiler.Options).Problems(), Is.Empty);
+        Assert.That(GeneratorHarness.Run(["class Empty { }"], [], options: FloorCompiler.Options).Problems(), Is.Empty);
 
-        var run = GeneratorHarness.Run(["static class Names { public const Graspea.Flint.FlintRowNaming Naming = Graspea.Flint.FlintRowNaming.Verbatim; }"], [], options: Net8Compiler.Options);
+        var run = GeneratorHarness.Run(["static class Names { public const Graspea.Flint.FlintRowNaming Naming = Graspea.Flint.FlintRowNaming.Verbatim; }"], [], options: FloorCompiler.Options);
         Assert.That(run.Problems().Select(p => p.Id), Has.Some.EqualTo("FLINTEXP001"));
     }
 
@@ -119,7 +119,7 @@ public sealed class FlintChartGeneratorTests
     public void Attributes_AreNotEmittedIntoMetadata()
     {
         var run = GeneratorHarness.Run("namespace App; [Graspea.Flint.FlintChart(\"sales.flint.json\")] public static partial class SalesChart;", ("sales.flint.json", Sales));
-        var (assembly, context) = Net8Compiler.Load((CSharpCompilation)run.Output);
+        var (assembly, context) = FloorCompiler.Load((CSharpCompilation)run.Output);
         try
         {
             Assert.That(assembly.GetType("App.SalesChart")!.GetCustomAttributesData().Select(a => a.AttributeType.Name), Does.Not.Contain("FlintChartAttribute"));
@@ -228,7 +228,7 @@ public sealed class FlintChartGeneratorTests
     {
         var source = "namespace App;\n[Graspea.Flint.FlintChart(\"sales.flint.json\")]\npublic static partial class SalesChart;\n"
             + "public static class Use { public static object M() => SalesChart.Validate(); }";
-        var run = GeneratorHarness.Run([source], [("sales.flint.json", Sales)], options: Net8Compiler.Options);
+        var run = GeneratorHarness.Run([source], [("sales.flint.json", Sales)], options: FloorCompiler.Options);
 
         var problems = run.Problems();
         Assert.That(problems.Select(p => p.Id).Distinct(), Is.EqualTo(new[] { "FLINTEXP001" }));
@@ -267,7 +267,7 @@ public sealed class FlintChartGeneratorTests
         var source = Sale + "\n[Graspea.Flint.FlintChart<Sale>(\"sale.flint.json\", JsonContext = typeof(SalesJson))]\npublic static partial class SaleChart;";
         var compilation = GeneratorHarness.Compilation([source]);
         var driver = CSharpGeneratorDriver.Create(
-            [new Graspea.Flint.Generators.FlintChartGenerator().AsSourceGenerator(), Net8Compiler.JsonSourceGenerator()],
+            [new Graspea.Flint.Generators.FlintChartGenerator().AsSourceGenerator(), FloorCompiler.JsonSourceGenerator()],
             [new MemoryText(GeneratorHarness.ProjectDirectory + "sale.flint.json", SaleSpec)],
             new CSharpParseOptions(LanguageVersion.CSharp12),
             new GlobalOptionsProvider(new Dictionary<string, string> { ["build_property.ProjectDir"] = GeneratorHarness.ProjectDirectory }));

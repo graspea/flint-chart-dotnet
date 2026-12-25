@@ -16,26 +16,13 @@ public sealed class OverloadPriorityProbeTests
         }
         """;
 
-    /// <summary>The library's own declaration on net8; on later runtimes the framework declares the attribute, and a
-    /// second declaration in source would only add a conflict warning.</summary>
-    private static string[] DeclaringSources()
-    {
-        if (typeof(object).Assembly.GetType("System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute") is not null)
-        {
-            return [Pair];
-        }
-
-        var attribute = Path.Combine(CommittedIr.RepositoryRoot(), "src", "Graspea.Flint", "Polyfills", "OverloadResolutionPriorityAttribute.cs");
-        return [Pair, File.ReadAllText(attribute)];
-    }
-
-    // source: design §13.5 and §13.13 item 8 (the overload pair with the internal attribute compiles without
+    // source: design §13.5 and §13.13 item 8 (the overload pair compiles without
     // diagnostics at the library's pinned LangVersion, 13)
     [Test]
     public void OverloadPair_AtLibraryLanguageVersion_CompilesCleanly()
     {
         Assert.That(CompileProbe.LibraryLanguageVersion(), Is.EqualTo(LanguageVersion.CSharp13));
-        Assert.That(CompileProbe.Diagnostics(CompileProbe.LibraryLanguageVersion(), DeclaringSources()).Select(d => d.ToString()), Is.Empty);
+        Assert.That(CompileProbe.Diagnostics(CompileProbe.LibraryLanguageVersion(), Pair).Select(d => d.ToString()), Is.Empty);
     }
 
     // source: design §13.5 (compiled under C# 12 the pair is CS9202, "Feature 'overload resolution priority' is not
@@ -43,7 +30,7 @@ public sealed class OverloadPriorityProbeTests
     [Test]
     public void OverloadPair_AtCSharp12_IsCS9202()
     {
-        Assert.That(CompileProbe.Diagnostics(LanguageVersion.CSharp12, DeclaringSources()).Select(d => d.Id), Has.Member("CS9202"));
+        Assert.That(CompileProbe.Diagnostics(LanguageVersion.CSharp12, Pair).Select(d => d.Id), Has.Member("CS9202"));
     }
 }
 
@@ -79,7 +66,7 @@ public sealed class StreamOverloadProbeTests
         Assert.That(CompileProbe.BoundFirstParameters(compilation, "Stream"), Is.EqualTo(new[] { "System.Collections.Generic.IAsyncEnumerable<TRow>" }));
     }
 
-    // source: design §13.5 (C# 12 reports CS0121; a net8 consumer on the default language version writes
+    // source: design §13.5 (C# 12 reports CS0121; a consumer on C# 12 writes
     // .AsAsyncEnumerable() or .AsEnumerable(), as the XML docs say)
     [Test]
     public void Stream_SourceWithBothInterfaces_AtCSharp12_IsAmbiguous()

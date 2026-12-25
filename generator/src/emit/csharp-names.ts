@@ -1,7 +1,7 @@
 // csharp-names emitter (design §12.7): the C# spelling of every catalog name for the spec-to-C# conversion core in
 // src/Graspea.Flint.CSharp/. It reads the shared fluent model and the constants and options emitters, so its names cannot
 // differ from the compiled facades. It also writes the catalog the core's checks need (Catalog.g.cs), with the property
-// rows of the library's tables emitter. The output is plain arrays (netstandard2.0 and net8.0); the core builds its
+// rows of the library's tables emitter. The output is plain arrays (netstandard2.0 and net10.0); the core builds its
 // dictionaries from them on first use.
 import type { Ir, IrProperty } from '../ir.ts';
 import type { Overrides } from '../overrides.ts';

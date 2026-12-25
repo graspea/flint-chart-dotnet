@@ -106,10 +106,10 @@ public sealed class RowBindingParityTests
     private static List<string> Written(string type, string? context)
     {
         var compilation = GeneratorHarness.Compilation([Rows]);
-        var driver = CSharpGeneratorDriver.Create([Net8Compiler.JsonSourceGenerator()], parseOptions: new CSharpParseOptions(LanguageVersion.CSharp12));
+        var driver = CSharpGeneratorDriver.Create([FloorCompiler.JsonSourceGenerator()], parseOptions: new CSharpParseOptions(LanguageVersion.CSharp12));
         driver.RunGeneratorsAndUpdateCompilation(compilation, out var output, out _);
         Assert.That(output.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error), Is.Empty);
-        var (assembly, load) = Net8Compiler.Load((CSharpCompilation)output);
+        var (assembly, load) = FloorCompiler.Load((CSharpCompilation)output);
         try
         {
             var rowType = assembly.GetType($"Rows.{type}")!;

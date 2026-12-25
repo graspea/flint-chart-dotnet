@@ -37,7 +37,7 @@ function nuspec(id: string, extra = '', dependencies = ''): string {
     `<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">\n` +
     `  <metadata>\n    <id>${id}</id>\n    <version>${version}</version>\n` +
     `    <license type="expression">MIT</license>\n${extra}` +
-    (dependencies ? `    <dependencies>\n      <group targetFramework="net8.0">\n${dependencies}      </group>\n    </dependencies>\n` : '') +
+    (dependencies ? `    <dependencies>\n      <group targetFramework="net10.0">\n${dependencies}      </group>\n    </dependencies>\n` : '') +
     `  </metadata>\n</package>\n`
   );
 }
@@ -51,14 +51,14 @@ function library(overrides: Record<string, string | undefined> = {}): Record<str
       'Graspea.Flint.nuspec': nuspec('Graspea.Flint'),
       'AGENTS.md': '# agents\n',
       'catalog/catalog.json': '{}\n',
-      'lib/net8.0/Graspea.Flint.dll': 'dll\n',
       'lib/net10.0/Graspea.Flint.dll': 'dll\n',
+      'lib/net11.0/Graspea.Flint.dll': 'dll\n',
     },
     overrides,
   );
 }
 
-const tools = 'tools/net8.0/any/';
+const tools = 'tools/net10.0/any/';
 
 function tool(overrides: Record<string, string | undefined> = {}): Record<string, string> {
   return withOverrides(
@@ -67,7 +67,7 @@ function tool(overrides: Record<string, string | undefined> = {}): Record<string
       'Graspea.Flint.Tool.nuspec': nuspec('Graspea.Flint.Tool', '    <packageTypes>\n      <packageType name="DotnetTool" />\n    </packageTypes>\n'),
       [`${tools}DotnetToolSettings.xml`]: '<DotNetCliTool Version="1"><Commands><Command Name="flint-cs" EntryPoint="flint-cs.dll" Runner="dotnet" /></Commands></DotNetCliTool>\n',
       [`${tools}flint-cs.dll`]: 'dll\n',
-      [`${tools}flint-cs.runtimeconfig.json`]: '{\n  "runtimeOptions": {\n    "tfm": "net8.0",\n    "rollForward": "Major"\n  }\n}\n',
+      [`${tools}flint-cs.runtimeconfig.json`]: '{\n  "runtimeOptions": {\n    "tfm": "net10.0",\n    "rollForward": "Major"\n  }\n}\n',
       // `strings` reads the informational version from the assembly; a text file stands in for it.
       [`${tools}Graspea.Flint.dll`]: `binary\n${version}+0123abcd\n`,
     },
@@ -84,7 +84,7 @@ function generators(overrides: Record<string, string | undefined> = {}, dependen
       'Graspea.Flint.Generators.nuspec': nuspec('Graspea.Flint.Generators', '', dependencies ?? `        <dependency id="Graspea.Flint" version="[${version}]" />\n`),
       [analyzer]: 'dll\n',
       'build/Graspea.Flint.Generators.targets': '<Project />\n',
-      'lib/net8.0/_._': '',
+      'lib/net10.0/_._': '',
     },
     overrides,
   );
@@ -111,10 +111,10 @@ describe('check-nupkg: library', () => {
     assert.match(check(nupkg('Graspea.Flint', library({ 'catalog/catalog.json': undefined }))).out, /missing catalog\/catalog\.json/);
   });
 
-  // source: owner decision 2026-12-13 (docs/design/00-index.md): the library targets net8.0 and net10.0
-  it('refuses a library package without the net8.0 or the net10.0 build', () => {
-    assert.match(check(nupkg('Graspea.Flint', library({ 'lib/net8.0/Graspea.Flint.dll': undefined }))).out, /missing lib\/net8\.0\/Graspea\.Flint\.dll/);
+  // source: owner decision 2026-12-25 (docs/design/00-index.md): the library targets net10.0 and net11.0
+  it('refuses a library package without the net10.0 or the net11.0 build', () => {
     assert.match(check(nupkg('Graspea.Flint', library({ 'lib/net10.0/Graspea.Flint.dll': undefined }))).out, /missing lib\/net10\.0\/Graspea\.Flint\.dll/);
+    assert.match(check(nupkg('Graspea.Flint', library({ 'lib/net11.0/Graspea.Flint.dll': undefined }))).out, /missing lib\/net11\.0\/Graspea\.Flint\.dll/);
   });
 
   it('refuses a library package with a dependency', () => {
@@ -150,7 +150,7 @@ describe('check-nupkg: tool', () => {
   });
 
   it('refuses a missing Graspea.Flint.dll, another assembly or a dependency', () => {
-    assert.match(check('--tool', nupkg('Graspea.Flint.Tool', tool({ [`${tools}Graspea.Flint.dll`]: undefined }))).out, /missing tools\/net8\.0\/any\/Graspea\.Flint\.dll/);
+    assert.match(check('--tool', nupkg('Graspea.Flint.Tool', tool({ [`${tools}Graspea.Flint.dll`]: undefined }))).out, /missing tools\/net10\.0\/any\/Graspea\.Flint\.dll/);
     assert.match(check('--tool', nupkg('Graspea.Flint.Tool', tool({ [`${tools}Other.dll`]: 'dll\n' }))).out, /assemblies other than/);
     const dependency = tool({
       'Graspea.Flint.Tool.nuspec': nuspec(
@@ -165,23 +165,23 @@ describe('check-nupkg: tool', () => {
   it('refuses another command or roll-forward policy', () => {
     const command = tool({ [`${tools}DotnetToolSettings.xml`]: '<DotNetCliTool><Commands><Command Name="flint" /></Commands></DotNetCliTool>\n' });
     assert.match(check('--tool', nupkg('Graspea.Flint.Tool', command)).out, /the command is not flint-cs/);
-    const rollForward = tool({ [`${tools}flint-cs.runtimeconfig.json`]: '{ "runtimeOptions": { "tfm": "net8.0" } }\n' });
+    const rollForward = tool({ [`${tools}flint-cs.runtimeconfig.json`]: '{ "runtimeOptions": { "tfm": "net10.0" } }\n' });
     assert.match(check('--tool', nupkg('Graspea.Flint.Tool', rollForward)).out, /rollForward is not Major/);
   });
 });
 
 describe('check-nupkg: generators', () => {
-  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn4.14 only, build/ targets, lib/net8.0/_._, exactly
+  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn4.14 only, build/ targets, lib/net10.0/_._, exactly
   // one dependency Graspea.Flint [<version>], not a development dependency)
   it('accepts the generator package', () => {
     const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators()));
     assert.equal(status, 0, out);
   });
 
-  // source: design §12.6.1 (the package brings no run-time assembly: lib/net8.0/_._ only keeps NU5128 away, so nothing
+  // source: design §12.6.1 (the package brings no run-time assembly: lib/net10.0/_._ only keeps NU5128 away, so nothing
   // of the generator leaks into a consumer's references)
-  it('refuses any file under lib/ but lib/net8.0/_._', () => {
-    const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/net8.0/Graspea.Flint.Generators.dll': 'dll\n' })));
+  it('refuses any file under lib/ but lib/net10.0/_._', () => {
+    const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/net10.0/Graspea.Flint.Generators.dll': 'dll\n' })));
     assert.equal(status, 1);
     assert.match(out, /other files under lib\//);
     assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/netstandard2.0/_._': '' }))).out, /other files under lib\//);

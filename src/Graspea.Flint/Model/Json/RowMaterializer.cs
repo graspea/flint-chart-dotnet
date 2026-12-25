@@ -128,8 +128,9 @@ internal static class RowMaterializer
 
     /// <summary>
     /// The wire name of a selected row member, exactly as the rows are written (design §5.3 rule 1): matched through
-    /// <see cref="JsonPropertyInfo.AttributeProvider"/>; where that is null (net8 source generation), through the
-    /// member's own <see cref="JsonPropertyNameAttribute"/> or the naming policy, checked against the serialised members.
+    /// <see cref="JsonPropertyInfo.AttributeProvider"/>; where that is null (a context compiled into a net8.0 library
+    /// still reaches a net10.0 app that way), through the member's own <see cref="JsonPropertyNameAttribute"/> or the
+    /// naming policy, checked against the serialised members.
     /// </summary>
     internal static string FieldName(JsonTypeInfo typeInfo, LambdaExpression selector)
     {

@@ -29,12 +29,13 @@ cat > "$dir/nuget.config" <<XML
   </packageSources>
 </configuration>
 XML
+# The SDK 10 is deliberate, not the repository's SDK: it checks that the generator loads in the compiler of the floor.
 printf '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }\n' > "$dir/global.json"
 
 cat > "$dir/Uses/Uses.csproj" <<XML
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>\$(NoWarn);FLINTEXP001</NoWarn>
@@ -50,7 +51,7 @@ printf 'namespace Uses;\n[Graspea.Flint.FlintChart("units.flint.json")]\npublic 
 cat > "$dir/Downstream/Downstream.csproj" <<XML
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>\$(NoWarn);FLINTEXP001</NoWarn>
@@ -72,7 +73,8 @@ public static class Use
 }
 CS
 
-dotnet build "$dir/Downstream/Downstream.csproj" -nologo -v quiet -p:EmitCompilerGeneratedFiles=true
+# From $dir, so that the global.json above applies: the SDK is chosen by the working directory, not by the project.
+(cd "$dir" && dotnet build Downstream/Downstream.csproj -nologo -v quiet -p:EmitCompilerGeneratedFiles=true)
 grep -q 'Graspea.Flint.Generators.targets' "$dir/Uses/obj/Uses.csproj.nuget.g.targets" || { echo "the referencing project does not import build/Graspea.Flint.Generators.targets" >&2; exit 1; }
 if grep -q 'Graspea.Flint.Generators.targets' "$dir/Downstream/obj/Downstream.csproj.nuget.g.targets"; then
   echo "the downstream project imports build/Graspea.Flint.Generators.targets" >&2
