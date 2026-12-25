@@ -22,6 +22,27 @@ flint-chart 1.1.0 is skipped on purpose: no Flint.NET 1.1.0.x is released, and 1
 
 flint-chart 1.2.0 and 1.2.1 are skipped on purpose: no Flint.NET 1.2.0.x or 1.2.1.x is released, and 1.2.2.x follows 1.1.1.x.
 
+## When to use it
+
+Your C# code decides which chart to show and with which data; `flint-chart`, a JavaScript library, draws it, usually in the browser. An AI agent that writes Flint specs produces the same JSON, so one front end can show both, once C# has checked what the agent wrote:
+
+```
+C# builds the chart -------------------+
+                                       +-- Flint JSON --> flint-chart (JavaScript) --> chart
+AI agent writes it --> C# validates it +
+```
+
+Use it when:
+
+- the server knows its charts in advance, as in dashboards and reports, and a web page shows them: no model is called, and the same rows always give the same spec;
+- an AI agent writes the chart and your front end draws it: C# validates the JSON in between, so a faulty chart goes back to the agent instead of to the user ([how](https://github.com/graspea/flint-chart-dotnet#ai-output-before-the-browser-draws-it));
+- an agent drafts a chart once and your backend fills it with data from then on: [`flint-cs`](https://github.com/graspea/flint-chart-dotnet#from-a-json-spec-flint-cs) turns the JSON into C#.
+
+Use something else when:
+
+- you want a ready-made Blazor component: Flint.NET has no browser part, so your page loads `flint-chart` and mounts the chart itself ([Charts in the browser](https://github.com/graspea/flint-chart-dotnet#charts-in-the-browser));
+- the server has to produce the image without JavaScript, for example for a PDF or an e-mail: that needs a library that draws in .NET.
+
 ## What it is / what it is not
 
 It is:
