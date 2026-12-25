@@ -128,8 +128,8 @@ public sealed class ChartBuilderTests
     public void Validate_RunsTheValidatorForTheBackend()
     {
         var builder = Chart.Of(ChartType.DoughnutChart, Derived).Encode(Channel.Color, r => r.Region).Encode(Channel.Y, r => r.Value);
-        Assert.That(builder.Validate(FlintBackend.VegaLite).Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i.Code == "chart_type_not_on_backend"));
-        Assert.That(builder.Validate(FlintBackend.ChartJs).Issues, Has.None.Matches<ValidationIssue>(i => i.Code == "chart_type_not_on_backend"));
+        Assert.That(builder.Validate(FlintBackend.VegaLite).Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i!.Code == "chart_type_not_on_backend"));
+        Assert.That(builder.Validate(FlintBackend.ChartJs).Issues, Has.None.Matches<ValidationIssue>(i => i!.Code == "chart_type_not_on_backend"));
     }
 
     // source: design §4.2 (ToJson() is FlintJson.Serialize(Build()))

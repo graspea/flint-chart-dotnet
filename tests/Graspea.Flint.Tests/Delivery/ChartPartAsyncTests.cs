@@ -141,7 +141,7 @@ public sealed class ChartPartAsyncTests
 
     // source: §14.4.2 Errors row; FlintJsonStreamingTests.cs:395-409
     [Test]
-    public void RowsAsync_SourceException_IsUnwrapped()
+    public async Task RowsAsync_SourceException_IsUnwrapped()
     {
         var handle = new ChartHandle<Sale>("revenue", Template());
         var boom = new InvalidOperationException("boom");
@@ -152,7 +152,7 @@ public sealed class ChartPartAsyncTests
                 throw boom;
             }
         });
-        var ex = Assert.ThrowsAsync<InvalidOperationException>(async () => await handle.RowsAsync(source));
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(async () => await handle.RowsAsync(source));
         Assert.That(ex, Is.SameAs(boom));
     }
 
@@ -164,7 +164,7 @@ public sealed class ChartPartAsyncTests
         Assert.That(RowsText(handle, await handle.RowsAsync(AsyncRows.Of(Enumerable.Range(0, 3).Select(Row)))), Does.StartWith("["));
 
         var source = AsyncRows.Of(Enumerable.Range(0, 10).Select(Row));
-        var ex = Assert.ThrowsAsync<ChartRowLimitException>(async () => await handle.RowsAsync(source))!;
+        var ex = (await Assert.ThrowsAsync<ChartRowLimitException>(async () => await handle.RowsAsync(source)))!;
         Assert.That(ex.Chart, Is.SameAs(handle));
         Assert.That(ex.Limit, Is.EqualTo(3));
         Assert.That(source.Yielded, Is.EqualTo(4));

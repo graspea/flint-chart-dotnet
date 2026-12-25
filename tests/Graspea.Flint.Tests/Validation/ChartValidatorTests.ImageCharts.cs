@@ -31,7 +31,7 @@ public sealed partial class ChartValidatorTests
     {
         var input = Bar(i => i.ChartSpec.Encodings["column"] = "city");
         Assert.That(Issues(input, FlintBackend.ImageCharts, "image_charts_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == new Channel("column")));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == new Channel("column")));
         AssertNone(input, FlintBackend.ImageCharts, "unsupported_channel");
         AssertNone(input, FlintBackend.VegaLite, "image_charts_unsupported");
     }
@@ -184,7 +184,7 @@ public sealed partial class ChartValidatorTests
     {
         var input = Bar(i => { i.ChartSpec.ChartType = new ChartType(chartType); i.ChartSpec.Encodings.Remove(removed); });
         Assert.That(Issues(input, FlintBackend.ImageCharts, "image_charts_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == null));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == null));
         Assert.That(ChartValidator.Validate(input, FlintBackend.ImageCharts).IsValid, Is.False);
     }
 
@@ -206,8 +206,8 @@ public sealed partial class ChartValidatorTests
             })
             : Bar(i => { i.ChartSpec.ChartType = new ChartType(chartType); i.ChartSpec.Encodings["row"] = "city"; });
         Assert.That(Issues(input, FlintBackend.ImageCharts, "image_charts_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == Channel.Row));
-        Assert.That(Issues(input, FlintBackend.ImageCharts, "unsupported_channel"), Has.None.Matches<ValidationIssue>(i => i.Channel == Channel.Row));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == Channel.Row));
+        Assert.That(Issues(input, FlintBackend.ImageCharts, "unsupported_channel"), Has.None.Matches<ValidationIssue>(i => i!.Channel == Channel.Row));
         Assert.That(ChartValidator.Validate(input, FlintBackend.ImageCharts).IsValid, Is.False);
     }
 
@@ -234,7 +234,7 @@ public sealed partial class ChartValidatorTests
         var template = ChartTemplate.Create<JsonObject>(nominal).Validate(FlintBackend.ImageCharts);
         Assert.That(template.IsValid, Is.False);
         Assert.That(template.Issues.Where(i => i.Code == "image_charts_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == Channel.X));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == Channel.X));
 
         var temporal = Scatter(i => i.ChartSpec.Encodings["y"] = new ChartEncoding { Field = "cost", Type = EncodingType.Temporal });
         Assert.That(ChartTemplate.Create<JsonObject>(temporal).Validate(FlintBackend.ImageCharts).Issues.Where(i => i.Code == "image_charts_unsupported").Select(i => i.Channel),
@@ -258,7 +258,7 @@ public sealed partial class ChartValidatorTests
             i.ChartSpec.Encodings["y"] = new ChartEncoding { Field = "cost", Type = EncodingType.Quantitative };
         });
         Assert.That(Issues(noRows, FlintBackend.ImageCharts, "image_charts_unsupported").Single().Channel, Is.EqualTo(Channel.X));
-        Assert.That(Issues(noRows, FlintBackend.ImageCharts, "data_empty"), Has.None.Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error));
+        Assert.That(Issues(noRows, FlintBackend.ImageCharts, "data_empty"), Has.None.Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error));
     }
 
     // source: the spec rules (faceting, the part-to-whole slice and value, an unbound Scatter axis, the axes category and
@@ -269,10 +269,10 @@ public sealed partial class ChartValidatorTests
         IEnumerable<ValidationIssue> Template(ChartAssemblyInput input) =>
             ChartTemplate.Create<JsonObject>(input).Validate(FlintBackend.ImageCharts).Issues.Where(i => i.Code == "image_charts_unsupported" && i.Severity == IssueSeverity.Error);
 
-        Assert.That(Template(Bar(i => i.ChartSpec.Encodings["column"] = "city")), Has.Exactly(1).Matches<ValidationIssue>(i => i.Channel == Channel.Column));
-        Assert.That(Template(Pie(i => i.ChartSpec.Encodings["color"] = "city")), Has.Exactly(1).Matches<ValidationIssue>(i => i.Channel == null));
-        Assert.That(Template(Scatter(i => i.ChartSpec.Encodings.Remove("y"))), Has.Exactly(1).Matches<ValidationIssue>(i => i.Channel == Channel.Y));
-        Assert.That(Template(Line(i => i.ChartSpec.Encodings.Remove("y"))), Has.Exactly(1).Matches<ValidationIssue>(i => i.Channel == null));
+        Assert.That(Template(Bar(i => i.ChartSpec.Encodings["column"] = "city")), Has.Exactly(1).Matches<ValidationIssue>(i => i!.Channel == Channel.Column));
+        Assert.That(Template(Pie(i => i.ChartSpec.Encodings["color"] = "city")), Has.Exactly(1).Matches<ValidationIssue>(i => i!.Channel == null));
+        Assert.That(Template(Scatter(i => i.ChartSpec.Encodings.Remove("y"))), Has.Exactly(1).Matches<ValidationIssue>(i => i!.Channel == Channel.Y));
+        Assert.That(Template(Line(i => i.ChartSpec.Encodings.Remove("y"))), Has.Exactly(1).Matches<ValidationIssue>(i => i!.Channel == null));
         AssertOne(StreamedBar(i => i.ChartSpec.Encodings["column"] = "city"), FlintBackend.ImageCharts, "image_charts_unsupported", IssueSeverity.Error);
 
         // a Sparkline has no Excel template, so on the default targets Image-Charts alone makes the faceted template invalid

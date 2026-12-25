@@ -277,7 +277,7 @@ public sealed partial class ReadmeExamplesTests
         #endregion
 
         Assert.That(input.ChartSpec.ChartType.Name, Is.EqualTo("Word Cloud"));
-        Assert.That(result.Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i.Code == "unknown_chart_type" && i.Severity == IssueSeverity.Error));
+        Assert.That(result.Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i!.Code == "unknown_chart_type" && i.Severity == IssueSeverity.Error));
     }
 
     // source: README.md "Charts in the browser" and docs/delivery.md (a manifest, then one page per group, contract 1)

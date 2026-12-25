@@ -135,7 +135,7 @@ public sealed partial class ChartValidatorTests
             i.ChartSpec.Encodings = new() { ["x"] = "revenue", ["y"] = "city" };
         });
         Assert.That(Issues(values, FlintBackend.Excel, "excel_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
         Assert.That(TemplateIssues(values), Is.Empty);
 
         ChartAssemblyInput IsoLine() => Line(i =>
@@ -144,7 +144,7 @@ public sealed partial class ChartValidatorTests
             i.ChartSpec.Encodings["y"] = Typed("at", EncodingType.Quantitative);
         });
         Assert.That(Issues(IsoLine(), FlintBackend.Excel, "excel_unsupported"),
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
         Assert.That(TemplateIssues(IsoLine()), Is.Empty);
 
         var semantic = Bar(i =>
@@ -154,7 +154,7 @@ public sealed partial class ChartValidatorTests
             i.SemanticTypes = new() { ["revenue"] = new SemanticAnnotation { Type = SemanticType.Amount } };
         });
         Assert.That(ChartTemplate.Create<JsonObject>(semantic).Validate(FlintBackend.Excel).Issues,
-            Has.Exactly(1).Matches<ValidationIssue>(i => i.Code == "excel_unsupported" && i.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
+            Has.Exactly(1).Matches<ValidationIssue>(i => i!.Code == "excel_unsupported" && i.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
     }
 
     // source: types.ts:24-27 requireQuantitativeAxes, split per axis as ImageCharts.cs

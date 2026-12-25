@@ -33,17 +33,17 @@ public sealed class DataPageWriteAsyncTests
 
     // source: §14.4.6 Failure model (the stream failing propagates unchanged; nothing more is written)
     [Test]
-    public void WriteAsync_StreamFailures_Propagate()
+    public async Task WriteAsync_StreamFailures_Propagate()
     {
         var page = Page();
         var writeFails = new FailingStream(failWrite: true);
-        var boom = Assert.ThrowsAsync<IOException>(async () => await page.WriteAsync(writeFails))!;
+        var boom = await Assert.ThrowsAsync<IOException>(async () => await page.WriteAsync(writeFails));
         Assert.That(boom, Is.SameAs(writeFails.Failure));
         Assert.That(writeFails.Flushes, Is.EqualTo(0));
         Assert.That(writeFails.WriteCalls, Is.EqualTo(1));
 
         var flushFails = new FailingStream(failWrite: false);
-        var flushBoom = Assert.ThrowsAsync<IOException>(async () => await page.WriteAsync(flushFails))!;
+        var flushBoom = await Assert.ThrowsAsync<IOException>(async () => await page.WriteAsync(flushFails));
         Assert.That(flushBoom, Is.SameAs(flushFails.Failure));
         Assert.That(flushFails.WriteCalls, Is.EqualTo(1));
         Assert.That(flushFails.Flushes, Is.EqualTo(1));
@@ -61,13 +61,13 @@ public sealed class DataPageWriteAsyncTests
         var expected = (await WrittenBytes(new DataPage(group, [await handle.RowsAsync(AsyncRows.Of(rows))]))).Length;
 
         var writeFails = new FailingStream(failWrite: true);
-        var boom = Assert.ThrowsAsync<IOException>(async () => await new DataPage(group, [handle.Stream(AsyncRows.Of(rows))]).WriteAsync(writeFails))!;
+        var boom = await Assert.ThrowsAsync<IOException>(async () => await new DataPage(group, [handle.Stream(AsyncRows.Of(rows))]).WriteAsync(writeFails));
         Assert.That(boom, Is.SameAs(writeFails.Failure));
         Assert.That(writeFails.WriteCalls, Is.EqualTo(1));
         Assert.That(writeFails.Flushes, Is.EqualTo(0));
 
         var flushFails = new FailingStream(failWrite: false);
-        var flushBoom = Assert.ThrowsAsync<IOException>(async () => await new DataPage(group, [handle.Stream(AsyncRows.Of(rows))]).WriteAsync(flushFails))!;
+        var flushBoom = await Assert.ThrowsAsync<IOException>(async () => await new DataPage(group, [handle.Stream(AsyncRows.Of(rows))]).WriteAsync(flushFails));
         Assert.That(flushBoom, Is.SameAs(flushFails.Failure));
         Assert.That(flushFails.Flushes, Is.EqualTo(1));
         Assert.That(flushFails.Received, Is.EqualTo(expected));

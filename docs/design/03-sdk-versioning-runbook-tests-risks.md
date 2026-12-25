@@ -181,7 +181,7 @@ Older lines: only the newest line receives fixes; every release is reproducible 
 
 1. **Red first.** Every behaviour change starts with a test that fails for the stated reason: an assertion failure or a compile error naming the missing production member. Green is the smallest change that passes. A test that passes on first run is redundant or wrong.
 2. **Expected values never come from the code under test.** Each test states its source in a one-line comment: `// source: d.ts T:2949 (wire name)`, `// source: probe (null channel throws on vegalite)`, `// source: design §5.2 (canonical form)`, `// source: ir/flint-ir.json`. Admissible sources: the upstream package (d.ts, registries, recorded assembler behaviour), the committed IR, a design decision quoted from this document.
-3. **Assertions.** NUnit 4 constraint model only. JSON through one helper:
+3. **Assertions.** NUnit 5 constraint model only. JSON through one helper:
 
    ```csharp
    static class JsonAssert

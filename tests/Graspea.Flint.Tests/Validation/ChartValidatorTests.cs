@@ -41,7 +41,7 @@ public sealed partial class ChartValidatorTests
         ChartValidator.Validate(input, backend).Issues.Where(i => code is null || i.Code == code);
 
     private static void AssertOne(ChartAssemblyInput input, FlintBackend? backend, string code, IssueSeverity severity) =>
-        Assert.That(ChartValidator.Validate(input, backend).Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i.Code == code && i.Severity == severity));
+        Assert.That(ChartValidator.Validate(input, backend).Issues, Has.Exactly(1).Matches<ValidationIssue>(i => i!.Code == code && i.Severity == severity));
 
     /// <summary>A property of a template on a backend in the committed IR, or null when that backend does not declare it.</summary>
     private static JsonNode? IrProperty(string chartType, FlintBackend backend, string key)
@@ -174,7 +174,7 @@ public sealed partial class ChartValidatorTests
     public void Validate_FacetOnExcel_IsExcelUnsupported()
     {
         var input = Bar(i => i.ChartSpec.Encodings["column"] = "city");
-        Assert.That(Issues(input, FlintBackend.Excel, "excel_unsupported"), Has.Exactly(1).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == new Channel("column")));
+        Assert.That(Issues(input, FlintBackend.Excel, "excel_unsupported"), Has.Exactly(1).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == new Channel("column")));
         AssertNone(input, FlintBackend.VegaLite, "excel_unsupported");
         Assert.That(ChartValidator.Validate(input, FlintBackend.VegaLite).IsValid, Is.True);
     }
@@ -185,7 +185,7 @@ public sealed partial class ChartValidatorTests
     public void Validate_StaticSeriesOnExcel_IsExcelUnsupportedWhereTheTemplateNeedsTheChannel()
     {
         var input = Line(i => i.ChartSpec.Encodings["y"] = EncodingValue.Series(new() { Field = "revenue" }, new() { Field = "cost" }));
-        Assert.That(Issues(input, FlintBackend.Excel, "excel_unsupported"), Has.Some.Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
+        Assert.That(Issues(input, FlintBackend.Excel, "excel_unsupported"), Has.Some.Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Error && i.Channel == Channel.Y));
         Assert.That(ChartValidator.Validate(input, FlintBackend.VegaLite).IsValid, Is.True);
 
         var color = Line(i => i.ChartSpec.Encodings["color"] = EncodingValue.Series(new() { Field = "revenue" }, new() { Field = "cost" }));
@@ -664,7 +664,7 @@ public sealed partial class ChartValidatorTests
         var input = Bar(i => i.Options = new AssembleOptions { MaxStretchX = 2, AddTooltips = true });
         Assert.That(Issues(input, FlintBackend.VegaLite, "option_overridden_by_backend").Select(i => i.Path), Is.EqualTo(new[] { "options.maxStretchX" }));
         Assert.That(Issues(input, FlintBackend.Excel, "option_overridden_by_backend").Select(i => i.Path), Is.EqualTo(new[] { "options.maxStretchX" }));
-        Assert.That(Issues(input, null, "option_overridden_by_backend"), Has.Exactly(2).Matches<ValidationIssue>(i => i.Severity == IssueSeverity.Info));
+        Assert.That(Issues(input, null, "option_overridden_by_backend"), Has.Exactly(2).Matches<ValidationIssue>(i => i!.Severity == IssueSeverity.Info));
     }
 
     // source: flint-chart 1.2.2 src/excel/assemble.ts:230, :251-261, :273-285; src/excel/layout.ts:58-59, :68, :80-82; src/core/calendar-names.ts:145-160 (Image-Charts reports unknown-locale, probe #134); Bar is not reported for nameStep because Excel sets nameStep.y only when it is unset, at src/excel/assemble.ts:280-284

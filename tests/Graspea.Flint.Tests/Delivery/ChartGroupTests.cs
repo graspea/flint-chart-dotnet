@@ -71,8 +71,8 @@ public sealed class ChartGroupTests
         var group = new ChartGroup("g", good, broken);
 
         var result = group.Validate();
-        Assert.That(result.Issues, Has.Some.Matches<ValidationIssue>(i => i.Code == "rows_not_inspected" && i.Path == "charts.good.input.data"));
-        Assert.That(result.Issues, Has.Some.Matches<ValidationIssue>(i => i.Code == "rows_not_inspected" && i.Path == "charts.broken.input.data"));
+        Assert.That(result.Issues, Has.Some.Matches<ValidationIssue>(i => i!.Code == "rows_not_inspected" && i.Path == "charts.good.input.data"));
+        Assert.That(result.Issues, Has.Some.Matches<ValidationIssue>(i => i!.Code == "rows_not_inspected" && i.Path == "charts.broken.input.data"));
         var unknown = result.Issues.Single(i => i.Code == "unknown_field");
         Assert.That(unknown.Path, Is.EqualTo("charts.broken.input.chart_spec.encodings.color.field"));
         Assert.That(unknown.Channel, Is.EqualTo(Channel.Color));
