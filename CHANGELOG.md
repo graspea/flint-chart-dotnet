@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.2.1-preview.2] - 2026-12-25
+
 ### Added
 
 - The package carries a `net11.0` build (`lib/net11.0/`) beside `net10.0`. The public API and the JSON output are identical on both.
