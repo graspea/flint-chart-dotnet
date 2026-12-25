@@ -15102,7 +15102,7 @@
                 }
               },
               {
-                "doc": "A larger indexed set the house reaches for when a chart has more\nseries than its core {@link categorical } palette can name, in the\nspirit of Tableau's 10→20 step. The core set carries the house's\nidentity at low cardinality (a handful of well-known inks); the\nextended set trades a little of that identity for the capacity to\nkeep every series distinct up to its length. Grounding picks the\nsmallest set whose length covers the series count; past the extended\nset's length the {@link overflow } ink takes the tail.\n\nMust contain the core set's inks as a prefix is *not* required — but\nordering the shared hues first keeps a chart's colours stable as it\ngrows. Unset ⇒ the house has only its core palette.",
+                "doc": "A larger indexed set the house reaches for when a chart has more\nseries than its core {@link categorical} palette can name, in the\nspirit of Tableau's 10→20 step. The core set carries the house's\nidentity at low cardinality (a handful of well-known inks); the\nextended set trades a little of that identity for the capacity to\nkeep every series distinct up to its length. Grounding picks the\nsmallest set whose length covers the series count; past the extended\nset's length the {@link overflow} ink takes the tail.\n\nMust contain the core set's inks as a prefix is *not* required — but\nordering the shared hues first keeps a chart's colours stable as it\ngrows. Unset ⇒ the house has only its core palette.",
                 "name": "categoricalExtended",
                 "optional": true,
                 "type": {
@@ -15113,7 +15113,7 @@
                 }
               },
               {
-                "doc": "The ink each categorical entry takes when it is *written* rather than filled — a series\nname at a line's end, a value in the series' colour. Parallel to {@link categorical } (then\n{@link categoricalExtended }): entry *i* is the text variant of ink *i*. Where a house gives\nnone, a series ink too light to read on the surface is darkened in its own hue until it\nreaches 3:1.",
+                "doc": "The ink each categorical entry takes when it is *written* rather than filled — a series\nname at a line's end, a value in the series' colour. Parallel to {@link categorical} (then\n{@link categoricalExtended}): entry *i* is the text variant of ink *i*. Where a house gives\nnone, a series ink too light to read on the surface is darkened in its own hue until it\nreaches 3:1.",
                 "name": "categoricalText",
                 "optional": true,
                 "type": {

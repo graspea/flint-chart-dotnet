@@ -317,10 +317,53 @@ describe('extract/dts on a synthetic d.ts', () => {
   it('records an indexed access of a readonly string tuple as a closed literal union', () => {
     const types = extractTheme(
       'preset?: Preset;',
-      "declare const PRESETS: readonly ['brush-x', 'select'];",
+      "declare const PRESETS: readonly ['select', 'brush-x', 'pan'];",
       'type Preset = (typeof PRESETS)[number];',
     );
-    assert.deepEqual(member(types, 'preset'), { kind: 'literalUnion', values: ['brush-x', 'select'] });
+    // tuple order, not alphabetical: TypeScript 7 sorts the members of the union the checker builds from the tuple
+    assert.deepEqual(member(types, 'preset'), { kind: 'literalUnion', values: ['select', 'brush-x', 'pan'] });
+  });
+
+  // source: TypeScript indexed access types (`T[0]` is one element, `T[0 | 2]` two): the tuple gives the order, not the set
+  it('takes only the accessed elements of a readonly string tuple', () => {
+    const types = extractTheme(
+      'first?: (typeof PRESETS)[0]; ends?: (typeof PRESETS)[0 | 2];',
+      "declare const PRESETS: readonly ['select', 'brush-x', 'pan'];",
+    );
+    assert.deepEqual(member(types, 'first'), { kind: 'unsupported', text: '(typeof PRESETS)[0]' });
+    assert.deepEqual(member(types, 'ends'), { kind: 'literalUnion', values: ['select', 'pan'] });
+  });
+
+  const docOfMember = (types: Record<string, IrNamedType>, name: string) =>
+    (types.ThemeSpec as { props: IrProp[] }).props.find((p) => p.name === name)!.doc;
+
+  // source: flint-chart 1.2.2 d.ts categoricalExtended (`{@link categorical}`), which emit/common.ts xmlText turns into
+  // `<c>categorical</c>`; TypeScript 7's own doc text flattens a link to its bare name
+  it('keeps {@link} in a doc as written', () => {
+    const types = extractTheme('\n/** Falls back to {@link missing} (see {@link ThemeSpec}). */\nfill?: number;\n');
+    assert.equal(docOfMember(types, 'fill'), 'Falls back to {@link missing} (see {@link ThemeSpec}).');
+  });
+
+  // source: TypeScript 5.9 getDocumentationComment (the doc blocks of all declarations of a symbol, one per line, a repeated
+  // one once)
+  it('joins the docs of the declarations of one interface with a newline', () => {
+    const types = extractTheme(
+      'part?: Part;',
+      '/** One {@link Part} */\nexport interface Part { a?: number; }',
+      '/** Two */\nexport interface Part { b?: number; }',
+      '/** One {@link Part} */\nexport interface Part { c?: number; }',
+    );
+    assert.equal(types.Part.doc, 'One {@link Part}\nTwo');
+  });
+
+  // source: TypeScript getDocumentationComment (a member without a doc takes the doc of the same member of its base interface)
+  it('gives a member that redeclares a documented base member the base doc', () => {
+    const types = extractTheme(
+      'narrow?: Narrow;',
+      'export interface Wide {\n  /** The wide side. */\n  w?: number;\n}',
+      'export interface Narrow extends Wide {\n  w?: number;\n}',
+    );
+    assert.equal((types.Narrow as { props: IrProp[] }).props.find((p) => p.name === 'w')!.doc, 'The wide side.');
   });
 
   // source: extract/dts mapNode (a construct it cannot map is recorded with its text, so emit fails naming the path)

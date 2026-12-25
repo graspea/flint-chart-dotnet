@@ -1,7 +1,10 @@
 // flint-chart d.ts -> IR.types through the TypeScript checker (design §7.1). The entry point is package.json
-// "types"; exports are followed by the checker, hashed declaration files are never globbed.
+// "types"; exports are followed by the checker, hashed declaration files are never globbed. The checker is the
+// native compiler's (TypeScript 7), reached through its API process; the syntax tree comes from `typescript/ast`.
 import { join, relative } from 'node:path';
-import ts from 'typescript';
+import * as ts from 'typescript/ast';
+import { API, ModuleKind, ModuleResolutionKind, ScriptTarget, SymbolFlags, TypeFlags } from 'typescript/sync';
+import type { Symbol as TsSymbol, StringLiteralType, Type, TypeReference } from 'typescript/sync';
 import { ordinal, type IrNamedType, type IrProp, type IrType } from '../ir.ts';
 import { packageManifest } from './package.ts';
 
@@ -25,19 +28,28 @@ export const CORE_ALIASES: Readonly<Record<string, string>> = {
 const LIB_MAPPED = new Set(['Partial', 'Required', 'Readonly', 'Pick', 'Omit']);
 
 export function extractTypes(packageDir: string): Record<string, IrNamedType> {
+  const api = new API(); // a child process, closed on every path
+  try {
+    return extract(api, packageDir);
+  } finally {
+    api.close();
+  }
+}
+
+function extract(api: API, packageDir: string): Record<string, IrNamedType> {
   const manifest = packageManifest(packageDir);
   const entry = join(packageDir, manifest.types);
   const interactiveTypes = manifest.exports?.['./interactive']?.types;
   const interactive = interactiveTypes ? join(packageDir, interactiveTypes) : undefined;
-  const program = ts.createProgram(interactive ? [entry, interactive] : [entry], {
+  const program = api.createProgram(interactive ? [entry, interactive] : [entry], {
     strict: true,
     noEmit: true,
     skipLibCheck: true,
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.ESNext,
-    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    target: ScriptTarget.ES2022,
+    module: ModuleKind.ESNext,
+    moduleResolution: ModuleResolutionKind.Bundler,
   });
-  const checker = program.getTypeChecker();
+  const checker = program.getProject().checker;
   const sourceFile = program.getSourceFile(entry);
   if (!sourceFile) throw new Error(`Cannot load ${entry}.`);
   const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
@@ -46,21 +58,29 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
   const interactiveSymbol = interactive ? checker.getSymbolAtLocation(program.getSourceFile(interactive)!) : undefined;
   const interactiveExports = new Map(interactiveSymbol ? checker.getExportsOfModule(interactiveSymbol).map((s) => [s.name, s]) : []);
 
-  const resolve = (symbol: ts.Symbol): ts.Symbol =>
-    symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
-  const isLib = (symbol: ts.Symbol) =>
-    (symbol.declarations ?? []).some((d) => program.isSourceFileDefaultLibrary(d.getSourceFile()));
-  const docOf = (symbol: ts.Symbol) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
+  const declsOf = (symbol: TsSymbol): ts.Node[] => symbol.declarations.map((h) => h.resolve()!);
+  const resolve = (symbol: TsSymbol): TsSymbol => (symbol.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol);
+  const isLib = (symbol: TsSymbol) => declsOf(symbol).some((d) => program.isSourceFileDefaultLibrary(d.getSourceFile()));
+
+  /** The doc of a symbol. The checker's own text flattens `{@link X}` to `X`, so this one keeps the links as written. */
+  const docOf = (symbol: TsSymbol): string => {
+    const blocks = declsOf(symbol)
+      .flatMap((d) => ts.getJSDocCommentsAndTags(d))
+      .flatMap((j) => (ts.isJSDoc(j) && j.comment ? [j.comment] : []))
+      .map((c) => c.map((part) => (ts.isJSDocText(part) ? part.text : part.getText())).join(''));
+    // A member without a doc of its own takes its base member's from the checker, whose links are flattened.
+    return ([...new Set(blocks)].join('\n') || symbol.getDocumentationComment(checker)).trim();
+  };
 
   const types: Record<string, IrNamedType> = {};
-  const queue: ts.Symbol[] = [];
+  const queue: TsSymbol[] = [];
   // The IR keys named types by name; a second interface under a known name would silently take the first one's shape.
-  const symbols = new Map<string, ts.Symbol>();
-  const declaredIn = (symbol: ts.Symbol) => {
-    const file = symbol.declarations?.[0]?.getSourceFile().fileName;
+  const symbols = new Map<string, TsSymbol>();
+  const declaredIn = (symbol: TsSymbol) => {
+    const file = declsOf(symbol)[0]?.getSourceFile().fileName;
     return file ? relative(packageDir, file) : '(no declaration)';
   };
-  const enqueue = (symbol: ts.Symbol) => {
+  const enqueue = (symbol: TsSymbol) => {
     const known = symbols.get(symbol.name);
     if (known && known !== symbol) {
       throw new Error(`${symbol.name} is declared twice: ${declaredIn(known)} and ${declaredIn(symbol)}; the IR holds one type per name.`);
@@ -69,16 +89,16 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
     if (!(symbol.name in types) && !queue.includes(symbol)) queue.push(symbol);
   };
 
-  const propsOf = (type: ts.Type, path: string): IrProp[] =>
+  const propsOf = (type: Type, path: string): IrProp[] =>
     checker
       .getPropertiesOfType(type)
       .flatMap((p): IrProp[] => {
-        const decl = p.declarations?.[0];
-        if (!decl || !ts.isPropertySignature(decl) || !decl.type) return []; // function members are excluded
+        const decl = declsOf(p)[0];
+        if (!decl || !ts.isPropertySignatureDeclaration(decl) || !decl.type) return []; // function members are excluded
         if (ts.isFunctionTypeNode(decl.type)) return [];
         const prop: IrProp = {
           name: p.name,
-          optional: (p.flags & ts.SymbolFlags.Optional) !== 0,
+          optional: (p.flags & SymbolFlags.Optional) !== 0,
           type: mapNode(decl.type, `${path}.${p.name}`),
         };
         if (isNullable(decl.type)) prop.nullable = true;
@@ -95,13 +115,13 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
   };
 
   /** Named unions by alias symbol: the mapped union, stored under the alias name when the queue reaches the symbol. */
-  const namedUnions = new Map<ts.Symbol, IrType>();
+  const namedUnions = new Map<TsSymbol, IrType>();
   /** Aliases whose type is being mapped, and whether it met the alias again (it refers to itself). */
-  const aliasesInProgress = new Map<ts.Symbol, { recursive: boolean }>();
+  const aliasesInProgress = new Map<TsSymbol, { recursive: boolean }>();
 
   /** An interface the IR records as an object (not as a record): it extends something or has no index signature. */
-  const isObjectInterface = (symbol: ts.Symbol): boolean => {
-    const decls = (symbol.declarations ?? []).filter(ts.isInterfaceDeclaration);
+  const isObjectInterface = (symbol: TsSymbol): boolean => {
+    const decls = declsOf(symbol).filter(ts.isInterfaceDeclaration);
     if (decls.length === 0) return false;
     return decls.some((d) => d.heritageClauses?.length) || !decls.some((d) => d.members.some(ts.isIndexSignatureDeclaration));
   };
@@ -178,14 +198,20 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
     if (ts.isIndexedAccessTypeNode(node)) {
       // `(typeof NAMES)[number]` over a `readonly [...]` tuple: the checker's literals, a closed set.
       const resolved = checker.getTypeFromTypeNode(node);
-      const parts = resolved.isUnion() ? resolved.types : [resolved];
-      if (parts.length > 1 && parts.every((p) => p.isStringLiteral())) {
-        return { kind: 'literalUnion', values: parts.map((p) => (p as ts.StringLiteralType).value) };
+      const parts = resolved.isUnionType() ? resolved.getTypes() : [resolved];
+      if (parts.length > 1 && parts.every((p) => p.isStringLiteralType())) {
+        // The checker sorts the members of a union by name; the tuple has the documented order. An access of anything else
+        // (`Foo['k']`) keeps the sorted one: map the member's declaration instead if its order ever matters.
+        const tuple = checker.getTypeFromTypeNode(node.objectType);
+        const valuesOf = (types: readonly Type[]) => types.map((t) => (t as StringLiteralType).value as string);
+        const order = checker.isTupleType(tuple) ? valuesOf(checker.getTypeArguments(tuple as TypeReference)) : [];
+        return { kind: 'literalUnion', values: valuesOf(parts).sort((a, b) => order.indexOf(a) - order.indexOf(b)) };
       }
       // `SemanticTarget['visual']`: one object type (not an array, a tuple or a function), mapped by its members.
       if (
-        !resolved.isUnionOrIntersection() &&
-        resolved.flags & ts.TypeFlags.Object &&
+        !resolved.isUnionType() &&
+        !resolved.isIntersectionType() &&
+        resolved.flags & TypeFlags.Object &&
         !checker.isArrayType(resolved) &&
         !checker.isTupleType(resolved) &&
         resolved.getCallSignatures().length === 0 &&
@@ -197,12 +223,12 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
     return { kind: 'unsupported', text: node.getText() };
   }
 
-  function mapObjectType(type: ts.Type, members: readonly ts.TypeElement[], path: string): IrType {
+  function mapObjectType(type: Type, members: readonly ts.TypeElement[], path: string): IrType {
     const indexSignatures = members.filter(ts.isIndexSignatureDeclaration);
     const others = members.filter((m) => !ts.isIndexSignatureDeclaration(m));
     if (indexSignatures.length === 0) return { kind: 'object', props: propsOf(type, path) };
     const [sig] = indexSignatures;
-    if (indexSignatures.length > 1 || others.length > 0 || sig.parameters[0]?.type?.kind !== ts.SyntaxKind.StringKeyword) {
+    if (indexSignatures.length > 1 || others.length > 0 || sig.parameters[0]?.type?.kind !== ts.SyntaxKind.StringKeyword || !sig.type) {
       return { kind: 'unsupported', text: members.map((m) => m.getText()).join('; ') };
     }
     return { kind: 'record', value: mapNode(sig.type, `${path}{*}`) };
@@ -213,7 +239,7 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
     if (!target) return { kind: 'unsupported', text: node.getText() };
     const symbol = resolve(target);
     const args = node.typeArguments ?? [];
-    if (symbol.flags & ts.SymbolFlags.TypeParameter) return { kind: 'unsupported', text: node.getText() };
+    if (symbol.flags & SymbolFlags.TypeParameter) return { kind: 'unsupported', text: node.getText() };
 
     if (isLib(symbol)) {
       if ((symbol.name === 'Array' || symbol.name === 'ReadonlyArray') && args.length === 1) {
@@ -245,7 +271,7 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
       return { kind: 'unsupported', text: node.getText() };
     }
 
-    const decl = symbol.declarations?.[0];
+    const decl = declsOf(symbol)[0];
     if (!decl) return { kind: 'unsupported', text: node.getText() };
     if (ts.isTypeAliasDeclaration(decl)) {
       if (decl.typeParameters?.length) return { kind: 'unsupported', text: node.getText() };
@@ -278,8 +304,8 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
     return { kind: 'unsupported', text: node.getText() };
   }
 
-  function mapInterface(symbol: ts.Symbol): IrNamedType {
-    const decls = (symbol.declarations ?? []).filter(ts.isInterfaceDeclaration);
+  function mapInterface(symbol: TsSymbol): IrNamedType {
+    const decls = declsOf(symbol).filter(ts.isInterfaceDeclaration);
     const type = checker.getDeclaredTypeOfSymbol(symbol);
     const members = decls.flatMap((d) => [...d.members]);
     const hasHeritage = decls.some((d) => d.heritageClauses?.length);
@@ -311,7 +337,7 @@ export function extractTypes(packageDir: string): Record<string, IrNamedType> {
       types[symbol.name] = doc ? { ...union, doc } : union;
       continue;
     }
-    if (!(symbol.flags & ts.SymbolFlags.Interface)) throw new Error(`${symbol.name} is not an interface.`);
+    if (!(symbol.flags & SymbolFlags.Interface)) throw new Error(`${symbol.name} is not an interface.`);
     types[symbol.name] = mapInterface(symbol);
   }
 
