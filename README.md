@@ -18,10 +18,6 @@ independent project, not affiliated with or endorsed by Microsoft.
 Flint.NET 1.2.2.x tracks flint-chart 1.2.2; the first three version parts always equal the pinned upstream release.
 <!-- flint:generated:upstream-version end -->
 
-flint-chart 1.1.0 is skipped on purpose: no Flint.NET 1.1.0.x is released, and 1.1.1.x follows 1.0.1.x.
-
-flint-chart 1.2.0 and 1.2.1 are skipped on purpose: no Flint.NET 1.2.0.x or 1.2.1.x is released, and 1.2.2.x follows 1.1.1.x.
-
 ## When to use it
 
 Your C# code decides which chart to show and with which data; `flint-chart`, a JavaScript library, draws it, usually in the browser. An AI agent that writes Flint specs produces the same JSON, so one front end can show both, once C# has checked what the agent wrote:
@@ -624,6 +620,8 @@ ValidationResult result = ChartValidator.Validate(input); // unknown_chart_type 
 - The version `A.B.C.D` mirrors flint-chart: `A.B.C` is the flint-chart version the package was generated from and tested against, and `D` counts this project's releases for it, starting at 1.
 - Previews carry `-preview.N` on the same four-part version: `0.5.1.1-preview.1`, `0.5.1.1-preview.2`, then `0.5.1.1`.
 - The SDK follows flint-chart releases on npm only. Render with the flint-chart version whose number matches the first three parts.
+- flint-chart 1.1.0 is skipped on purpose: no Flint.NET 1.1.0.x is released, and 1.1.1.x follows 1.0.1.x.
+- flint-chart 1.2.0 and 1.2.1 are skipped on purpose: no Flint.NET 1.2.0.x or 1.2.1.x is released, and 1.2.2.x follows 1.1.1.x.
 
 Details, including what changes between releases: [docs/versioning.md](https://github.com/graspea/flint-chart-dotnet/blob/main/docs/versioning.md).
 
