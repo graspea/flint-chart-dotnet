@@ -83,7 +83,7 @@ function generators(overrides: Record<string, string | undefined> = {}, dependen
       ...common,
       'Graspea.Flint.Generators.nuspec': nuspec('Graspea.Flint.Generators', '', dependencies ?? `        <dependency id="Graspea.Flint" version="[${version}]" />\n`),
       [analyzer]: 'dll\n',
-      'build/Graspea.Flint.Generators.targets': '<Project />\n',
+      'build/net10.0/Graspea.Flint.Generators.targets': '<Project />\n',
       'lib/net10.0/_._': '',
     },
     overrides,
@@ -171,7 +171,7 @@ describe('check-nupkg: tool', () => {
 });
 
 describe('check-nupkg: generators', () => {
-  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn5.0 only, build/ targets, lib/net10.0/_._, exactly
+  // source: design §12.9 step 1 and §12.6.1 (the analyzer under roslyn5.0 only, build/net10.0/ targets, lib/net10.0/_._, exactly
   // one dependency Graspea.Flint [<version>], not a development dependency)
   it('accepts the generator package', () => {
     const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators()));
@@ -183,8 +183,8 @@ describe('check-nupkg: generators', () => {
   it('refuses any file under lib/ but lib/net10.0/_._', () => {
     const { status, out } = check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/net10.0/Graspea.Flint.Generators.dll': 'dll\n' })));
     assert.equal(status, 1);
-    assert.match(out, /other files under lib\//);
-    assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/netstandard2.0/_._': '' }))).out, /other files under lib\//);
+    assert.match(out, /other files under build\/ or lib\//);
+    assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'lib/netstandard2.0/_._': '' }))).out, /other files under build\/ or lib\//);
   });
 
   it('refuses another analyzer, compiler or System.Text.Json files', () => {
@@ -193,9 +193,11 @@ describe('check-nupkg: generators', () => {
     assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'tools/System.Text.Json.dll': 'dll\n' }))).out, /compiler or System\.Text\.Json files/);
   });
 
-  it('refuses buildTransitive/ or a missing build/ targets file', () => {
+  // source: design §12.6.1 (a file in the root of build/ fits every framework, so NuGet would restore the package below net10.0)
+  it('refuses buildTransitive/, a missing build/ targets file or another file under build/', () => {
+    assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'build/Graspea.Flint.Generators.targets': '<Project />\n' }))).out, /other files under build\/ or lib\//);
     assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'buildTransitive/Graspea.Flint.Generators.targets': '<Project />\n' }))).out, /buildTransitive/);
-    assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'build/Graspea.Flint.Generators.targets': undefined }))).out, /missing build\/Graspea\.Flint\.Generators\.targets/);
+    assert.match(check('--generators', nupkg('Graspea.Flint.Generators', generators({ 'build/net10.0/Graspea.Flint.Generators.targets': undefined }))).out, /missing build\/net10\.0\/Graspea\.Flint\.Generators\.targets/);
   });
 
   // source: design §12.6.1 and D7.6 (exactly the same Graspea.Flint version, [X])

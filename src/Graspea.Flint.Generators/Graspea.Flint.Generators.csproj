@@ -12,7 +12,7 @@
     <EnablePackageValidation>false</EnablePackageValidation>
     <FlintLibraryPackage>false</FlintLibraryPackage>
     <!-- The package layout of design §12.6.1 is written by the nuspec: the analyzer under analyzers/dotnet/roslyn5.0/cs,
-         build/Graspea.Flint.Generators.targets, lib/net10.0/_._ and the exact dependency on Graspea.Flint. -->
+         build/net10.0/Graspea.Flint.Generators.targets, lib/net10.0/_._ and the exact dependency on Graspea.Flint. -->
     <NuspecFile>Graspea.Flint.Generators.nuspec</NuspecFile>
     <IncludeSymbols>false</IncludeSymbols>
     <DebugType>embedded</DebugType>

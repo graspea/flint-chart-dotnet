@@ -25,8 +25,9 @@ so one reference brings both.
 dotnet add package Graspea.Flint.Generators --version <version>
 ```
 
-It needs the C# compiler of .NET SDK 10.0.100 or Visual Studio 2026 (18.0) or later (Roslyn 5.0); an older compiler
-stops the build with FLINT109. The project needs C# 12 or later (FLINT107 otherwise).
+It needs .NET SDK 10.0.100 or Visual Studio 2026 (18.0) or later, and a project that targets `net10.0` or later with
+C# 12 or later (FLINT107 otherwise). NuGet refuses a project on an older framework (NU1202), and a compiler older than
+Roslyn 5.0 stops the build with FLINT109.
 
 A project that references a project using the generator gets `Graspea.Flint`, and the SDK passes it the analyzer too,
 but not the package's `build/` targets: it has no spec files, so the generator only adds its internal attributes there.

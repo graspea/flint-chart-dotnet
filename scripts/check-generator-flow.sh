@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # Restores the packed generator from a folder feed (design §12.9 step 1, §12.10 Packaging) into a scratch project that
 # references it and a downstream project that references that project. The first gets the analyzer and
-# build/Graspea.Flint.Generators.targets and generates its chart; the downstream project gets Graspea.Flint (the [X]
+# build/net10.0/Graspea.Flint.Generators.targets and generates its chart; the downstream project gets Graspea.Flint (the [X]
 # dependency) and calls the first project's generated API, but does not import the build/ targets (default PrivateAssets),
 # so it has no spec files and generates no chart. The SDK still passes the analyzer to the downstream compilation, which
 # then holds only the generator's internal attributes. The feed must hold Graspea.Flint and Graspea.Flint.Generators at
@@ -75,9 +75,9 @@ CS
 
 # From $dir, so that the global.json above applies: the SDK is chosen by the working directory, not by the project.
 (cd "$dir" && dotnet build Downstream/Downstream.csproj -nologo -v quiet -p:EmitCompilerGeneratedFiles=true)
-grep -q 'Graspea.Flint.Generators.targets' "$dir/Uses/obj/Uses.csproj.nuget.g.targets" || { echo "the referencing project does not import build/Graspea.Flint.Generators.targets" >&2; exit 1; }
+grep -q 'Graspea.Flint.Generators.targets' "$dir/Uses/obj/Uses.csproj.nuget.g.targets" || { echo "the referencing project does not import build/net10.0/Graspea.Flint.Generators.targets" >&2; exit 1; }
 if grep -q 'Graspea.Flint.Generators.targets' "$dir/Downstream/obj/Downstream.csproj.nuget.g.targets"; then
-  echo "the downstream project imports build/Graspea.Flint.Generators.targets" >&2
+  echo "the downstream project imports build/net10.0/Graspea.Flint.Generators.targets" >&2
   exit 1
 fi
 [ -n "$(find "$dir/Uses/obj" -name 'Uses.UnitsChart.flint.g.cs')" ] || { echo "the referencing project generated no chart" >&2; exit 1; }

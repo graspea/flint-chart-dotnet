@@ -23,7 +23,8 @@
   </metadata>
   <files>
     <file src="$output$Graspea.Flint.Generators.dll" target="analyzers/dotnet/roslyn5.0/cs/" />
-    <file src="build/Graspea.Flint.Generators.targets" target="build/" />
+    <!-- Not the root of build/, which fits every framework: NuGet refuses the package below net10.0 (NU1202). -->
+    <file src="build/Graspea.Flint.Generators.targets" target="build/net10.0/" />
     <file src="_._" target="lib/net10.0/" />
     <file src="README.md" target="" />
     <file src="$root$icon.png" target="" />

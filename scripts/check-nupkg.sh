@@ -8,9 +8,10 @@
 # flint-cs.dll, README.md, icon.png, the license and THIRD-PARTY-NOTICES.md, and no package dependencies.
 # With --generators, checks the source generator package (design §12.9 step 1): the analyzer under
 # analyzers/dotnet/roslyn5.0/cs/ and nothing else under analyzers/, no Microsoft.CodeAnalysis or System.Text.Json file,
-# build/Graspea.Flint.Generators.targets and no buildTransitive/, lib/net10.0/_._ and nothing else under lib/ (no run-time
-# assembly reaches a consumer), exactly one dependency, Graspea.Flint
-# at [<version>], not a development dependency, README.md, icon.png, the license and THIRD-PARTY-NOTICES.md.
+# build/net10.0/Graspea.Flint.Generators.targets and nothing else under build/ (with a file in the root of build/ NuGet
+# would restore the package for any framework), no buildTransitive/, lib/net10.0/_._ and nothing else under lib/ (no
+# run-time assembly reaches a consumer), exactly one dependency, Graspea.Flint at [<version>], not a development
+# dependency, README.md, icon.png, the license and THIRD-PARTY-NOTICES.md.
 # Usage: scripts/check-nupkg.sh [--tool | --generators] <file.nupkg>...
 set -eu
 kind=library
@@ -25,7 +26,7 @@ for pkg in "$@"; do
   case "$kind" in
     library) required="README.md icon.png AGENTS.md catalog/catalog.json THIRD-PARTY-NOTICES.md lib/net10.0/Graspea.Flint.dll lib/net11.0/Graspea.Flint.dll" ;;
     tool) required="README.md icon.png THIRD-PARTY-NOTICES.md tools/net10.0/any/DotnetToolSettings.xml tools/net10.0/any/flint-cs.dll tools/net10.0/any/flint-cs.runtimeconfig.json tools/net10.0/any/Graspea.Flint.dll" ;;
-    *) required="README.md icon.png THIRD-PARTY-NOTICES.md analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll build/Graspea.Flint.Generators.targets lib/net10.0/_._" ;;
+    *) required="README.md icon.png THIRD-PARTY-NOTICES.md analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll build/net10.0/Graspea.Flint.Generators.targets lib/net10.0/_._" ;;
   esac
   for entry in $required; do
     printf '%s\n' "$entries" | grep -qx "$entry" || { echo "$pkg: missing $entry" >&2; exit 1; }
@@ -34,8 +35,8 @@ for pkg in "$@"; do
     version=$(printf '%s\n' "$nuspec" | sed -n 's:.*<version>\(.*\)</version>.*:\1:p')
     analyzers=$(printf '%s\n' "$entries" | grep '^analyzers/' | grep -vx 'analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll' || true)
     [ -z "$analyzers" ] || { echo "$pkg: other files under analyzers/:" >&2; echo "$analyzers" >&2; exit 1; }
-    others=$(printf '%s\n' "$entries" | grep '^lib/' | grep -vx 'lib/net10.0/_._' || true)
-    [ -z "$others" ] || { echo "$pkg: other files under lib/:" >&2; echo "$others" >&2; exit 1; }
+    others=$(printf '%s\n' "$entries" | grep -E '^(build|lib)/' | grep -vx -e 'build/net10.0/Graspea.Flint.Generators.targets' -e 'lib/net10.0/_._' || true)
+    [ -z "$others" ] || { echo "$pkg: other files under build/ or lib/:" >&2; echo "$others" >&2; exit 1; }
     leaked=$(printf '%s\n' "$entries" | grep -E '(^|/)(Microsoft\.CodeAnalysis|System\.Text\.Json)[^/]*$' || true)
     [ -z "$leaked" ] || { echo "$pkg: compiler or System.Text.Json files:" >&2; echo "$leaked" >&2; exit 1; }
     if printf '%s\n' "$entries" | grep -q '^buildTransitive/'; then
@@ -50,7 +51,7 @@ for pkg in "$@"; do
       exit 1
     fi
     printf '%s\n' "$nuspec" | grep -q '<license type="expression">MIT</license>' || { echo "$pkg: no MIT license expression" >&2; exit 1; }
-    echo "$pkg: analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll only, build/ targets, lib/net10.0/_._, Graspea.Flint [$version]; README.md, icon.png, license and THIRD-PARTY-NOTICES.md present"
+    echo "$pkg: analyzers/dotnet/roslyn5.0/cs/Graspea.Flint.Generators.dll only, build/net10.0/ targets, lib/net10.0/_._, Graspea.Flint [$version]; README.md, icon.png, license and THIRD-PARTY-NOTICES.md present"
     continue
   fi
   if printf '%s\n' "$nuspec" | grep -q '<dependency '; then
