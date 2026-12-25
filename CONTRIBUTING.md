@@ -6,16 +6,16 @@ Coding agents also read [AGENTS.md](AGENTS.md), which lists the same rules in sh
 
 ## Setup
 
-- .NET SDK 10 (pinned in `global.json`); the library targets `net8.0` and `net10.0`, the tests `net10.0` and `net8.0`.
+- .NET SDK 11 (pinned in `global.json`) with the .NET 10 runtime beside it; the library targets `net10.0` and `net11.0`, the tests `net11.0` and `net10.0`.
 - Node.js 24 (`.nvmrc`), for the generator and the contract tests.
 
 ```
 dotnet build -warnaserror
-dotnet test -f net10.0
+dotnet test -f net11.0
 cd generator && npm ci --ignore-scripts && npm test
 ```
 
-`dotnet test -f net10.0 --filter Category!=Contract` skips the fixture corpus and runs in seconds. CI also runs the `net8.0` tests, the samples, the Native AOT sample and the contract tests against the pinned `flint-chart`; [AGENTS.md](AGENTS.md) lists those commands.
+`dotnet test -f net11.0 --filter Category!=Contract` skips the fixture corpus and runs in seconds. CI also runs the `net10.0` tests, the samples, the Native AOT sample and the contract tests against the pinned `flint-chart`; [AGENTS.md](AGENTS.md) lists those commands.
 
 ## Rules
 

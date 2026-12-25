@@ -11,7 +11,7 @@ namespace Graspea.Flint.Tests.Serialization;
 internal sealed partial class ThroughputContext : JsonSerializerContext;
 
 /// <summary>The non-gating throughput measurement of design §13.11: run it on a release build with
-/// <c>dotnet test -c Release -f net10.0 --filter Category=Throughput</c> and record the ratio it prints.</summary>
+/// <c>dotnet test -c Release -f net11.0 --filter Category=Throughput</c> and record the ratio it prints.</summary>
 [Explicit("Measurement, not a gate (design §13.11).")]
 [Category("Throughput")]
 public sealed class StreamingThroughputTests

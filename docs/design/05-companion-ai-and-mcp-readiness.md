@@ -107,7 +107,7 @@ flint-chart@0.5.1 has no `bin` entry in its package manifest (checked against th
 | Artifact | Mechanism | Why | Status |
 |---|---|---|---|
 | `README.md` | `<PackageReadmeFile>` | nuget.org page, NuGet MCP fallback when `AGENTS.md` is absent | tested, 1 MB limit |
-| `Graspea.Flint.xml` | `GenerateDocumentationFile=true` -> `lib/net8.0/Graspea.Flint.xml` and `lib/net10.0/Graspea.Flint.xml` | IntelliSense + agents reading `~/.nuget/packages`; `<example><code>` survives verbatim | tested locally |
+| `Graspea.Flint.xml` | `GenerateDocumentationFile=true` -> `lib/net10.0/Graspea.Flint.xml` and `lib/net11.0/Graspea.Flint.xml` | IntelliSense + agents reading `~/.nuget/packages`; `<example><code>` survives verbatim | tested locally |
 | `AGENTS.md` at nupkg root | `<None Include="docs/package/AGENTS.md" Pack="true" PackagePath="/" />` | `NuGet.Mcp.Server` 1.4.16 `get_package_context` "returns the AGENTS.md context for a NuGet package when available; otherwise returns the package README" (its own README); it reads `AGENTS.md` from the global packages folder, which matches a nupkg-root file; built into Visual Studio 2026 | tested locally; no official author guidance on placement ([agentsmd issue #106](https://github.com/agentsmd/agents.md/issues/106) open); Learn docs do not mention AGENTS.md |
 | `catalog/catalog.json` | `<None Include="src/Graspea.Flint/Generated/catalog.json" Pack="true" PackagePath="catalog/" />` | agents read the full catalog without compiling; not copied into consumer projects | emitted projection of IR `catalog`; default applied |
 | Runtime catalog API | none in M1 (`CatalogTables` is internal, SDK design §3) | possible additive API later when a consumer asks | not built |

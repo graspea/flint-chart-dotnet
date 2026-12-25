@@ -42,7 +42,7 @@ It is not:
 dotnet add package Graspea.Flint --prerelease
 ```
 
-Only preview versions exist so far, so the `--prerelease` flag is needed. Versions and release notes: [releases](https://github.com/graspea/flint-chart-dotnet/releases). The package targets `net8.0` and `net10.0` and runs on .NET 8 and later.
+Only preview versions exist so far, so the `--prerelease` flag is needed. Versions and release notes: [releases](https://github.com/graspea/flint-chart-dotnet/releases). The package targets `net10.0` and `net11.0` and runs on .NET 10 and later. Projects on .NET 8 or 9 stay on `1.2.2.1-preview.1`, the last version with a `net8.0` build.
 
 ## Quick start
 
@@ -289,7 +289,7 @@ C# like any hand-written chart:
 4. Verify:   RevenueChart.Validate(backend) in a test
 ```
 
-The output needs C# 12, the default of `net8.0`. Options, data modes, diagnostics and exit codes:
+The output needs C# 12 or later. Options, data modes, diagnostics and exit codes:
 [src/Graspea.Flint.Tool/README.md](https://github.com/graspea/flint-chart-dotnet/blob/main/src/Graspea.Flint.Tool/README.md).
 
 ### From a JSON spec at compile time (source generator)
@@ -317,8 +317,8 @@ ChartAssemblyInput input = UnitsChart.Build(rows);
 ValidationResult checks = UnitsChart.Validate(FlintBackend.VegaLite);
 ```
 
-Every `*.flint.json` file of the project is a spec. The generator needs the compiler of .NET SDK 9.0.300 or Visual
-Studio 17.14 (Roslyn 4.14) and C# 12, and its attributes and generated members carry `[Experimental("FLINTEXP001")]`
+Every `*.flint.json` file of the project is a spec. The generator needs the compiler of .NET SDK 10.0.100 or Visual
+Studio 2026 (Roslyn 5.0) and C# 12, and its attributes and generated members carry `[Experimental("FLINTEXP001")]`
 until a release declares its contract stable: add `<NoWarn>$(NoWarn);FLINTEXP001</NoWarn>` to opt in. Modes, members
 and diagnostics:
 [src/Graspea.Flint.Generators/README.md](https://github.com/graspea/flint-chart-dotnet/blob/main/src/Graspea.Flint.Generators/README.md).

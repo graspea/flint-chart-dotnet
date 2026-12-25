@@ -6,27 +6,26 @@ section, which the generator also writes to `docs/package/AGENTS.md` and packs a
 ## Commands
 
 - Build: `dotnet build -warnaserror`
-- Test: `dotnet test -f net10.0` (CI also runs `net8.0`); fast loop without fixtures: `dotnet test -f net10.0 --filter Category!=Contract`
-- `net8.0` locally: install the 8.0 SDK to a private folder (`dotnet-install.sh --channel 8.0 --install-dir <dir>`;
-  `vstest` needs the SDK, not only the runtime), build with `dotnet build -f net8.0`, then run `DOTNET_ROOT=<dir> <dir>/dotnet vstest <absolute paths
-  of the net8.0 test dlls>` from a directory without a `global.json` (such as `/tmp`); from the repository the 8.0 host
-  honours `global.json` and stops with "A compatible .NET SDK was not found".
+- Test: `dotnet test -f net11.0` (CI also runs `net10.0`); fast loop without fixtures: `dotnet test -f net11.0 --filter Category!=Contract`
+- `net10.0` locally: `dotnet test -f net10.0` works directly when the .NET 10 runtime is installed beside the SDK from
+  `global.json`. `scripts/check-generator-flow.sh` needs an SDK 10.0.1xx as well: it builds with the generator's compiler
+  floor, Roslyn 5.0.
 - Generator: `cd generator && npm ci --ignore-scripts`, then `npm test` (node:test), `npm run typecheck` and
   `npm run generate`; drift check: `npm run generate -- --check`
 - Samples: `dotnet run --project samples/Graspea.Flint.Samples` writes `samples/out/*.json` (git-ignored) and exits 1 when a
   sample has an Error or a Warning; `cd tests/contract-node && npm test` then assembles every file, and the README
   quick-start JSON, with the generator's pinned `flint-chart` on each backend that has the template (needs the
   generator's `npm ci`).
-- AOT: `dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net8.0 -p:PublishAot=true` (and `-f net10.0`), then run the
+- AOT: `dotnet publish samples/Graspea.Flint.Samples.Aot -c Release -f net10.0 -p:PublishAot=true` (and `-f net11.0`), then run the
   binary from `bin/Release/<tfm>/<rid>/publish/`; a trimming or AOT warning fails the publish.
 - Pack: `dotnet pack src/Graspea.Flint -c Release -o artifacts/pack`, then `scripts/check-nupkg.sh artifacts/pack/*.nupkg`
-  (fails unless the package has `README.md`, `icon.png`, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md` and both `lib/net8.0/Graspea.Flint.dll` and `lib/net10.0/Graspea.Flint.dll`).
+  (fails unless the package has `README.md`, `icon.png`, `AGENTS.md`, `catalog/catalog.json`, `THIRD-PARTY-NOTICES.md` and both `lib/net10.0/Graspea.Flint.dll` and `lib/net11.0/Graspea.Flint.dll`).
 - Tool: `dotnet run --project src/Graspea.Flint.Tool -- to-csharp <file.json>`; pack with
   `dotnet pack src/Graspea.Flint.Tool -c Release -o artifacts/pack-tool`, then `scripts/check-nupkg.sh --tool artifacts/pack-tool/*.nupkg`.
   The conversion core in `src/Graspea.Flint.CSharp/` is shared source, compiled into the tool, the source generator and
   `tests/Graspea.Flint.CSharp.Tests`; it must also compile for `netstandard2.0` (no `Span`, no System.Text.Json, no
   `FrozenDictionary`, no `Index`/`Range`); the generator's build is the check. Its compile round-trip is `Category=Contract`.
-- Source generator: `src/Graspea.Flint.Generators` (`netstandard2.0`, Roslyn 4.14); its tests run it through
+- Source generator: `src/Graspea.Flint.Generators` (`netstandard2.0`, Roslyn 5.0, the compiler floor); its tests run it through
   `CSharpGeneratorDriver` in `tests/Graspea.Flint.CSharp.Tests/Generator/`. A new FLINT id goes into
   `AnalyzerReleases.Unshipped.md`. Sample: `dotnet run --project samples/Graspea.Flint.Samples.Generators`. Pack with
   `dotnet pack src/Graspea.Flint.Generators -c Release -o artifacts/pack-generators`, then

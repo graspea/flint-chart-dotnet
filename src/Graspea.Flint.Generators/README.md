@@ -25,8 +25,8 @@ so one reference brings both.
 dotnet add package Graspea.Flint.Generators --version <version>
 ```
 
-It needs the C# compiler of .NET SDK 9.0.300 or Visual Studio 17.14 or later (Roslyn 4.14); an older compiler stops the
-build with FLINT109. The project needs C# 12 or later, the default of `net8.0` (FLINT107 otherwise).
+It needs the C# compiler of .NET SDK 10.0.100 or Visual Studio 2026 (18.0) or later (Roslyn 5.0); an older compiler
+stops the build with FLINT109. The project needs C# 12 or later (FLINT107 otherwise).
 
 A project that references a project using the generator gets `Graspea.Flint`, and the SDK passes it the analyzer too,
 but not the package's `build/` targets: it has no spec files, so the generator only adds its internal attributes there.
@@ -87,7 +87,7 @@ The data in the spec is never embedded: `data.values` only shapes the row type a
 | FLINT105 | Error | invalid attribute use: an empty path, more than one `FlintChart` attribute, `RowNaming` with `JsonContext`, a `JsonContext` that is not a `JsonSerializerContext`, a row type that is private, protected or file-local (nothing is generated) |
 | FLINT106 | Warning | mode B: the `JsonContext` has no `[JsonSerializable]` that names the row type |
 | FLINT107 | Error | the language version is below C# 12 |
-| FLINT109 | Error (MSBuild) | the compiler is older than Roslyn 4.14 |
+| FLINT109 | Error (MSBuild) | the compiler is older than Roslyn 5.0 |
 | FLINT110 | Error | `unknown_chart_type` |
 | FLINT111 | Warning | `unsupported_channel` |
 | FLINT112 | Warning | `invalid_option_value` |

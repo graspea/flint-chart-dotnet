@@ -18,7 +18,7 @@ dotnet tool install --global Graspea.Flint.Tool --version <version>
 dnx Graspea.Flint.Tool@<version> to-csharp revenue.flint.json      # .NET 10 SDK: run without installing
 ```
 
-The tool runs on .NET 8 or later. The C# it writes needs C# 12, the default of `net8.0`.
+The tool runs on .NET 10 or later, and installing it needs .NET SDK 10 or later. The C# it writes needs C# 12 or later.
 
 ## Usage
 

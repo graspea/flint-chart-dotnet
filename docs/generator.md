@@ -14,7 +14,7 @@ npm run generate -- --check   # drift check: writes nothing, lists every file a 
 npm run fixtures         # the fixture step alone (with the probe record)
 npm run crosscheck -- <flint-chart checkout>    # one-off, not in CI (fixtures.md)
 npm run ir-diff -- <before.json> [after.json]   # markdown table; after defaults to ir/flint-ir.json
-cd .. && dotnet build -warnaserror && dotnet test -f net10.0
+cd .. && dotnet build -warnaserror && dotnet test -f net11.0
 ```
 
 | Step | What it does |
@@ -73,7 +73,7 @@ git switch -c upstream/flint-chart-0.6.0
 cd generator && npm ci --ignore-scripts
 npm run install-upstream -- 0.6.0   # the gate, see below
 npm run fixtures                    # forward-compat probe: the old model reads the new fixtures
-dotnet test ../tests/Graspea.Flint.ContractTests -f net10.0 --filter Category=RoundTrip
+dotnet test ../tests/Graspea.Flint.ContractTests -f net11.0 --filter Category=RoundTrip
 npm run generate
 cd .. && dotnet build -warnaserror && dotnet test
 npm --prefix generator run ir-diff -- <(git show main:generator/ir/flint-ir.json)
@@ -554,7 +554,7 @@ discriminator no class has as `new Unknown<Alias>("…") { Extensions = … }`. 
 hand (`NameTables.WrittenWhenNull`), leaves such a member out for a JSON `null`, and leaves a value without it to the
 owner's `Extensions`; `NameTablesCrossCheckTests` checks the list against the library. It reads the shared fluent model, the
 constants emitter and the options emitter, so the overrides.json renames apply and its names cannot differ from the
-compiled facades. The file is plain arrays that compile for `netstandard2.0` and `net8.0`; the library gains no public
+compiled facades. The file is plain arrays that compile for `netstandard2.0` and `net10.0`; the library gains no public
 type. `tests/Graspea.Flint.CSharp.Tests` (`NameTablesCrossCheckTests`) loads `Graspea.Flint` by reflection and checks
 every entry against it.
 

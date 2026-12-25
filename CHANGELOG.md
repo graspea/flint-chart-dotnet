@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- The package carries a `net11.0` build (`lib/net11.0/`) beside `net10.0`. The public API and the JSON output are identical on both.
+
+### Changed
+
+- `flint-cs` needs .NET 10 or later, as the library does, and installing it needs .NET SDK 10 or later.
+- The source generator needs the C# compiler of Roslyn 5.0, which every SDK that builds `net10.0` has (.NET SDK 10.0.100, Visual Studio 2026 18.0). The analyzer sits under `analyzers/dotnet/roslyn5.0/cs/`. The C# 12 floor of the generated code is unchanged.
+
+### Removed
+
+- The `net8.0` build. .NET 8 and 9 went out of support on 2026-11-10, so the package targets `net10.0` and `net11.0`. A project on .NET 8 or 9 stays on `1.2.2.1-preview.1`, the last version with a `net8.0` build.
+
 ## [1.2.2.1-preview.1] - 2026-12-18
 
 Tracks `flint-chart` 1.2.2 (npm). `flint-chart` 1.2.0 and 1.2.1 are skipped on purpose: no release tracks them ([docs/versioning.md](docs/versioning.md)); `1.2.1.1-preview.1` was prepared but never published, and its changes are listed here. This entry covers 1.2.0, 1.2.1 and 1.2.2 against 1.1.1, and names 1.2.0 (written `flint-chart` 1.2) or 1.2.2 where a change first appeared upstream. No `PublicAPI` line is removed except the value of the `FlintUpstream.Version` constant; the members whose upstream type widened keep their name and type under FLINT0002 and the removed `scale` keys under FLINT0001 ([docs/deprecations.md](docs/deprecations.md)). The validation outcome changes are listed under Added, Changed and Fixed.
